@@ -1,0 +1,88 @@
+[
+  {
+    "id": "KSC",
+    "shortName": "uKSC",
+    "name": "Ustawa z dnia 5 lipca 2018 r. o krajowym systemie cyberbezpieczeństwa",
+    "publication": "t.j. Dz.U. 2026 poz. 20 ze zm. (poz. 252, 815, 1003, 1206)"
+  },
+  {
+    "id": "NOWELA",
+    "shortName": "ustawy z 23 stycznia 2026 r.",
+    "name": "Ustawa z dnia 23 stycznia 2026 r. o zmianie ustawy o krajowym systemie cyberbezpieczeństwa oraz niektórych innych ustaw (przepisy przejściowe)",
+    "publication": "Dz.U. 2026 poz. 252",
+    "url": "https://dziennikustaw.gov.pl/D2026000025201.pdf",
+    "note": "Numery przepisów przejściowych podano według opracowań."
+  },
+  {
+    "id": "NIS2",
+    "shortName": "dyrektywy NIS2",
+    "name": "Dyrektywa Parlamentu Europejskiego i Rady (UE) 2022/2555 z dnia 14 grudnia 2022 r. (NIS2)",
+    "publication": "Dz. Urz. UE L 333 z 27.12.2022",
+    "url": "https://eur-lex.europa.eu/legal-content/PL/TXT/?uri=CELEX:32022L2555"
+  },
+  {
+    "id": "GBER",
+    "shortName": "rozporządzenia 651/2014",
+    "name": "Rozporządzenie Komisji (UE) nr 651/2014 z dnia 17 czerwca 2014 r., załącznik I (definicja MŚP)",
+    "publication": "Dz. Urz. UE L 187 z 26.06.2014",
+    "url": "https://eur-lex.europa.eu/legal-content/PL/TXT/?uri=CELEX:32014R0651"
+  },
+  {
+    "id": "DORA",
+    "shortName": "rozporządzenia DORA",
+    "name": "Rozporządzenie Parlamentu Europejskiego i Rady (UE) 2022/2554 z dnia 14 grudnia 2022 r. (DORA)",
+    "publication": "Dz. Urz. UE L 333 z 27.12.2022",
+    "url": "https://eur-lex.europa.eu/legal-content/PL/TXT/?uri=CELEX:32022R2554"
+  },
+  {
+    "id": "EIDAS",
+    "shortName": "rozporządzenia eIDAS",
+    "name": "Rozporządzenie Parlamentu Europejskiego i Rady (UE) nr 910/2014 z dnia 23 lipca 2014 r. (eIDAS)",
+    "publication": "Dz. Urz. UE L 257 z 28.08.2014",
+    "url": "https://eur-lex.europa.eu/legal-content/PL/TXT/?uri=CELEX:32014R0910"
+  },
+  {
+    "id": "RW2690",
+    "shortName": "rozporządzenia 2024/2690",
+    "name": "Rozporządzenie wykonawcze Komisji (UE) 2024/2690 z dnia 17 października 2024 r.",
+    "publication": "Dz. Urz. UE L 2024/2690 z 18.10.2024",
+    "url": "https://eur-lex.europa.eu/legal-content/PL/TXT/?uri=CELEX:32024R2690"
+  },
+  {
+    "id": "RD1366",
+    "shortName": "rozporządzenia 2024/1366",
+    "name": "Rozporządzenie delegowane Komisji (UE) 2024/1366 z dnia 11 marca 2024 r. (kodeks sieci dotyczący cyberbezpieczeństwa)",
+    "publication": "Dz. Urz. UE L 2024/1366 z 24.05.2024",
+    "url": "https://eur-lex.europa.eu/legal-content/PL/TXT/?uri=CELEX:32024R1366"
+  },
+  {
+    "id": "PKE",
+    "shortName": "Prawa komunikacji elektronicznej",
+    "name": "Ustawa z dnia 12 lipca 2024 r. – Prawo komunikacji elektronicznej",
+    "publication": "Dz.U. 2024 poz. 1221 ze zm."
+  },
+  {
+    "id": "KC",
+    "shortName": "Kodeksu cywilnego",
+    "name": "Ustawa z dnia 23 kwietnia 1964 r. – Kodeks cywilny"
+  },
+  {
+    "id": "PP",
+    "shortName": "Prawa przedsiębiorców",
+    "name": "Ustawa z dnia 6 marca 2018 r. – Prawo przedsiębiorców"
+  },
+  {
+    "id": "MC",
+    "shortName": "komunikatu Ministra Cyfryzacji",
+    "name": "Komunikat Ministra Cyfryzacji z dnia 8 kwietnia 2026 r. w sprawie harmonogramu wpisów do wykazu",
+    "publication": "Dz. Urz. MC 2026 poz. 7"
+  },
+  {
+    "id": "QA",
+    "shortName": "Q&A Ministerstwa Cyfryzacji",
+    "name": "Ministerstwo Cyfryzacji, Q&A „Nowelizacja ustawy o krajowym systemie cyberbezpieczeństwa”",
+    "publication": "aktualizacje z czerwca i października 2026 r.",
+    "url": "https://www.cyber.gov.pl/assets/pdf/faq-ksc.pdf",
+    "note": "Dokument nie jest wiążący, ale opisuje praktykę organów."
+  }
+]

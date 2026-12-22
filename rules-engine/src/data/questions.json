@@ -1,0 +1,2359 @@
+{
+  "blocks": [
+    {
+      "id": "S",
+      "name": "Start",
+      "description": "Nazwa oceny i potwierdzenie zasad."
+    },
+    {
+      "id": "A",
+      "name": "Wyłączenia ustawowe",
+      "description": "Podmioty, do których ustawa nie ma zastosowania."
+    },
+    {
+      "id": "B",
+      "name": "Decyzje organów i statusy szczególne",
+      "description": "Status nadany decyzją, dawny operator usługi kluczowej, podmiot krytyczny."
+    },
+    {
+      "id": "C",
+      "name": "Charakter podmiotu",
+      "description": "Przedsiębiorca i sektor publiczny."
+    },
+    {
+      "id": "D",
+      "name": "Podmioty publiczne",
+      "description": "Rodzaj jednostki państwowej lub samorządowej."
+    },
+    {
+      "id": "E",
+      "name": "Zakres terytorialny",
+      "description": "Siedziba i działalność w Polsce."
+    },
+    {
+      "id": "F",
+      "name": "Działalność",
+      "description": "Sektory, rodzaje działalności i pytania kontrolne z załączników do ustawy."
+    },
+    {
+      "id": "G",
+      "name": "Główne miejsce prowadzenia działalności",
+      "description": "Dotyczy usług cyfrowych."
+    },
+    {
+      "id": "H",
+      "name": "Wielkość i grupa kapitałowa",
+      "description": "Zatrudnienie, obrót, suma bilansowa i powiązania. Dane służą tylko do obliczenia kategorii i nie są zapisywane."
+    },
+    {
+      "id": "I",
+      "name": "Informacje uzupełniające",
+      "description": "Dane potrzebne do terminów i adnotacji."
+    },
+    {
+      "id": "J",
+      "name": "Ryzyko uznania decyzją organu",
+      "description": "Przesłanki z art. 7l ustawy."
+    }
+  ],
+  "conditions": {
+    "LISTED_UNIT": {
+      "any": [
+        {
+          "question": "D1",
+          "notEquals": "OTHER"
+        },
+        {
+          "question": "D2",
+          "notEquals": "OTHER"
+        },
+        {
+          "question": "D3",
+          "notEquals": "OTHER"
+        },
+        {
+          "question": "D4",
+          "notEquals": "OTHER"
+        }
+      ]
+    },
+    "UNLISTED_UNIT": {
+      "any": [
+        {
+          "question": "D1",
+          "equals": "OTHER"
+        },
+        {
+          "question": "D2",
+          "equals": "OTHER"
+        },
+        {
+          "question": "D3",
+          "equals": "OTHER"
+        },
+        {
+          "question": "D4",
+          "equals": "OTHER"
+        }
+      ]
+    },
+    "PUBLIC_ENTITY": {
+      "any": [
+        {
+          "question": "D1",
+          "noneOf": ["UNIVERSITY_OR_PAN", "PUBLIC_HEALTHCARE_FACILITY", "OTHER"]
+        },
+        {
+          "question": "D2",
+          "noneOf": ["PUBLIC_HEALTHCARE_FACILITY", "OTHER"]
+        },
+        {
+          "question": "D3",
+          "noneOf": ["PUBLIC_HEALTHCARE_FACILITY", "OTHER"]
+        },
+        {
+          "question": "D4",
+          "noneOf": ["PUBLIC_HEALTHCARE_FACILITY", "OTHER"]
+        }
+      ]
+    },
+    "OPERATES_IN_POLAND": {
+      "any": [
+        {
+          "question": "E1",
+          "equals": "PL"
+        },
+        {
+          "question": "E2",
+          "oneOf": ["BRANCH", "CROSS_BORDER"]
+        },
+        {
+          "all": [
+            {
+              "named": "LISTED_UNIT"
+            },
+            {
+              "not": {
+                "named": "PUBLIC_ENTITY"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "SURVEY_CONTINUES": {
+      "all": [
+        {
+          "question": "A1",
+          "equals": "NONE_OF_THESE"
+        },
+        {
+          "any": [
+            {
+              "named": "LISTED_UNIT"
+            },
+            {
+              "named": "OPERATES_IN_POLAND"
+            }
+          ]
+        }
+      ]
+    },
+    "DIGITAL_SERVICES": {
+      "all": [
+        {
+          "activityInGroup": "DIGITAL"
+        },
+        {
+          "not": {
+            "named": "PUBLIC_ENTITY"
+          }
+        }
+      ]
+    },
+    "SIZE_CHECK": {
+      "any": [
+        {
+          "all": [
+            {
+              "question": "C1",
+              "notEquals": "NO"
+            },
+            {
+              "activityOutsideGroup": "PUBLIC"
+            }
+          ]
+        },
+        {
+          "activity": "Z1.IC.9"
+        }
+      ]
+    },
+    "HAS_GROUP": {
+      "all": [
+        {
+          "named": "SIZE_CHECK"
+        },
+        {
+          "question": "H1",
+          "equals": "YES"
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "id": "S1",
+      "block": "S",
+      "type": "text",
+      "text": "Nazwa podmiotu lub robocza nazwa oceny",
+      "required": false,
+      "affectsStatus": false,
+      "persistent": false,
+      "condition": {
+        "always": true
+      },
+      "localOnly": true,
+      "maxLength": 120,
+      "help": {
+        "text": "Nazwa trafia tylko do raportu tworzonego w przeglądarce. Nie jest wysyłana na serwer.",
+        "legalBasis": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "S2",
+      "block": "S",
+      "type": "text",
+      "text": "Krótki opis działalności",
+      "required": false,
+      "affectsStatus": false,
+      "persistent": false,
+      "condition": {
+        "always": true
+      },
+      "localOnly": true,
+      "maxLength": 500,
+      "help": {
+        "text": "Opis trafia tylko do raportu tworzonego w przeglądarce. Pomaga udokumentować samoocenę.",
+        "legalBasis": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "S3",
+      "block": "S",
+      "type": "confirmation",
+      "text": "Rozumiem, że wynik jest samooceną opartą na moich odpowiedziach, a nie poradą prawną. O statusie podmiotu rozstrzygają ustawa o krajowym systemie cyberbezpieczeństwa i jej załączniki.",
+      "required": true,
+      "affectsStatus": false,
+      "persistent": true,
+      "condition": {
+        "always": true
+      }
+    },
+    {
+      "id": "A1",
+      "block": "A",
+      "type": "singleChoice",
+      "text": "Czy podmiot należy do jednej z poniższych kategorii?",
+      "required": true,
+      "affectsStatus": false,
+      "persistent": true,
+      "condition": {
+        "always": true
+      },
+      "options": [
+        {
+          "code": "SPECIAL_SERVICE",
+          "label": "Służba specjalna w rozumieniu art. 11 ustawy o Agencji Bezpieczeństwa Wewnętrznego oraz Agencji Wywiadu",
+          "effect": {
+            "ending": {
+              "status": "NOT_COVERED",
+              "rule": "KSC-WYL-2",
+              "reason": "EXCLUSION"
+            }
+          }
+        },
+        {
+          "code": "DEFENCE_UNIT",
+          "label": "Jednostka podległa Ministrowi Obrony Narodowej lub przez niego nadzorowana"
+        },
+        {
+          "code": "ABW_AW_HEALTHCARE",
+          "label": "Podmiot wykonujący działalność leczniczą utworzony przez Szefa Agencji Bezpieczeństwa Wewnętrznego lub Szefa Agencji Wywiadu",
+          "effect": {
+            "ending": {
+              "status": "NOT_COVERED",
+              "rule": "KSC-WYL-1",
+              "reason": "EXCLUSION"
+            }
+          }
+        },
+        {
+          "code": "NONE_OF_THESE",
+          "label": "Żadna z powyższych"
+        }
+      ],
+      "help": {
+        "text": "Służbami specjalnymi są Agencja Bezpieczeństwa Wewnętrznego, Agencja Wywiadu, Służba Kontrwywiadu Wojskowego, Służba Wywiadu Wojskowego i Centralne Biuro Antykorupcyjne. Sama działalność w obszarze obronności, bezpieczeństwa publicznego lub ścigania przestępstw nie wyłącza podmiotu spod ustawy. Na przykład Policję ocenia się jako podmiot publiczny w bloku D.",
+        "legalBasis": ["KSC art. 1 ust. 2 pkt 3", "KSC art. 5 ust. 10"],
+        "rules": ["KSC-WYL-1", "KSC-WYL-2"]
+      }
+    },
+    {
+      "id": "A2",
+      "block": "A",
+      "type": "singleChoice",
+      "text": "Czy Minister Obrony Narodowej wskazał podmiot decyzją jako podmiot kluczowy lub ważny?",
+      "required": true,
+      "affectsStatus": true,
+      "persistent": true,
+      "condition": {
+        "question": "A1",
+        "equals": "DEFENCE_UNIT"
+      },
+      "options": [
+        {
+          "code": "DECISION_ESSENTIAL",
+          "label": "Tak, jako podmiot kluczowy",
+          "effect": {
+            "ending": {
+              "status": "ESSENTIAL",
+              "rule": "KSC-DEC-MON"
+            }
+          }
+        },
+        {
+          "code": "DECISION_IMPORTANT",
+          "label": "Tak, jako podmiot ważny",
+          "effect": {
+            "ending": {
+              "status": "IMPORTANT",
+              "rule": "KSC-DEC-MON"
+            }
+          }
+        },
+        {
+          "code": "NONE",
+          "label": "Nie",
+          "effect": {
+            "ending": {
+              "status": "NOT_COVERED",
+              "rule": "KSC-WYL-2",
+              "reason": "EXCLUSION"
+            }
+          }
+        },
+        {
+          "code": "DONT_KNOW",
+          "label": "Nie wiem",
+          "effect": {
+            "variants": ["NONE", "DECISION_IMPORTANT", "DECISION_ESSENTIAL"]
+          }
+        }
+      ],
+      "help": {
+        "text": "Decyzja Ministra Obrony Narodowej nie podlega ogłoszeniu i określa sektor, a w razie potrzeby podsektor podmiotu. Zapytaj komórkę prawną jednostki.",
+        "legalBasis": ["KSC art. 5 ust. 11"],
+        "rules": ["KSC-DEC-MON", "KSC-WYL-2"]
+      }
+    },
+    {
+      "id": "B1",
+      "block": "B",
+      "type": "singleChoice",
+      "text": "Czy podmiot otrzymał decyzję o uznaniu go za podmiot kluczowy lub ważny?",
+      "required": true,
+      "affectsStatus": true,
+      "persistent": true,
+      "condition": {
+        "question": "A1",
+        "equals": "NONE_OF_THESE"
+      },
+      "options": [
+        {
+          "code": "DECISION_7L_ESSENTIAL",
+          "label": "Tak: decyzja organu właściwego do spraw cyberbezpieczeństwa o uznaniu za podmiot kluczowy (art. 7l ust. 2 pkt 1)",
+          "effect": {
+            "grants": {
+              "status": "ESSENTIAL",
+              "rule": "KSC-K-4e",
+              "origin": "DECISION"
+            }
+          }
+        },
+        {
+          "code": "DECISION_7L_IMPORTANT",
+          "label": "Tak: decyzja organu właściwego do spraw cyberbezpieczeństwa o uznaniu za podmiot ważny (art. 7l ust. 2 pkt 2)",
+          "effect": {
+            "grants": {
+              "status": "IMPORTANT",
+              "rule": "KSC-W-6",
+              "origin": "DECISION"
+            }
+          }
+        },
+        {
+          "code": "DECISION_7M",
+          "label": "Tak: decyzja ministra właściwego do spraw informatyzacji o uznaniu państwowej osoby prawnej za podmiot kluczowy (art. 7m)",
+          "effect": {
+            "grants": {
+              "status": "ESSENTIAL",
+              "rule": "KSC-K-4f",
+              "origin": "DECISION"
+            },
+            "activities": ["Z1.PU.1r"]
+          }
+        },
+        {
+          "code": "NONE",
+          "label": "Nie"
+        },
+        {
+          "code": "DONT_KNOW",
+          "label": "Nie wiem",
+          "effect": {
+            "variants": ["NONE", "DECISION_7L_IMPORTANT", "DECISION_7L_ESSENTIAL", "DECISION_7M"]
+          }
+        }
+      ],
+      "help": {
+        "text": "Organ może uznać decyzją za kluczowy lub ważny podmiot z załącznika nr 1 lub 2, który nie spełnia warunków ustawy, jeśli na przykład jako jedyny świadczy usługę o kluczowym znaczeniu. Decyzja podlega natychmiastowemu wykonaniu, a terminy biegną od dnia jej doręczenia.",
+        "legalBasis": ["KSC art. 7l ust. 1", "KSC art. 7l ust. 2", "KSC art. 7m ust. 1"],
+        "rules": ["KSC-DEC-7l", "KSC-DEC-7m", "KSC-K-4e", "KSC-K-4f", "KSC-W-6"]
+      }
+    },
+    {
+      "id": "B2",
+      "block": "B",
+      "type": "date",
+      "text": "Data doręczenia decyzji",
+      "required": true,
+      "affectsStatus": false,
+      "persistent": true,
+      "condition": {
+        "question": "B1",
+        "oneOf": ["DECISION_7L_ESSENTIAL", "DECISION_7L_IMPORTANT", "DECISION_7M"]
+      },
+      "dateRange": {
+        "from": "AMENDMENT_EFFECTIVE_DATE",
+        "to": "ASSESSMENT_DATE"
+      },
+      "missingMessage": "V-08",
+      "help": {
+        "text": "Od dnia doręczenia liczy się 6 miesięcy na uzupełnienie danych w wykazie, 12 miesięcy na wdrożenie obowiązków i 24 miesiące na pierwszy audyt podmiotu kluczowego.",
+        "legalBasis": ["KSC art. 7l ust. 3 pkt 2", "KSC art. 7l ust. 7", "KSC art. 7m ust. 3", "KSC art. 7m ust. 6"],
+        "rules": ["KSC-DEC-7l", "KSC-DEC-7m"]
+      }
+    },
+    {
+      "id": "B3",
+      "block": "B",
+      "type": "singleChoice",
+      "text": "Czy przed 3 kwietnia 2026 r. podmiot był operatorem usługi kluczowej wyznaczonym decyzją na podstawie dotychczasowych przepisów o krajowym systemie cyberbezpieczeństwa?",
+      "required": true,
+      "affectsStatus": true,
+      "persistent": true,
+      "condition": {
+        "question": "A1",
+        "equals": "NONE_OF_THESE"
+      },
+      "options": [
+        {
+          "code": "YES",
+          "label": "Tak",
+          "effect": {
+            "grants": {
+              "status": "ESSENTIAL",
+              "rule": "KSC-PRZEJ-OUK",
+              "origin": "OES"
+            }
+          }
+        },
+        {
+          "code": "NO",
+          "label": "Nie"
+        },
+        {
+          "code": "DONT_KNOW",
+          "label": "Nie wiem",
+          "effect": {
+            "variants": ["NO", "YES"]
+          }
+        }
+      ],
+      "help": {
+        "text": "Dotychczasowi operatorzy usług kluczowych stali się podmiotami kluczowymi z mocy przepisów przejściowych ustawy z 23 stycznia 2026 r. i są wpisywani do wykazu z urzędu. Audyt prowadzą w dotychczasowym cyklu trzyletnim, bez odroczenia.",
+        "legalBasis": ["NOWELA art. 22 ust. 1", "NOWELA art. 25"],
+        "rules": ["KSC-PRZEJ-OUK"]
+      }
+    },
+    {
+      "id": "B4",
+      "block": "B",
+      "type": "singleChoice",
+      "text": "Czy podmiot został zidentyfikowany jako podmiot krytyczny w rozumieniu dyrektywy (UE) 2022/2557 (CER)?",
+      "required": true,
+      "affectsStatus": true,
+      "persistent": true,
+      "condition": {
+        "question": "A1",
+        "equals": "NONE_OF_THESE"
+      },
+      "options": [
+        {
+          "code": "YES",
+          "label": "Tak",
+          "effect": {
+            "grants": {
+              "status": "ESSENTIAL",
+              "rule": "KSC-K-4c",
+              "origin": "STATUTE"
+            }
+          }
+        },
+        {
+          "code": "NO",
+          "label": "Nie"
+        },
+        {
+          "code": "DONT_KNOW",
+          "label": "Nie wiem",
+          "effect": {
+            "variants": ["NO", "YES"]
+          }
+        }
+      ],
+      "help": {
+        "text": "Podmiot krytyczny to podmiot zidentyfikowany przez państwo i wpisany do wykazu podmiotów krytycznych na podstawie ustawy o zarządzaniu kryzysowym, w brzmieniu obowiązującym od {CRITICAL_ENTITIES_FROM}. Odpowiedz „Tak” tylko wtedy, gdy podmiot otrzymał informację o takim wpisie. Dawny status operatora infrastruktury krytycznej nie wystarcza. Podmiot krytyczny jest kluczowy bez względu na wielkość.",
+        "legalBasis": ["KSC art. 2 pkt 11c", "KSC art. 5 ust. 1 pkt 4 lit. c", "KSC art. 7a ust. 2 pkt 4"],
+        "rules": ["KSC-K-4c"]
+      }
+    },
+    {
+      "id": "C1",
+      "block": "C",
+      "type": "singleChoice",
+      "text": "Czy podmiot jest przedsiębiorcą, czyli wykonuje we własnym imieniu działalność gospodarczą w rozumieniu ustawy – Prawo przedsiębiorców?",
+      "required": true,
+      "affectsStatus": true,
+      "persistent": true,
+      "condition": {
+        "question": "A1",
+        "equals": "NONE_OF_THESE"
+      },
+      "options": [
+        {
+          "code": "YES",
+          "label": "Tak"
+        },
+        {
+          "code": "NO",
+          "label": "Nie"
+        },
+        {
+          "code": "DONT_KNOW",
+          "label": "Nie wiem",
+          "effect": {
+            "variants": ["YES", "NO"]
+          }
+        }
+      ],
+      "help": {
+        "text": "Przedsiębiorcami są między innymi spółki handlowe (także komunalne i Skarbu Państwa), osoby prowadzące jednoosobową działalność gospodarczą i spółdzielnie prowadzące działalność gospodarczą. Przedsiębiorcami nie są między innymi urzędy, jednostki i zakłady budżetowe, samodzielne publiczne zakłady opieki zdrowotnej (SP ZOZ), co do zasady uczelnie publiczne, a także fundacje i stowarzyszenia bez działalności gospodarczej. Odpowiedź ma duże znaczenie: podmiot, który nie jest przedsiębiorcą, a jest wskazany w załączniku nr 1, jest kluczowy bez względu na wielkość.",
+        "legalBasis": ["KSC art. 5 ust. 1 pkt 4 lit. g", "KSC art. 5 ust. 2 pkt 7"],
+        "rules": ["KSC-K-4g", "KSC-W-7", "KSC-LECZ"]
+      }
+    },
+    {
+      "id": "C2",
+      "block": "C",
+      "type": "singleChoice",
+      "text": "Czy podmiot należy do sektora publicznego?",
+      "required": true,
+      "affectsStatus": false,
+      "persistent": true,
+      "condition": {
+        "question": "A1",
+        "equals": "NONE_OF_THESE"
+      },
+      "options": [
+        {
+          "code": "NO",
+          "label": "Nie"
+        },
+        {
+          "code": "STATE",
+          "label": "Tak: jednostka państwowa albo instytucja wymieniona w ustawie z nazwy (np. urząd, sąd, agencja, NBP, BGK, wojewódzki fundusz ochrony środowiska)"
+        },
+        {
+          "code": "VOIVODESHIP",
+          "label": "Tak: jednostka, instytucja kultury lub spółka samorządu województwa"
+        },
+        {
+          "code": "COUNTY",
+          "label": "Tak: jednostka, instytucja kultury lub spółka samorządu powiatu"
+        },
+        {
+          "code": "MUNICIPALITY",
+          "label": "Tak: jednostka, instytucja kultury lub spółka samorządu gminy (także miasta na prawach powiatu)"
+        }
+      ],
+      "help": {
+        "text": "O tym, czy jednostka jest podmiotem publicznym w rozumieniu ustawy, decyduje zamknięty katalog z sektora „Podmioty publiczne” w załącznikach nr 1 i 2. Udział Skarbu Państwa lub samorządu w kapitale spółki nie zmienia jej kategorii wielkości. Podmiot publiczny nie jest trzecią kategorią: zawsze jest kluczowy albo ważny.",
+        "legalBasis": ["KSC art. 2 pkt 11b", "KSC art. 5 ust. 3"],
+        "rules": ["KSC-K-4d", "KSC-W-8", "KSC-WIEL-PUBL"]
+      }
+    },
+    {
+      "id": "D1",
+      "block": "D",
+      "type": "singleChoice",
+      "text": "Jaki to rodzaj jednostki państwowej?",
+      "required": true,
+      "affectsStatus": false,
+      "persistent": true,
+      "condition": {
+        "question": "C2",
+        "equals": "STATE"
+      },
+      "options": [
+        {
+          "code": "PUBLIC_AUTHORITY",
+          "label": "Organ władzy publicznej (w tym administracji rządowej), organ kontroli państwowej lub ochrony prawa, sąd lub trybunał albo urząd obsługujący taki organ",
+          "effect": {
+            "activities": ["Z1.PU.1a"],
+            "setAnswer": {
+              "question": "C1",
+              "value": "NO"
+            }
+          }
+        },
+        {
+          "code": "BUDGETARY_UNIT",
+          "label": "Państwowa jednostka budżetowa",
+          "effect": {
+            "activities": ["Z1.PU.1b"],
+            "setAnswer": {
+              "question": "C1",
+              "value": "NO"
+            }
+          }
+        },
+        {
+          "code": "HEALTHCARE_BUDGETARY_UNIT",
+          "label": "Państwowa jednostka budżetowa wykonująca działalność leczniczą",
+          "effect": {
+            "activities": ["Z1.PU.1b", "Z1.ZD.1"],
+            "setAnswer": {
+              "question": "C1",
+              "value": "NO"
+            }
+          }
+        },
+        {
+          "code": "EXECUTIVE_AGENCY",
+          "label": "Agencja wykonawcza",
+          "effect": {
+            "activities": ["Z1.PU.1b"]
+          }
+        },
+        {
+          "code": "BUDGETARY_ECONOMY_INSTITUTION",
+          "label": "Instytucja gospodarki budżetowej",
+          "effect": {
+            "activities": ["Z1.PU.1b"]
+          }
+        },
+        {
+          "code": "ZUS_KRUS",
+          "label": "Zakład Ubezpieczeń Społecznych lub Kasa Rolniczego Ubezpieczenia Społecznego",
+          "effect": {
+            "activities": ["Z1.PU.1b"]
+          }
+        },
+        {
+          "code": "NFZ",
+          "label": "Narodowy Fundusz Zdrowia",
+          "effect": {
+            "activities": ["Z1.PU.1b"]
+          }
+        },
+        {
+          "code": "STATE_CULTURAL_INSTITUTION",
+          "label": "Państwowa instytucja kultury",
+          "effect": {
+            "activities": ["Z1.PU.1c"]
+          }
+        },
+        {
+          "code": "RESEARCH_INSTITUTE",
+          "label": "Instytut badawczy",
+          "effect": {
+            "activities": ["Z1.PU.1d"]
+          }
+        },
+        {
+          "code": "NBP",
+          "label": "Narodowy Bank Polski",
+          "effect": {
+            "activities": ["Z1.PU.1e"]
+          }
+        },
+        {
+          "code": "BGK",
+          "label": "Bank Gospodarstwa Krajowego",
+          "effect": {
+            "activities": ["Z1.PU.1f"]
+          }
+        },
+        {
+          "code": "UDT",
+          "label": "Urząd Dozoru Technicznego",
+          "effect": {
+            "activities": ["Z1.PU.1g"]
+          }
+        },
+        {
+          "code": "PAZP",
+          "label": "Polska Agencja Żeglugi Powietrznej",
+          "effect": {
+            "activities": ["Z1.PU.1h"]
+          }
+        },
+        {
+          "code": "PCA",
+          "label": "Polskie Centrum Akredytacji",
+          "effect": {
+            "activities": ["Z1.PU.1i"]
+          }
+        },
+        {
+          "code": "UKNF",
+          "label": "Urząd Komisji Nadzoru Finansowego",
+          "effect": {
+            "activities": ["Z1.PU.1j"]
+          }
+        },
+        {
+          "code": "PAP",
+          "label": "Polska Agencja Prasowa",
+          "effect": {
+            "activities": ["Z1.PU.1k"]
+          }
+        },
+        {
+          "code": "POLISH_WATERS",
+          "label": "Państwowe Gospodarstwo Wodne Wody Polskie",
+          "effect": {
+            "activities": ["Z1.PU.1l"]
+          }
+        },
+        {
+          "code": "PFR_DEVELOPMENT_INSTITUTION",
+          "label": "Polski Fundusz Rozwoju lub inna instytucja rozwoju z art. 2 ust. 1 pkt 1 i 3–6 ustawy o systemie instytucji rozwoju",
+          "effect": {
+            "activities": ["Z1.PU.1m"]
+          }
+        },
+        {
+          "code": "NFOSIGW",
+          "label": "Narodowy Fundusz Ochrony Środowiska i Gospodarki Wodnej",
+          "effect": {
+            "activities": ["Z1.PU.1n"]
+          }
+        },
+        {
+          "code": "WFOSIGW",
+          "label": "Wojewódzki fundusz ochrony środowiska i gospodarki wodnej",
+          "effect": {
+            "activities": ["Z1.PU.1o"]
+          }
+        },
+        {
+          "code": "PFRON",
+          "label": "Państwowy Fundusz Rehabilitacji Osób Niepełnosprawnych",
+          "effect": {
+            "activities": ["Z1.PU.1p"]
+          }
+        },
+        {
+          "code": "ZUOP",
+          "label": "Zakład Unieszkodliwiania Odpadów Promieniotwórczych z siedzibą w Otwocku-Świerku",
+          "effect": {
+            "activities": ["Z1.PU.1q"]
+          }
+        },
+        {
+          "code": "FINANCE_MINISTRY_IT_COMPANY",
+          "label": "Spółka z art. 2 ust. 1 ustawy z 29 kwietnia 2016 r. o szczególnych zasadach wykonywania niektórych zadań dotyczących informatyzacji (budżet i finanse publiczne)",
+          "effect": {
+            "activities": ["Z1.PU.1s"]
+          }
+        },
+        {
+          "code": "UNIVERSITY_OR_PAN",
+          "label": "Uczelnia, federacja podmiotów systemu szkolnictwa wyższego i nauki, Polska Akademia Nauk lub jej instytut naukowy, międzynarodowy instytut naukowy, Centrum Łukasiewicz lub instytut Sieci Badawczej Łukasiewicz, Centrum Medyczne Kształcenia Podyplomowego, Polska Akademia Umiejętności",
+          "effect": {
+            "activities": ["Z2.BA.2"]
+          }
+        },
+        {
+          "code": "PUBLIC_HEALTHCARE_FACILITY",
+          "label": "Samodzielny publiczny zakład opieki zdrowotnej (SP ZOZ)",
+          "effect": {
+            "activities": ["Z1.ZD.1"],
+            "setAnswer": {
+              "question": "C1",
+              "value": "NO"
+            }
+          }
+        },
+        {
+          "code": "OTHER",
+          "label": "Inna jednostka państwowa"
+        }
+      ],
+      "help": {
+        "text": "Załącznik nr 1 obejmuje jednostki sektora finansów publicznych z art. 9 pkt 1, 3, 5–6, 8 i 9 ustawy o finansach publicznych oraz instytucje wymienione z nazwy. Państwową osobę prawną uznaną za podmiot kluczowy decyzją z art. 7m wskazuje się w pytaniu B1.",
+        "legalBasis": ["KSC art. 2 pkt 11b", "KSC art. 5 ust. 1 pkt 4 lit. d", "KSC zał. 1 „Podmioty publiczne” pkt 1"],
+        "rules": ["KSC-K-4d", "KSC-LEX-NBP", "KSC-LECZ", "KSC-W-7"]
+      }
+    },
+    {
+      "id": "D2",
+      "block": "D",
+      "type": "singleChoice",
+      "text": "Jaki to rodzaj jednostki samorządu województwa?",
+      "required": true,
+      "affectsStatus": false,
+      "persistent": true,
+      "condition": {
+        "question": "C2",
+        "equals": "VOIVODESHIP"
+      },
+      "options": [
+        {
+          "code": "MARSHAL_OFFICE",
+          "label": "Urząd marszałkowski",
+          "effect": {
+            "activities": ["Z1.PU.2"],
+            "rules": ["KSC-PUBL-WOJ"],
+            "setAnswer": {
+              "question": "C1",
+              "value": "NO"
+            }
+          }
+        },
+        {
+          "code": "VOIVODESHIP_BUDGETARY_UNIT",
+          "label": "Inna wojewódzka jednostka budżetowa lub zakład budżetowy (np. zarząd dróg wojewódzkich, regionalny ośrodek polityki społecznej)",
+          "effect": {
+            "activities": ["Z1.PU.2"],
+            "rules": ["KSC-PUBL-WOJ"],
+            "setAnswer": {
+              "question": "C1",
+              "value": "NO"
+            }
+          }
+        },
+        {
+          "code": "HEALTHCARE_BUDGETARY_UNIT",
+          "label": "Wojewódzka jednostka budżetowa wykonująca działalność leczniczą",
+          "effect": {
+            "activities": ["Z1.PU.2", "Z1.ZD.1"],
+            "rules": ["KSC-PUBL-WOJ"],
+            "setAnswer": {
+              "question": "C1",
+              "value": "NO"
+            }
+          }
+        },
+        {
+          "code": "EDUCATION",
+          "label": "Szkoła, placówka oświatowa lub ich zespół (art. 2 Prawa oświatowego)",
+          "effect": {
+            "activities": ["Z2.PU.1"],
+            "rules": ["KSC-WYL-Z4a"],
+            "setAnswer": {
+              "question": "C1",
+              "value": "NO"
+            }
+          }
+        },
+        {
+          "code": "FOSTER_CARE",
+          "label": "Jednostka wspierania rodziny i systemu pieczy zastępczej",
+          "effect": {
+            "activities": ["Z2.PU.1"],
+            "rules": ["KSC-WYL-Z4a"],
+            "setAnswer": {
+              "question": "C1",
+              "value": "NO"
+            }
+          }
+        },
+        {
+          "code": "SOCIAL_ASSISTANCE",
+          "label": "Jednostka pomocy społecznej (art. 6 pkt 5 ustawy o pomocy społecznej), z wyjątkiem regionalnego ośrodka polityki społecznej",
+          "effect": {
+            "activities": ["Z2.PU.1"],
+            "rules": ["KSC-WYL-Z4a"],
+            "setAnswer": {
+              "question": "C1",
+              "value": "NO"
+            }
+          }
+        },
+        {
+          "code": "VOIVODESHIP_LABOUR_OFFICE",
+          "label": "Wojewódzki urząd pracy",
+          "effect": {
+            "activities": ["Z2.PU.1"],
+            "rules": ["KSC-WYL-Z4a"],
+            "setAnswer": {
+              "question": "C1",
+              "value": "NO"
+            }
+          }
+        },
+        {
+          "code": "LANDSCAPE_PARK",
+          "label": "Park krajobrazowy lub zespół parków",
+          "effect": {
+            "activities": ["Z2.PU.1"],
+            "rules": ["KSC-WYL-Z4a"],
+            "setAnswer": {
+              "question": "C1",
+              "value": "NO"
+            }
+          }
+        },
+        {
+          "code": "SHARED_SERVICE_UNIT",
+          "label": "Jednostka obsługująca (art. 8d ustawy o samorządzie województwa) w zakresie wspólnej obsługi jednostek z pięciu poprzednich pozycji",
+          "effect": {
+            "activities": ["Z2.PU.1"],
+            "rules": ["KSC-WYL-Z4a"],
+            "setAnswer": {
+              "question": "C1",
+              "value": "NO"
+            }
+          }
+        },
+        {
+          "code": "LOCAL_CULTURAL_INSTITUTION",
+          "label": "Samorządowa instytucja kultury",
+          "effect": {
+            "activities": ["Z2.PU.1"]
+          }
+        },
+        {
+          "code": "MUNICIPAL_COMPANY",
+          "label": "Spółka wykonująca zadania o charakterze użyteczności publicznej (art. 1 ust. 2 ustawy o gospodarce komunalnej)",
+          "effect": {
+            "activities": ["Z2.PU.1"]
+          }
+        },
+        {
+          "code": "PUBLIC_HEALTHCARE_FACILITY",
+          "label": "Samodzielny publiczny zakład opieki zdrowotnej (SP ZOZ)",
+          "effect": {
+            "activities": ["Z1.ZD.1"],
+            "setAnswer": {
+              "question": "C1",
+              "value": "NO"
+            }
+          }
+        },
+        {
+          "code": "OTHER",
+          "label": "Inna jednostka"
+        }
+      ],
+      "help": {
+        "text": "Wojewódzkie jednostki i zakłady budżetowe są kluczowe, z wyjątkiem jednostek wymienionych w załączniku nr 1 w pkt 2 lit. a–f. Te wyjątki, instytucje kultury i spółki komunalne są podmiotami publicznymi z załącznika nr 2, więc mogą być ważne.",
+        "legalBasis": ["KSC zał. 1 „Podmioty publiczne” pkt 2", "KSC zał. 2 „Podmioty publiczne”"],
+        "rules": ["KSC-PUBL-WOJ", "KSC-WYL-Z4a", "KSC-W-8"]
+      }
+    },
+    {
+      "id": "D3",
+      "block": "D",
+      "type": "singleChoice",
+      "text": "Jaki to rodzaj jednostki samorządu powiatu?",
+      "required": true,
+      "affectsStatus": false,
+      "persistent": true,
+      "condition": {
+        "question": "C2",
+        "equals": "COUNTY"
+      },
+      "options": [
+        {
+          "code": "COUNTY_OFFICE",
+          "label": "Starostwo powiatowe",
+          "effect": {
+            "activities": ["Z1.PU.3"],
+            "rules": ["KSC-PUBL-POW"],
+            "setAnswer": {
+              "question": "C1",
+              "value": "NO"
+            }
+          }
+        },
+        {
+          "code": "COUNTY_BUDGETARY_UNIT",
+          "label": "Inna powiatowa jednostka budżetowa lub zakład budżetowy (np. powiatowe centrum pomocy rodzinie, powiatowy urząd pracy, szkoła, zarząd dróg powiatowych, dom pomocy społecznej)",
+          "effect": {
+            "activities": ["Z2.PU.1"],
+            "rules": ["KSC-PUBL-POW"],
+            "setAnswer": {
+              "question": "C1",
+              "value": "NO"
+            }
+          }
+        },
+        {
+          "code": "HEALTHCARE_BUDGETARY_UNIT",
+          "label": "Powiatowa jednostka budżetowa wykonująca działalność leczniczą",
+          "effect": {
+            "activities": ["Z2.PU.1", "Z1.ZD.1"],
+            "rules": ["KSC-PUBL-POW"],
+            "setAnswer": {
+              "question": "C1",
+              "value": "NO"
+            }
+          }
+        },
+        {
+          "code": "LOCAL_CULTURAL_INSTITUTION",
+          "label": "Samorządowa instytucja kultury",
+          "effect": {
+            "activities": ["Z2.PU.1"]
+          }
+        },
+        {
+          "code": "MUNICIPAL_COMPANY",
+          "label": "Spółka wykonująca zadania o charakterze użyteczności publicznej",
+          "effect": {
+            "activities": ["Z2.PU.1"]
+          }
+        },
+        {
+          "code": "PUBLIC_HEALTHCARE_FACILITY",
+          "label": "Samodzielny publiczny zakład opieki zdrowotnej (SP ZOZ)",
+          "effect": {
+            "activities": ["Z1.ZD.1"],
+            "setAnswer": {
+              "question": "C1",
+              "value": "NO"
+            }
+          }
+        },
+        {
+          "code": "OTHER",
+          "label": "Inna jednostka"
+        }
+      ],
+      "help": {
+        "text": "W mieście na prawach powiatu nie ma starostwa: urząd miasta jest urzędem gminy. Wróć wtedy do pytania C2 i wybierz samorząd gminy.",
+        "legalBasis": ["KSC zał. 1 „Podmioty publiczne” pkt 3", "KSC zał. 2 „Podmioty publiczne”"],
+        "rules": ["KSC-PUBL-POW", "KSC-W-8"]
+      }
+    },
+    {
+      "id": "D4",
+      "block": "D",
+      "type": "singleChoice",
+      "text": "Jaki to rodzaj jednostki samorządu gminy?",
+      "required": true,
+      "affectsStatus": false,
+      "persistent": true,
+      "condition": {
+        "question": "C2",
+        "equals": "MUNICIPALITY"
+      },
+      "options": [
+        {
+          "code": "MUNICIPAL_OFFICE",
+          "label": "Urząd gminy (także urząd miasta i urząd miasta na prawach powiatu)",
+          "effect": {
+            "setAnswer": {
+              "question": "C1",
+              "value": "NO"
+            }
+          }
+        },
+        {
+          "code": "MUNICIPAL_BUDGETARY_UNIT",
+          "label": "Inna gminna jednostka budżetowa lub zakład budżetowy (np. szkoła, ośrodek pomocy społecznej, centrum usług wspólnych, zakład gospodarki komunalnej w formie zakładu budżetowego)",
+          "effect": {
+            "activities": ["Z2.PU.1"],
+            "setAnswer": {
+              "question": "C1",
+              "value": "NO"
+            }
+          }
+        },
+        {
+          "code": "HEALTHCARE_BUDGETARY_UNIT",
+          "label": "Gminna jednostka budżetowa wykonująca działalność leczniczą",
+          "effect": {
+            "activities": ["Z2.PU.1", "Z1.ZD.1"],
+            "setAnswer": {
+              "question": "C1",
+              "value": "NO"
+            }
+          }
+        },
+        {
+          "code": "LOCAL_CULTURAL_INSTITUTION",
+          "label": "Samorządowa instytucja kultury",
+          "effect": {
+            "activities": ["Z2.PU.1"]
+          }
+        },
+        {
+          "code": "MUNICIPAL_COMPANY",
+          "label": "Spółka wykonująca zadania o charakterze użyteczności publicznej (np. wodociągi, komunikacja miejska, gospodarka odpadami)",
+          "effect": {
+            "activities": ["Z2.PU.1"]
+          }
+        },
+        {
+          "code": "PUBLIC_HEALTHCARE_FACILITY",
+          "label": "Samodzielny publiczny zakład opieki zdrowotnej (SP ZOZ)",
+          "effect": {
+            "activities": ["Z1.ZD.1"],
+            "setAnswer": {
+              "question": "C1",
+              "value": "NO"
+            }
+          }
+        },
+        {
+          "code": "OTHER",
+          "label": "Inna jednostka"
+        }
+      ],
+      "help": {
+        "text": "Zakład gospodarki komunalnej może działać jako zakład budżetowy albo jako spółka. Sprawdź formę w statucie, bo zakład budżetowy nie jest przedsiębiorcą, a spółka jest.",
+        "legalBasis": ["KSC zał. 1 „Podmioty publiczne” pkt 4", "KSC zał. 2 „Podmioty publiczne”"],
+        "rules": ["KSC-PUBL-GMINA", "KSC-W-8"]
+      }
+    },
+    {
+      "id": "D5",
+      "block": "D",
+      "type": "singleChoice",
+      "text": "Ile osób urząd gminy zatrudniał na dzień 1 stycznia bieżącego roku na podstawie umowy o pracę, w przeliczeniu na pełne etaty?",
+      "required": true,
+      "affectsStatus": true,
+      "persistent": true,
+      "condition": {
+        "question": "D4",
+        "equals": "MUNICIPAL_OFFICE"
+      },
+      "options": [
+        {
+          "code": "AT_LEAST_50",
+          "label": "50 etatów lub więcej",
+          "effect": {
+            "activities": ["Z1.PU.4"],
+            "rules": ["KSC-PUBL-GMINA"]
+          }
+        },
+        {
+          "code": "BELOW_50",
+          "label": "Mniej niż 50 etatów",
+          "effect": {
+            "activities": ["Z2.PU.1"],
+            "rules": ["KSC-PUBL-GMINA", "KSC-WYL-Z4b"]
+          }
+        },
+        {
+          "code": "DONT_KNOW",
+          "label": "Nie wiem",
+          "effect": {
+            "variants": ["BELOW_50", "AT_LEAST_50"]
+          }
+        }
+      ],
+      "help": {
+        "text": "Liczy się stan na 1 stycznia roku oceny, tylko umowy o pracę, w przeliczeniu na pełny wymiar czasu pracy. Mniejszy urząd gminy jest podmiotem ważnym jako samorządowa jednostka budżetowa z załącznika nr 2. Urząd, który własnym referatem dostarcza wodę lub odprowadza ścieki, zaznacza dodatkowo te sektory w pytaniu F1 i jest kluczowy bez względu na zatrudnienie.",
+        "legalBasis": ["KSC zał. 1 „Podmioty publiczne” pkt 4", "QA pkt 1.8", "QA pkt 2.6", "QA pkt 3.24"],
+        "rules": ["KSC-PUBL-GMINA", "KSC-WYL-Z4b"]
+      }
+    },
+    {
+      "id": "D6",
+      "block": "D",
+      "type": "singleChoice",
+      "text": "Czy jednostka realizuje zadania publiczne z wykorzystaniem systemów informacyjnych?",
+      "required": true,
+      "affectsStatus": true,
+      "persistent": true,
+      "condition": {
+        "activity": "Z2.PU.1"
+      },
+      "concernsActivity": "Z2.PU.1",
+      "options": [
+        {
+          "code": "YES",
+          "label": "Tak"
+        },
+        {
+          "code": "NO",
+          "label": "Nie",
+          "effect": {
+            "rejection": {
+              "rule": "KSC-WYL-Z10",
+              "reason": "PUBLIC_WITHOUT_IT_SYSTEMS"
+            }
+          }
+        },
+        {
+          "code": "DONT_KNOW",
+          "label": "Nie wiem",
+          "effect": {
+            "variants": ["YES", "NO"]
+          }
+        }
+      ],
+      "help": {
+        "text": "System informacyjny to system teleinformatyczny albo urządzenia z oprogramowaniem przetwarzające dane, wraz z tymi danymi. W praktyce chodzi na przykład o systemy dziedzinowe, ewidencje, e-usługi, systemy finansowo-księgowe i pocztę elektroniczną. Dla podmiotu publicznego „usługą” jest także zadanie publiczne.",
+        "legalBasis": ["KSC art. 2 pkt 14", "KSC art. 2a", "KSC art. 5 ust. 2 pkt 8"],
+        "rules": ["KSC-W-8", "KSC-WYL-Z10"]
+      }
+    },
+    {
+      "id": "E1",
+      "block": "E",
+      "type": "singleChoice",
+      "text": "Gdzie podmiot ma siedzibę (a osoba fizyczna miejsce zamieszkania)?",
+      "required": true,
+      "affectsStatus": false,
+      "persistent": true,
+      "condition": {
+        "all": [
+          {
+            "question": "A1",
+            "equals": "NONE_OF_THESE"
+          },
+          {
+            "any": [
+              {
+                "question": "C2",
+                "equals": "NO"
+              },
+              {
+                "named": "UNLISTED_UNIT"
+              }
+            ]
+          }
+        ]
+      },
+      "options": [
+        {
+          "code": "PL",
+          "label": "W Polsce"
+        },
+        {
+          "code": "OTHER_EU",
+          "label": "W innym państwie Unii Europejskiej"
+        },
+        {
+          "code": "OUTSIDE_EU",
+          "label": "Poza Unią Europejską"
+        }
+      ],
+      "help": {
+        "text": "Ustawa obejmuje podmioty, które mają w Polsce miejsce zamieszkania albo prowadzą tu działalność przez siedzibę, oddział lub transgranicznie.",
+        "legalBasis": ["KSC art. 5a ust. 1"],
+        "rules": ["KSC-TER-1"]
+      }
+    },
+    {
+      "id": "E2",
+      "block": "E",
+      "type": "singleChoice",
+      "text": "Czy podmiot prowadzi działalność lub świadczy usługi na terytorium Polski?",
+      "required": true,
+      "affectsStatus": false,
+      "persistent": true,
+      "condition": {
+        "question": "E1",
+        "notEquals": "PL"
+      },
+      "options": [
+        {
+          "code": "BRANCH",
+          "label": "Tak, przez oddział, zakład lub inną jednostkę w Polsce"
+        },
+        {
+          "code": "CROSS_BORDER",
+          "label": "Tak, bez jednostki w Polsce: świadczy usługi w Polsce w ramach działalności transgranicznej"
+        },
+        {
+          "code": "NONE",
+          "label": "Nie",
+          "effect": {
+            "ending": {
+              "status": "NOT_COVERED",
+              "rule": "KSC-TER-1",
+              "reason": "TERRITORY"
+            }
+          }
+        }
+      ],
+      "help": {
+        "text": "Sama dostępność strony internetowej lub adresu e-mail nie oznacza, że podmiot świadczy usługi w Polsce. Liczą się na przykład oferta skierowana do polskich klientów, ceny w złotych i dostawa do Polski. Przedsiębiorca komunikacji elektronicznej podlega ustawie, jeśli świadczy usługi w Polsce. Dla usług cyfrowych decyduje dodatkowo główne miejsce prowadzenia działalności (blok G).",
+        "legalBasis": ["KSC art. 5a ust. 1", "KSC art. 5a ust. 2", "NIS2 motyw 116"],
+        "rules": ["KSC-TER-1", "KSC-TER-2"]
+      }
+    },
+    {
+      "id": "F1",
+      "block": "F",
+      "type": "multipleChoice",
+      "text": "W jakich sektorach podmiot prowadzi działalność? Zaznacz wszystkie pasujące.",
+      "required": true,
+      "affectsStatus": false,
+      "persistent": true,
+      "condition": {
+        "named": "SURVEY_CONTINUES"
+      },
+      "optionsSource": "SECTORS",
+      "options": [
+        {
+          "code": "OTHER_IT",
+          "label": "Inna działalność IT: tworzenie lub sprzedaż oprogramowania, sprzedaż sprzętu, integracja systemów"
+        },
+        {
+          "code": "NONE",
+          "label": "Żadne z powyższych",
+          "exclusive": true,
+          "effect": {
+            "noMatch": {
+              "rule": "KSC-ZAKRES",
+              "reason": "NO_LISTED_ACTIVITY"
+            }
+          }
+        }
+      ],
+      "help": {
+        "text": "Decyduje katalog z załączników nr 1 i 2 do ustawy, a nie ogólne opisy sektorów z dyrektywy. Zaznacz każdą działalność z listy, którą podmiot faktycznie prowadzi, także pomocniczą. Przy wodzie, ściekach i odpadach liczy się tylko działalność główna. Kody PKD są wskazówką, a decyduje faktyczna działalność (kody PKD 2007 są ważne do {PKD_2007_TO}). Podmiot publiczny, który poza zadaniami publicznymi nie prowadzi działalności z listy, wybiera „Żadne z powyższych”. Dostarczanie wody i odprowadzanie ścieków własną jednostką to działalność z listy.",
+        "legalBasis": ["KSC zał. 1", "KSC zał. 2", "QA pkt 1.1", "QA pkt 2.7", "QA pkt 2.8", "QA pkt 3.24"],
+        "rules": ["KSC-PIER", "KSC-IT-DOSTAWCA"]
+      }
+    },
+    {
+      "id": "F2",
+      "block": "F",
+      "type": "multipleChoice",
+      "text": "Jaki rodzaj działalności prowadzi podmiot w sektorze „{sector}”? Zaznacz wszystkie pasujące.",
+      "required": true,
+      "affectsStatus": false,
+      "persistent": true,
+      "condition": {
+        "named": "SURVEY_CONTINUES"
+      },
+      "optionsSource": "SECTOR_ACTIVITIES",
+      "perSectorOf": "F1",
+      "options": [
+        {
+          "code": "NONE_IN_SECTOR",
+          "label": "Żaden z wymienionych",
+          "exclusive": true,
+          "effect": {
+            "noMatch": {
+              "rule": "KSC-ZAKRES",
+              "reason": "NO_LISTED_ACTIVITY"
+            }
+          }
+        }
+      ],
+      "help": {
+        "text": "Pod każdą odpowiedzią jest dosłowne brzmienie załącznika do ustawy. Jeśli opis nie pasuje do działalności podmiotu, nie zaznaczaj go.",
+        "legalBasis": ["KSC zał. 1", "KSC zał. 2"],
+        "rules": ["KSC-PIER"]
+      }
+    },
+    {
+      "id": "F3.IT",
+      "block": "F",
+      "type": "multipleChoice",
+      "text": "Czy podmiot świadczy którąś z tych usług?",
+      "required": true,
+      "affectsStatus": true,
+      "persistent": true,
+      "condition": {
+        "question": "F1",
+        "contains": "OTHER_IT"
+      },
+      "options": [
+        {
+          "code": "CLOUD",
+          "label": "Chmura obliczeniowa",
+          "effect": {
+            "activities": ["Z1.IC.4"]
+          }
+        },
+        {
+          "code": "DC",
+          "label": "Centrum przetwarzania danych",
+          "effect": {
+            "activities": ["Z1.IC.5"]
+          }
+        },
+        {
+          "code": "CDN",
+          "label": "Sieć dostarczania treści (CDN)",
+          "effect": {
+            "activities": ["Z1.IC.6"]
+          }
+        },
+        {
+          "code": "MSP",
+          "label": "Usługi zarządzane: utrzymanie, administracja lub wsparcie systemów klientów",
+          "effect": {
+            "activities": ["Z1.ICT.1"]
+          }
+        },
+        {
+          "code": "MSSP",
+          "label": "Usługi zarządzane w zakresie cyberbezpieczeństwa: SOC, obsługa incydentów, testy bezpieczeństwa, audyty, doradztwo",
+          "effect": {
+            "activities": ["Z1.ICT.2"]
+          }
+        },
+        {
+          "code": "MARKET",
+          "label": "Internetowa platforma handlowa",
+          "effect": {
+            "activities": ["Z2.CY.1"]
+          }
+        },
+        {
+          "code": "SEARCH",
+          "label": "Wyszukiwarka internetowa",
+          "effect": {
+            "activities": ["Z2.CY.2"]
+          }
+        },
+        {
+          "code": "SOCIAL",
+          "label": "Platforma społecznościowa",
+          "effect": {
+            "activities": ["Z2.CY.3"]
+          }
+        },
+        {
+          "code": "DNS",
+          "label": "Usługi DNS",
+          "effect": {
+            "activities": ["Z1.IC.2"]
+          }
+        },
+        {
+          "code": "DOMAIN_REGISTRATION",
+          "label": "Rejestracja nazw domen",
+          "effect": {
+            "activities": ["Z1.IC.8"]
+          }
+        },
+        {
+          "code": "TSP",
+          "label": "Usługi zaufania (np. podpis elektroniczny, znakowanie czasem)",
+          "effect": {
+            "activities": ["Z1.IC.7"]
+          }
+        },
+        {
+          "code": "NO",
+          "label": "Żadna: tylko oprogramowanie, sprzęt, integracja albo odsprzedaż cudzych usług",
+          "exclusive": true,
+          "effect": {
+            "noMatch": {
+              "rule": "KSC-IT-DOSTAWCA",
+              "reason": "IT_OUTSIDE_SCOPE"
+            }
+          }
+        }
+      ],
+      "help": {
+        "text": "Firma technologiczna podlega ustawie tylko wtedy, gdy sama jest jednym z ustawowych rodzajów podmiotów. Sama rola dostawcy oprogramowania lub sprzętu dla podmiotów kluczowych i ważnych nie wystarcza, choć klienci mogą wymagać od niej zabezpieczeń w umowach.",
+        "legalBasis": ["KSC zał. 1", "KSC zał. 2", "KSC art. 8 ust. 1 pkt 2 lit. e", "QA pkt 1.23", "QA pkt 1.38"],
+        "rules": ["KSC-IT-DOSTAWCA"]
+      }
+    },
+    {
+      "id": "G1",
+      "block": "G",
+      "type": "singleChoice",
+      "text": "W którym państwie ma siedzibę kierownik podmiotu, który podejmuje decyzje w sprawie systemu zarządzania bezpieczeństwem informacji (SZBI)?",
+      "required": true,
+      "affectsStatus": false,
+      "persistent": true,
+      "condition": {
+        "named": "DIGITAL_SERVICES"
+      },
+      "suggestions": [
+        {
+          "condition": {
+            "any": [
+              {
+                "question": "E1",
+                "equals": "PL"
+              },
+              {
+                "named": "LISTED_UNIT"
+              }
+            ]
+          },
+          "value": "PL"
+        }
+      ],
+      "options": [
+        {
+          "code": "PL",
+          "label": "W Polsce",
+          "effect": {
+            "jurisdiction": {
+              "country": "PL",
+              "rule": "KSC-TER-3"
+            }
+          }
+        },
+        {
+          "code": "OTHER_EU",
+          "label": "W innym państwie Unii Europejskiej",
+          "effect": {
+            "jurisdiction": {
+              "country": "OTHER_EU",
+              "rule": "KSC-TER-3"
+            }
+          }
+        },
+        {
+          "code": "OUTSIDE_EU_OR_UNCLEAR",
+          "label": "Poza Unią Europejską albo nie da się tego ustalić"
+        }
+      ],
+      "help": {
+        "text": "Dostawca usług cyfrowych podlega polskiej ustawie tylko wtedy, gdy Polska jest jego głównym miejscem prowadzenia działalności. Liczy się miejsce, w którym zapadają decyzje o zarządzaniu ryzykiem cyberbezpieczeństwa. Lokalizacja serwerów o tym nie przesądza.",
+        "legalBasis": ["KSC art. 5a ust. 3", "KSC art. 5a ust. 4", "NIS2 motyw 114"],
+        "rules": ["KSC-TER-3"]
+      }
+    },
+    {
+      "id": "G2",
+      "block": "G",
+      "type": "singleChoice",
+      "text": "W którym państwie Unii Europejskiej są realizowane zadania związane z SZBI?",
+      "required": true,
+      "affectsStatus": false,
+      "persistent": true,
+      "condition": {
+        "question": "G1",
+        "equals": "OUTSIDE_EU_OR_UNCLEAR"
+      },
+      "options": [
+        {
+          "code": "PL",
+          "label": "W Polsce",
+          "effect": {
+            "jurisdiction": {
+              "country": "PL",
+              "rule": "KSC-TER-3"
+            }
+          }
+        },
+        {
+          "code": "OTHER_EU",
+          "label": "W innym państwie Unii Europejskiej",
+          "effect": {
+            "jurisdiction": {
+              "country": "OTHER_EU",
+              "rule": "KSC-TER-3"
+            }
+          }
+        },
+        {
+          "code": "UNCLEAR",
+          "label": "Nie da się ustalić albo poza Unią Europejską"
+        }
+      ],
+      "help": {
+        "text": "To drugi krok ustalania głównego miejsca prowadzenia działalności, gdy nie wiadomo, gdzie ma siedzibę kierownik podejmujący decyzje.",
+        "legalBasis": ["KSC art. 5a ust. 5"],
+        "rules": ["KSC-TER-3"]
+      }
+    },
+    {
+      "id": "G3",
+      "block": "G",
+      "type": "singleChoice",
+      "text": "W którym państwie Unii Europejskiej podmiot zatrudnia najwięcej osób?",
+      "required": true,
+      "affectsStatus": false,
+      "persistent": true,
+      "condition": {
+        "question": "G2",
+        "equals": "UNCLEAR"
+      },
+      "options": [
+        {
+          "code": "PL",
+          "label": "W Polsce",
+          "effect": {
+            "jurisdiction": {
+              "country": "PL",
+              "rule": "KSC-TER-3"
+            }
+          }
+        },
+        {
+          "code": "OTHER_EU",
+          "label": "W innym państwie Unii Europejskiej",
+          "effect": {
+            "jurisdiction": {
+              "country": "OTHER_EU",
+              "rule": "KSC-TER-3"
+            }
+          }
+        },
+        {
+          "code": "NONE_IN_EU",
+          "label": "Podmiot nie ma jednostki organizacyjnej ani pracowników w Unii Europejskiej"
+        }
+      ],
+      "help": {
+        "text": "To trzeci krok: decyduje państwo, w którym podmiot ma największą liczbę zatrudnionych w porównaniu z innymi państwami Unii Europejskiej.",
+        "legalBasis": ["KSC art. 5a ust. 6"],
+        "rules": ["KSC-TER-3"]
+      }
+    },
+    {
+      "id": "G4",
+      "block": "G",
+      "type": "singleChoice",
+      "text": "Czy podmiot wyznaczył przedstawiciela, który ma jednostkę organizacyjną w Unii Europejskiej?",
+      "required": true,
+      "affectsStatus": false,
+      "persistent": true,
+      "condition": {
+        "question": "G3",
+        "equals": "NONE_IN_EU"
+      },
+      "options": [
+        {
+          "code": "PL",
+          "label": "Tak, w Polsce",
+          "effect": {
+            "jurisdiction": {
+              "country": "PL",
+              "rule": "KSC-TER-4"
+            }
+          }
+        },
+        {
+          "code": "OTHER_EU",
+          "label": "Tak, w innym państwie Unii Europejskiej",
+          "effect": {
+            "jurisdiction": {
+              "country": "OTHER_EU",
+              "rule": "KSC-TER-4"
+            }
+          }
+        },
+        {
+          "code": "NONE",
+          "label": "Nie",
+          "effect": {
+            "jurisdiction": {
+              "country": "PL",
+              "rule": "KSC-TER-4"
+            }
+          }
+        }
+      ],
+      "help": {
+        "text": "Dostawca usług cyfrowych bez jednostki w Unii Europejskiej, który oferuje usługi w Polsce, wyznacza przedstawiciela w Polsce, chyba że wyznaczył go w innym państwie Unii Europejskiej.",
+        "legalBasis": ["KSC art. 5a ust. 7", "KSC art. 5a ust. 9"],
+        "rules": ["KSC-TER-4"]
+      }
+    },
+    {
+      "id": "H1",
+      "block": "H",
+      "type": "singleChoice",
+      "text": "Czy podmiot ma przedsiębiorstwa partnerskie lub powiązane, także zagraniczne (np. należy do grupy kapitałowej, ma udziałowca z co najmniej 25% udziałów albo sam ma takie udziały)?",
+      "required": true,
+      "affectsStatus": false,
+      "persistent": true,
+      "condition": {
+        "named": "SIZE_CHECK"
+      },
+      "options": [
+        {
+          "code": "YES",
+          "label": "Tak"
+        },
+        {
+          "code": "NO",
+          "label": "Nie"
+        }
+      ],
+      "help": {
+        "text": "Do danych dolicza się w całości przedsiębiorstwa powiązane (kontrolujące lub kontrolowane), a partnerskie (co najmniej 25% udziałów lub głosów) proporcjonalnie do udziału. Udział podmiotów publicznych w kapitale nie zmienia kategorii wielkości.",
+        "legalBasis": ["GBER zał. I art. 3", "GBER zał. I art. 6", "KSC art. 5 ust. 3", "QA pkt 1.5", "QA pkt 1.45"],
+        "rules": ["KSC-GRUPA-K", "KSC-GRUPA-W", "KSC-WIEL-PUBL"]
+      }
+    },
+    {
+      "id": "H2",
+      "block": "H",
+      "type": "singleChoice",
+      "text": "W jakiej walucie podajesz dane finansowe?",
+      "required": true,
+      "affectsStatus": false,
+      "persistent": true,
+      "condition": {
+        "named": "SIZE_CHECK"
+      },
+      "options": [
+        {
+          "code": "PLN",
+          "label": "Złoty (PLN)"
+        },
+        {
+          "code": "EUR",
+          "label": "Euro (EUR)"
+        }
+      ],
+      "help": {
+        "text": "Progi wielkości są w euro. Kwoty w złotych przelicza się po średnim kursie NBP z ostatniego dnia roku obrotowego. Ustawa nie wskazuje kursu, więc przyjęto zasadę z Prawa przedsiębiorców.",
+        "legalBasis": ["GBER zał. I art. 2"],
+        "rules": ["KSC-WIEL-KURS"]
+      }
+    },
+    {
+      "id": "H3",
+      "block": "H",
+      "type": "date",
+      "text": "Dzień bilansowy ostatniego sporządzonego sprawozdania finansowego",
+      "required": true,
+      "affectsStatus": false,
+      "persistent": true,
+      "condition": {
+        "named": "SIZE_CHECK"
+      },
+      "dateRange": {
+        "to": "ASSESSMENT_DATE"
+      },
+      "help": {
+        "text": "Status zależny od wielkości bada się według stanu na dzień sporządzenia sprawozdania finansowego, dlatego liczy się ostatnie sprawozdanie, które już sporządzono.",
+        "legalBasis": ["KSC art. 5 ust. 5"],
+        "rules": ["KSC-WIEL-DATA"]
+      }
+    },
+    {
+      "id": "H4",
+      "block": "H",
+      "type": "number",
+      "text": "Średnioroczne zatrudnienie w etatach (roczne jednostki robocze, RJR)",
+      "required": true,
+      "affectsStatus": false,
+      "persistent": false,
+      "condition": {
+        "named": "SIZE_CHECK"
+      },
+      "range": {
+        "min": 0,
+        "max": 10000000,
+        "decimals": 1
+      },
+      "help": {
+        "text": "Wlicz pracowników, osoby traktowane jak pracownicy, właścicieli kierujących firmą i wspólników, którzy w niej regularnie pracują. Nie wliczaj praktykantów ani okresów urlopów macierzyńskich i wychowawczych. Gdy podmiot ma przedsiębiorstwa partnerskie lub powiązane, podaj dane łączne. Dane dotyczą całego podmiotu, a nie tylko działalności z załączników.",
+        "legalBasis": ["GBER zał. I art. 5", "QA pkt 3.38"],
+        "rules": ["KSC-WIEL"]
+      }
+    },
+    {
+      "id": "H5",
+      "block": "H",
+      "type": "number",
+      "text": "Roczny obrót (przychody netto ze sprzedaży) całego podmiotu z ostatniego sprawozdania",
+      "required": true,
+      "affectsStatus": false,
+      "persistent": false,
+      "condition": {
+        "named": "SIZE_CHECK"
+      },
+      "range": {
+        "min": 0,
+        "max": 10000000000000,
+        "decimals": 2
+      },
+      "help": {
+        "text": "Podaj pełną kwotę w wybranej walucie. Gdy podmiot ma przedsiębiorstwa partnerskie lub powiązane, podaj dane łączne.",
+        "legalBasis": ["GBER zał. I art. 2", "QA pkt 3.38"],
+        "rules": ["KSC-WIEL"]
+      }
+    },
+    {
+      "id": "H6",
+      "block": "H",
+      "type": "number",
+      "text": "Całkowity bilans roczny (suma bilansowa) z ostatniego sprawozdania",
+      "required": true,
+      "affectsStatus": false,
+      "persistent": false,
+      "condition": {
+        "named": "SIZE_CHECK"
+      },
+      "range": {
+        "min": 0,
+        "max": 10000000000000,
+        "decimals": 2
+      },
+      "help": {
+        "text": "Podaj pełną kwotę w wybranej walucie. Wystarczy, że jeden z dwóch progów finansowych (obrót albo suma bilansowa) nie jest przekroczony.",
+        "legalBasis": ["GBER zał. I art. 2"],
+        "rules": ["KSC-WIEL"]
+      }
+    },
+    {
+      "id": "H7",
+      "block": "H",
+      "type": "number",
+      "text": "Średni kurs euro według NBP (tabela A) z dnia bilansowego",
+      "required": true,
+      "affectsStatus": false,
+      "persistent": false,
+      "condition": {
+        "all": [
+          {
+            "named": "SIZE_CHECK"
+          },
+          {
+            "question": "H2",
+            "equals": "PLN"
+          }
+        ]
+      },
+      "range": {
+        "min": 0,
+        "max": 100,
+        "decimals": 4,
+        "exclusiveMin": true
+      },
+      "missingMessage": "V-09",
+      "help": {
+        "text": "Jeśli tego dnia NBP nie opublikował tabeli, liczy się ostatnia tabela przed tym dniem.",
+        "legalBasis": [],
+        "rules": ["KSC-WIEL-KURS"]
+      }
+    },
+    {
+      "id": "H8a",
+      "block": "H",
+      "type": "number",
+      "text": "Dane własne: średnioroczne zatrudnienie (RJR), bez przedsiębiorstw partnerskich i powiązanych",
+      "required": true,
+      "affectsStatus": false,
+      "persistent": false,
+      "condition": {
+        "named": "HAS_GROUP"
+      },
+      "range": {
+        "min": 0,
+        "max": 10000000,
+        "decimals": 1
+      },
+      "help": {
+        "text": "Dane własne pozwalają sprawdzić, czy podmiot miałby ten sam status bez danych grupy.",
+        "legalBasis": ["KSC art. 5 ust. 6", "KSC art. 5 ust. 7"],
+        "rules": ["KSC-GRUPA-K", "KSC-GRUPA-W"]
+      }
+    },
+    {
+      "id": "H8b",
+      "block": "H",
+      "type": "number",
+      "text": "Dane własne: roczny obrót",
+      "required": true,
+      "affectsStatus": false,
+      "persistent": false,
+      "condition": {
+        "named": "HAS_GROUP"
+      },
+      "range": {
+        "min": 0,
+        "max": 10000000000000,
+        "decimals": 2
+      }
+    },
+    {
+      "id": "H8c",
+      "block": "H",
+      "type": "number",
+      "text": "Dane własne: suma bilansowa",
+      "required": true,
+      "affectsStatus": false,
+      "persistent": false,
+      "condition": {
+        "named": "HAS_GROUP"
+      },
+      "range": {
+        "min": 0,
+        "max": 10000000000000,
+        "decimals": 2
+      }
+    },
+    {
+      "id": "H9",
+      "block": "H",
+      "type": "singleChoice",
+      "text": "Czy system informacyjny, którego podmiot używa do świadczenia usług, jest niezależny od systemów przedsiębiorstw partnerskich lub powiązanych?",
+      "required": true,
+      "affectsStatus": true,
+      "persistent": true,
+      "condition": {
+        "named": "HAS_GROUP"
+      },
+      "options": [
+        {
+          "code": "YES",
+          "label": "Tak"
+        },
+        {
+          "code": "NO",
+          "label": "Nie"
+        },
+        {
+          "code": "DONT_KNOW",
+          "label": "Nie wiem",
+          "effect": {
+            "variants": ["NO", "YES"]
+          }
+        }
+      ],
+      "help": {
+        "text": "Systemy są niezależne, gdy usługa nie wymaga systemów przedsiębiorstwa powiązanego albo gdy dałoby się je zastąpić w akceptowalnym czasie i koszcie. Do wyjątku wystarczy jedna przesłanka: niezależny system albo brak wspólnego świadczenia usług. Ocenę trzeba udokumentować, na przykład notatką zatwierdzoną przez zarząd, i aktualizować po każdym sprawozdaniu oraz zmianie struktury grupy.",
+        "legalBasis": ["KSC art. 5 ust. 6", "KSC art. 5 ust. 7", "QA pkt 1.6"],
+        "rules": ["KSC-GRUPA-K", "KSC-GRUPA-W"]
+      }
+    },
+    {
+      "id": "H10",
+      "block": "H",
+      "type": "singleChoice",
+      "text": "Czy podmiot świadczy usługi wspólnie z przedsiębiorstwami partnerskimi lub powiązanymi?",
+      "required": true,
+      "affectsStatus": true,
+      "persistent": true,
+      "condition": {
+        "named": "HAS_GROUP"
+      },
+      "options": [
+        {
+          "code": "YES",
+          "label": "Tak"
+        },
+        {
+          "code": "NO",
+          "label": "Nie"
+        },
+        {
+          "code": "DONT_KNOW",
+          "label": "Nie wiem",
+          "effect": {
+            "variants": ["YES", "NO"]
+          }
+        }
+      ],
+      "help": {
+        "text": "Odpowiedź „Nie” spełnia drugą, samodzielną przesłankę wyjątku dla podmiotów z grup kapitałowych.",
+        "legalBasis": ["KSC art. 5 ust. 6", "KSC art. 5 ust. 7", "QA pkt 1.6"],
+        "rules": ["KSC-GRUPA-K", "KSC-GRUPA-W"]
+      }
+    },
+    {
+      "id": "H11",
+      "block": "H",
+      "type": "singleChoice",
+      "text": "Ile osób zatrudnia podmiot leczniczy?",
+      "required": true,
+      "affectsStatus": true,
+      "persistent": true,
+      "condition": {
+        "all": [
+          {
+            "activityInGroup": "HEALTHCARE"
+          },
+          {
+            "question": "C1",
+            "oneOf": ["NO", "DONT_KNOW"]
+          }
+        ]
+      },
+      "options": [
+        {
+          "code": "BELOW_50",
+          "label": "Mniej niż 50 osób"
+        },
+        {
+          "code": "FROM_50_TO_249",
+          "label": "Od 50 do 249 osób"
+        },
+        {
+          "code": "AT_LEAST_250",
+          "label": "250 osób lub więcej"
+        },
+        {
+          "code": "DONT_KNOW",
+          "label": "Nie wiem",
+          "effect": {
+            "variants": ["BELOW_50", "FROM_50_TO_249", "AT_LEAST_250"]
+          }
+        }
+      ],
+      "help": {
+        "text": "Liczą się osoby, a nie etaty: pracownicy na pełnym i niepełnym etacie oraz osoby na umowach cywilnoprawnych, według stanu na dzień sporządzenia ostatniego sprawozdania finansowego. Podmiot leczniczy, który nie jest przedsiębiorcą i zatrudnia mniej niż 50 osób, nie podlega ustawie z tytułu działalności leczniczej.",
+        "legalBasis": ["KSC art. 5 ust. 8", "QA pkt 3.20", "QA pkt 3.23"],
+        "rules": ["KSC-LECZ"]
+      }
+    },
+    {
+      "id": "H12",
+      "block": "H",
+      "type": "singleChoice",
+      "text": "Jaki status wielkości miał podmiot przed ostatnim sprawozdaniem finansowym, czyli według sprawozdania za poprzedni rok obrotowy, z uwzględnieniem zasady dwóch lat?",
+      "required": true,
+      "affectsStatus": false,
+      "persistent": false,
+      "condition": {
+        "named": "SIZE_CHECK"
+      },
+      "options": [
+        {
+          "code": "SAME",
+          "label": "Taki sam jak kategoria obliczona z podanych danych"
+        },
+        {
+          "code": "MICRO",
+          "label": "Mikroprzedsiębiorca"
+        },
+        {
+          "code": "SMALL",
+          "label": "Mały przedsiębiorca"
+        },
+        {
+          "code": "MEDIUM",
+          "label": "Średni przedsiębiorca"
+        },
+        {
+          "code": "LARGE",
+          "label": "Duży przedsiębiorca"
+        },
+        {
+          "code": "FIRST_YEAR",
+          "label": "Podmiot nie ma poprzedniego zamkniętego roku obrotowego"
+        },
+        {
+          "code": "DONT_KNOW",
+          "label": "Nie wiem"
+        }
+      ],
+      "help": {
+        "text": "Jednorazowe przekroczenie progu albo spadek poniżej niego nie zmienia statusu. Status zmienia się dopiero, gdy sytuacja powtórzy się w dwóch kolejnych latach obrotowych. Na przykład spółka była mała, a za 2025 r. pierwszy raz przekroczyła próg średniego przedsiębiorcy, więc nadal jest mała. Nowy podmiot bez zamkniętego roku obrotowego podaje dane szacunkowe za bieżący rok.",
+        "legalBasis": ["GBER zał. I art. 4", "QA pkt 1.46"],
+        "rules": ["KSC-WIEL-DATA"]
+      }
+    },
+    {
+      "id": "H12a",
+      "block": "H",
+      "type": "singleChoice",
+      "text": "Do jakiej kategorii zaliczały podmiot same dane ze sprawozdania za poprzedni rok obrotowy?",
+      "required": true,
+      "affectsStatus": true,
+      "persistent": false,
+      "condition": {
+        "all": [
+          {
+            "named": "SIZE_CHECK"
+          },
+          {
+            "categoryDiffersFrom": "H12"
+          }
+        ]
+      },
+      "missingMessage": "V-14",
+      "options": [
+        {
+          "code": "MICRO",
+          "label": "Mikroprzedsiębiorca"
+        },
+        {
+          "code": "SMALL",
+          "label": "Mały przedsiębiorca"
+        },
+        {
+          "code": "MEDIUM",
+          "label": "Średni przedsiębiorca"
+        },
+        {
+          "code": "LARGE",
+          "label": "Duży przedsiębiorca"
+        },
+        {
+          "code": "DONT_KNOW",
+          "label": "Nie wiem",
+          "effect": {
+            "variants": ["MICRO", "SMALL", "MEDIUM", "LARGE"]
+          }
+        }
+      ],
+      "help": {
+        "text": "Porównanie dwóch kolejnych lat pokazuje, czy zmiana kategorii się potwierdziła.",
+        "legalBasis": ["GBER zał. I art. 4", "QA pkt 1.46"],
+        "rules": ["KSC-WIEL-DATA"]
+      }
+    },
+    {
+      "id": "I1",
+      "block": "I",
+      "type": "singleChoice",
+      "text": "Czy podmiot jest podmiotem finansowym w rozumieniu rozporządzenia DORA (art. 2 ust. 1 lit. a–t), np. bankiem, zakładem ubezpieczeń, firmą inwestycyjną, instytucją płatniczą lub instytucją pieniądza elektronicznego?",
+      "required": true,
+      "affectsStatus": false,
+      "persistent": true,
+      "condition": {
+        "named": "SURVEY_CONTINUES"
+      },
+      "suggestions": [
+        {
+          "condition": {
+            "activityInGroup": "FIN_DORA"
+          },
+          "value": "YES"
+        }
+      ],
+      "options": [
+        {
+          "code": "YES",
+          "label": "Tak"
+        },
+        {
+          "code": "NO",
+          "label": "Nie"
+        },
+        {
+          "code": "DONT_KNOW",
+          "label": "Nie wiem"
+        }
+      ],
+      "help": {
+        "text": "Podmiot finansowy, który nie jest kluczowy ani ważny, i tak stosuje niektóre przepisy ustawy, na przykład o dostawcach wysokiego ryzyka.",
+        "legalBasis": ["KSC art. 2 pkt 11a", "KSC art. 67k ust. 1", "KSC art. 67k ust. 2"],
+        "rules": ["KSC-LEX-FIN-INNE", "KSC-LEX-DORA"]
+      }
+    },
+    {
+      "id": "I2",
+      "block": "I",
+      "type": "singleChoice",
+      "text": "Od kiedy podmiot spełnia warunki wskazane w ankiecie (prowadzi tę działalność w obecnej skali)?",
+      "required": true,
+      "affectsStatus": false,
+      "persistent": true,
+      "condition": {
+        "named": "SURVEY_CONTINUES"
+      },
+      "options": [
+        {
+          "code": "BEFORE_AMENDMENT",
+          "label": "Najpóźniej od {AMENDMENT_EFFECTIVE_DATE}"
+        },
+        {
+          "code": "AFTER_AMENDMENT",
+          "label": "Od późniejszego dnia"
+        },
+        {
+          "code": "DONT_KNOW",
+          "label": "Nie wiem"
+        }
+      ],
+      "help": {
+        "text": "Od tej odpowiedzi zależą terminy: podmioty, które spełniały warunki w dniu wejścia w życie nowelizacji, mają wspólne terminy ustawowe, a pozostałe liczą je od dnia spełnienia warunków.",
+        "legalBasis": ["KSC art. 7c ust. 1", "KSC art. 16", "NOWELA art. 33"],
+        "rules": ["KSC-PRZEJ-TERMINY"]
+      }
+    },
+    {
+      "id": "I3",
+      "block": "I",
+      "type": "date",
+      "text": "Data spełnienia warunków",
+      "required": true,
+      "affectsStatus": false,
+      "persistent": true,
+      "condition": {
+        "question": "I2",
+        "equals": "AFTER_AMENDMENT"
+      },
+      "dateRange": {
+        "from": "MIN_DATE_I3",
+        "to": "ASSESSMENT_DATE"
+      },
+      "missingMessage": "V-11",
+      "help": {
+        "text": "Gdy status zależy od wielkości, jest to dzień sporządzenia (podpisania) sprawozdania finansowego, które drugi rok z rzędu potwierdza kategorię. W innych przypadkach jest to dzień rozpoczęcia działalności albo uzyskania koncesji, zezwolenia lub wpisu. Terminy liczy się od tej daty, a nie od wpisu do wykazu.",
+        "legalBasis": ["KSC art. 5 ust. 5", "KSC art. 7c ust. 1", "KSC art. 16", "QA pkt 1.46", "QA pkt 2.17"],
+        "rules": ["KSC-PRZEJ-TERMINY"]
+      }
+    },
+    {
+      "id": "I4",
+      "block": "I",
+      "type": "singleChoice",
+      "text": "Czy podmiot otrzymał zawiadomienie o wpisie do wykazu z urzędu?",
+      "required": true,
+      "affectsStatus": false,
+      "persistent": true,
+      "condition": {
+        "named": "SURVEY_CONTINUES"
+      },
+      "options": [
+        {
+          "code": "YES",
+          "label": "Tak"
+        },
+        {
+          "code": "NO",
+          "label": "Nie"
+        },
+        {
+          "code": "DONT_KNOW",
+          "label": "Nie wiem"
+        }
+      ],
+      "help": {
+        "text": "Z urzędu minister wpisuje przedsiębiorców telekomunikacyjnych, dostawców usług zaufania, podmioty publiczne i podmioty krytyczne. Organ właściwy może też wpisać podmiot, który nie złożył wniosku w terminie.",
+        "legalBasis": ["KSC art. 7a ust. 2", "KSC art. 7b ust. 1", "KSC art. 7j ust. 1"],
+        "rules": ["KSC-WYK-URZAD", "KSC-WYK-ORGAN"]
+      }
+    },
+    {
+      "id": "I5",
+      "block": "I",
+      "type": "singleChoice",
+      "text": "Jaki jest stan wpisu podmiotu w wykazie podmiotów kluczowych i podmiotów ważnych?",
+      "required": true,
+      "affectsStatus": false,
+      "persistent": true,
+      "condition": {
+        "named": "SURVEY_CONTINUES"
+      },
+      "options": [
+        {
+          "code": "REGISTERED",
+          "label": "Podmiot jest wpisany do wykazu"
+        },
+        {
+          "code": "APPLICATION_SUBMITTED",
+          "label": "Wniosek został złożony"
+        },
+        {
+          "code": "NO",
+          "label": "Podmiot nie jest wpisany i nie złożył wniosku"
+        },
+        {
+          "code": "DONT_KNOW",
+          "label": "Nie wiem"
+        }
+      ],
+      "help": {
+        "text": "Wykaz prowadzi minister właściwy do spraw informatyzacji. Wpis potwierdza status, ale go nie tworzy: status wynika z ustawy.",
+        "legalBasis": ["KSC art. 7c ust. 1", "KSC art. 7d ust. 1", "KSC art. 7d ust. 5"],
+        "rules": ["KSC-WYK-TERMIN", "KSC-WYK-DEKL"]
+      }
+    },
+    {
+      "id": "I6",
+      "block": "I",
+      "type": "singleChoice",
+      "text": "Czy podmiot ma certyfikat ISO/IEC 27001?",
+      "required": true,
+      "affectsStatus": false,
+      "persistent": true,
+      "condition": {
+        "named": "SURVEY_CONTINUES"
+      },
+      "options": [
+        {
+          "code": "YES",
+          "label": "Tak"
+        },
+        {
+          "code": "NO",
+          "label": "Nie"
+        },
+        {
+          "code": "DONT_KNOW",
+          "label": "Nie wiem"
+        }
+      ],
+      "help": {
+        "text": "Certyfikat nie zmienia statusu, ale ułatwia wdrożenie systemu zarządzania bezpieczeństwem informacji.",
+        "legalBasis": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "J1",
+      "block": "J",
+      "type": "multipleChoice",
+      "text": "Czy któraś z poniższych sytuacji dotyczy podmiotu? Zaznacz wszystkie pasujące.",
+      "required": true,
+      "affectsStatus": false,
+      "persistent": true,
+      "condition": {
+        "preliminaryResult": "REJECTED_BY_SIZE"
+      },
+      "options": [
+        {
+          "code": "A_SOLE_PROVIDER",
+          "label": "Jako jedyny świadczy, za pomocą systemu informacyjnego, usługę o kluczowym znaczeniu dla krytycznej działalności społecznej lub gospodarczej"
+        },
+        {
+          "code": "B_SERIOUS_THREAT",
+          "label": "Zakłócenie jego usługi spowodowałoby poważne zagrożenie dla bezpieczeństwa państwa, bezpieczeństwa i porządku publicznego, obronności lub zdrowia publicznego"
+        },
+        {
+          "code": "C_SYSTEMIC_RISK",
+          "label": "Zakłócenie jego usługi spowodowałoby ryzyko systemowe zaprzestania świadczenia usług przez podmioty kluczowe lub ważne"
+        },
+        {
+          "code": "D_SIGNIFICANCE",
+          "label": "Jego usługa ma istotne znaczenie na poziomie wojewódzkim lub krajowym albo dla co najmniej dwóch sektorów z załączników do ustawy"
+        },
+        {
+          "code": "NONE",
+          "label": "Żadna z powyższych",
+          "exclusive": true
+        }
+      ],
+      "help": {
+        "text": "Podmiot z załącznika nr 1 lub 2, który nie spełnia progów wielkości, organ może uznać za kluczowy lub ważny decyzją, jeśli zachodzi co najmniej jedna z tych sytuacji. Do czasu wydania decyzji status się nie zmienia.",
+        "legalBasis": ["KSC art. 7l ust. 1", "KSC art. 7l ust. 2"],
+        "rules": ["KSC-DEC-7l-RYZYKO", "KSC-DEC-7l"]
+      }
+    }
+  ]
+}

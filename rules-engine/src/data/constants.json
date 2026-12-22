@@ -1,0 +1,68 @@
+{
+  "RULES_VERSION": "2026.12.22.2",
+  "LAW_AS_OF": "2026-12-21",
+  "dates": {
+    "AMENDMENT_EFFECTIVE_DATE": "2026-04-03",
+    "MIN_DATE_I3": "2026-04-04",
+    "EX_OFFICIO_REGISTRATION_FROM": "2026-04-13",
+    "EX_OFFICIO_REGISTRATION_TO": "2026-05-06",
+    "SELF_REGISTRATION_FROM": "2026-05-07",
+    "SELF_REGISTRATION_DUE": "2026-10-03",
+    "CRITICAL_ENTITIES_FROM": "2026-07-04",
+    "OES_INCIDENTS_FROM": "2026-10-03",
+    "PKD_2007_TO": "2026-12-31",
+    "FIN3_CHANGE": "2027-01-11",
+    "OBLIGATIONS_DUE": "2027-04-03",
+    "OES_OLD_AUDIT_RULES_BEFORE": "2027-04-04",
+    "ESSENTIAL_AUDIT_DUE": "2028-04-03",
+    "PENALTIES_FROM": "2028-04-03"
+  },
+  "periods": {
+    "APPLICATION_MONTHS": 6,
+    "DATA_COMPLETION_MONTHS": 6,
+    "OBLIGATIONS_MONTHS": 12,
+    "AUDIT_MONTHS": 24,
+    "DATA_CHANGE_DAYS": 14,
+    "OLD_STATEMENT_MONTHS": 18,
+    "ASSESSMENT_RETENTION_DAYS": 365
+  },
+  "sizeThresholds": {
+    "MICRO": {
+      "headcountBelow": 10,
+      "turnoverUpTo": 2000000,
+      "balanceSheetUpTo": 2000000
+    },
+    "SMALL": {
+      "headcountBelow": 50,
+      "turnoverUpTo": 10000000,
+      "balanceSheetUpTo": 10000000
+    },
+    "MEDIUM": {
+      "headcountBelow": 250,
+      "turnoverUpTo": 50000000,
+      "balanceSheetUpTo": 43000000
+    }
+  },
+  "penalties": {
+    "ESSENTIAL": {
+      "amountEur": 10000000,
+      "revenuePercent": 2,
+      "minimumPln": 20000,
+      "baseWithoutRevenueEur": 500000
+    },
+    "IMPORTANT": {
+      "amountEur": 7000000,
+      "revenuePercent": 1.4,
+      "minimumPln": 15000,
+      "baseWithoutRevenueEur": 250000
+    },
+    "SPECIAL_PLN": 100000000,
+    "MANAGER_PERCENT": 300,
+    "PUBLIC_MANAGER_PERCENT": 100
+  },
+  "limits": {
+    "DONT_KNOW": 4,
+    "REQUEST_KB": 16
+  },
+  "REGISTER_URL": "https://wykaz-ksc.gov.pl"
+}

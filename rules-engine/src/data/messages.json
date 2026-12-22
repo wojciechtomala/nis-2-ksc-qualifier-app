@@ -1,0 +1,1069 @@
+{
+  "statuses": [
+    {
+      "id": "ESSENTIAL",
+      "rank": 3,
+      "label": "Podmiot kluczowy",
+      "message": "Na podstawie odpowiedzi podmiot jest podmiotem kluczowym w rozumieniu art. 5 ust. 1 ustawy o krajowym systemie cyberbezpieczeństwa. Status wynika z ustawy, a nie z wpisu do wykazu.",
+      "legalBasis": ["KSC art. 7d ust. 5"]
+    },
+    {
+      "id": "IMPORTANT",
+      "rank": 2,
+      "label": "Podmiot ważny",
+      "message": "Na podstawie odpowiedzi podmiot jest podmiotem ważnym w rozumieniu art. 5 ust. 2 ustawy o krajowym systemie cyberbezpieczeństwa. Status wynika z ustawy, a nie z wpisu do wykazu.",
+      "legalBasis": ["KSC art. 7d ust. 5"]
+    },
+    {
+      "id": "OTHER_MEMBER_STATE",
+      "rank": 1,
+      "label": "Podlega przepisom innego państwa Unii Europejskiej",
+      "message": "Ta działalność podlega przepisom państwa, w którym znajduje się główne miejsce prowadzenia działalności. Polska ustawa o krajowym systemie cyberbezpieczeństwa nie stosuje się do niej.",
+      "legalBasis": ["KSC art. 5a ust. 3"]
+    },
+    {
+      "id": "NOT_COVERED",
+      "rank": 0,
+      "label": "Nie podlega ustawie",
+      "message": "Na podstawie odpowiedzi podmiot nie jest podmiotem kluczowym ani ważnym w rozumieniu ustawy o krajowym systemie cyberbezpieczeństwa.",
+      "legalBasis": []
+    },
+    {
+      "id": "UNDETERMINED",
+      "rank": null,
+      "label": "Wynik zależy od odpowiedzi „nie wiem”",
+      "message": "Wynik może brzmieć: {possibleStatuses}. Ustal odpowiedzi na wskazane pytania i wypełnij ankietę ponownie.",
+      "legalBasis": []
+    }
+  ],
+  "reasons": [
+    {
+      "id": "EXCLUSION",
+      "message": "Ustawa nie obejmuje tego podmiotu.",
+      "variants": [
+        {
+          "condition": {
+            "question": "A1",
+            "equals": "DEFENCE_UNIT"
+          },
+          "text": "Ustawa nie obejmuje jednostek podległych Ministrowi Obrony Narodowej lub przez niego nadzorowanych, chyba że minister wskaże jednostkę decyzją."
+        },
+        {
+          "condition": {
+            "question": "A1",
+            "equals": "SPECIAL_SERVICE"
+          },
+          "text": "Ustawa nie obejmuje służb specjalnych."
+        },
+        {
+          "condition": {
+            "question": "A1",
+            "equals": "ABW_AW_HEALTHCARE"
+          },
+          "text": "Ustawa nie obejmuje podmiotów leczniczych tworzonych przez Szefa Agencji Bezpieczeństwa Wewnętrznego lub Szefa Agencji Wywiadu."
+        }
+      ]
+    },
+    {
+      "id": "TERRITORY",
+      "message": "Podmiot nie ma siedziby ani oddziału w Polsce i nie świadczy tu usług, więc polska ustawa go nie obejmuje."
+    },
+    {
+      "id": "SIZE",
+      "message": "Działalność jest wymieniona w załączniku do ustawy, ale podmiot nie osiąga wymaganej wielkości. Sprawdź jednak wyjątki niezależne od wielkości i możliwość uznania podmiotu decyzją organu."
+    },
+    {
+      "id": "GROUP_EXCEPTION",
+      "message": "Status wynikał tylko z danych grupy kapitałowej, a podmiot spełnia warunek niezależności systemu albo nie świadczy usług wspólnie z grupą."
+    },
+    {
+      "id": "PUBLIC_WITHOUT_IT_SYSTEMS",
+      "message": "Samorządowa jednostka jest podmiotem ważnym tylko wtedy, gdy realizuje zadania publiczne z wykorzystaniem systemów informacyjnych."
+    },
+    {
+      "id": "ENTREPRENEUR_ONLY",
+      "message": "Załącznik do ustawy wymienia w tym miejscu tylko przedsiębiorców, a podmiot nie jest przedsiębiorcą."
+    },
+    {
+      "id": "VERIFICATION_QUESTION",
+      "message": "Działalność nie spełnia warunku zapisanego w definicji lub w załączniku do ustawy."
+    },
+    {
+      "id": "IT_OUTSIDE_SCOPE",
+      "message": "Sama rola dostawcy oprogramowania lub sprzętu nie wystarcza, by podlegać ustawie."
+    },
+    {
+      "id": "NO_LISTED_ACTIVITY",
+      "message": "Działalność podmiotu nie jest wymieniona w załącznikach nr 1 i 2 do ustawy. O objęciu ustawą decyduje zamknięty katalog z tych załączników.",
+      "onlyWithoutActivities": true
+    }
+  ],
+  "categories": [
+    {
+      "id": "MICRO",
+      "label": "mikroprzedsiębiorca"
+    },
+    {
+      "id": "SMALL",
+      "label": "mały przedsiębiorca"
+    },
+    {
+      "id": "MEDIUM",
+      "label": "średni przedsiębiorca"
+    },
+    {
+      "id": "LARGE",
+      "label": "duży przedsiębiorca"
+    }
+  ],
+  "flags": [
+    {
+      "id": "EX_OFFICIO_REGISTRATION",
+      "name": "Wpis do wykazu z urzędu",
+      "condition": {
+        "all": [
+          {
+            "status": ["ESSENTIAL", "IMPORTANT"]
+          },
+          {
+            "any": [
+              {
+                "qualifying": {
+                  "group": "EX_OFFICIO"
+                }
+              },
+              {
+                "question": "B3",
+                "equals": "YES"
+              },
+              {
+                "question": "B4",
+                "equals": "YES"
+              }
+            ]
+          }
+        ]
+      },
+      "texts": [
+        {
+          "text": "Podmiot jest wpisywany do wykazu z urzędu i nie składa wniosku o wpis. Sprawdź zawiadomienie i uzupełnij brakujące dane w ciągu {DATA_COMPLETION_MONTHS} miesięcy od doręczenia wezwania, pod rygorem kary. Działalność, której nie obejmuje wpis z urzędu, zgłoś wnioskiem o zmianę wpisu."
+        }
+      ],
+      "rules": ["KSC-WYK-URZAD"],
+      "legalBasis": ["KSC art. 7b ust. 1", "KSC art. 7b ust. 2", "KSC art. 7b ust. 4"]
+    },
+    {
+      "id": "OES",
+      "name": "Dotychczasowy operator usługi kluczowej",
+      "condition": {
+        "all": [
+          {
+            "status": ["ESSENTIAL", "IMPORTANT"]
+          },
+          {
+            "question": "B3",
+            "equals": "YES"
+          }
+        ]
+      },
+      "texts": [
+        {
+          "text": "Dotychczasowy operator usługi kluczowej jest podmiotem kluczowym z mocy przepisów przejściowych. Audyt prowadzi w dotychczasowym cyklu, co najmniej raz na 3 lata od podpisania raportu z ostatniego audytu, a gdy termin wypada przed {OES_OLD_AUDIT_RULES_BEFORE}, według przepisów sprzed nowelizacji. Nowe zasady zgłaszania incydentów poważnych stosuje według opracowań od {OES_INCIDENTS_FROM}."
+        }
+      ],
+      "rules": ["KSC-PRZEJ-OUK"],
+      "legalBasis": ["NOWELA art. 22 ust. 1", "NOWELA art. 25", "NOWELA art. 33 ust. 4 i 6"]
+    },
+    {
+      "id": "DORA",
+      "name": "Rozporządzenie DORA zamiast części ustawy",
+      "condition": {
+        "qualifying": {
+          "group": "FIN_DORA"
+        }
+      },
+      "texts": [
+        {
+          "text": "Status i obowiązek wpisu do wykazu pozostają, ale przepisy o systemie zarządzania bezpieczeństwem informacji i zgłaszaniu poważnych incydentów zastępuje rozporządzenie DORA. Z ustawy nadal stosuje się między innymi szacowanie ryzyka, przepisy o osobach do kontaktu i systemie S46, obowiązki kierownika i przepisy o dostawcach wysokiego ryzyka."
+        },
+        {
+          "condition": {
+            "qualifying": {
+              "outsideGroup": "FIN_DORA"
+            }
+          },
+          "text": "Wyłączenie dotyczy tylko działalności z sektora bankowości i infrastruktury rynków finansowych. Pozostała działalność z załączników, na przykład usługi chmurowe lub zarządzane, podlega ustawie w pełnym zakresie."
+        },
+        {
+          "condition": {
+            "qualifying": {
+              "activity": "Z1.FIN.4"
+            }
+          },
+          "text": "Potwierdź w Komisji Nadzoru Finansowego, czy spółdzielcza kasa oszczędnościowo-kredytowa stosuje rozporządzenie DORA."
+        },
+        {
+          "condition": {
+            "status": ["ESSENTIAL"]
+          },
+          "text": "Przepis nie wymienia art. 15 ustawy wśród przepisów, które nadal się stosuje, dlatego potwierdź w Komisji Nadzoru Finansowego, czy i kiedy przeprowadzić audyt."
+        }
+      ],
+      "rules": ["KSC-LEX-DORA"],
+      "legalBasis": ["KSC art. 8i ust. 1", "KSC art. 8i ust. 2", "QA pkt 14.13"]
+    },
+    {
+      "id": "OTHER_FINANCIAL",
+      "name": "Podmiot finansowy poza katalogiem",
+      "condition": {
+        "all": [
+          {
+            "status": ["NOT_COVERED"]
+          },
+          {
+            "question": "I1",
+            "equals": "YES"
+          }
+        ]
+      },
+      "texts": [
+        {
+          "text": "Podmiot finansowy, który nie jest kluczowy ani ważny, stosuje przepisy o dostawcach wysokiego ryzyka i poleceniach zabezpieczających (art. 67c, 67d, 67g i 67h ustawy). Nie dotyczy to podmiotów z art. 16 ust. 1 rozporządzenia DORA, na przykład małych i niepowiązanych wzajemnie firm inwestycyjnych."
+        }
+      ],
+      "rules": ["KSC-LEX-FIN-INNE"],
+      "legalBasis": ["KSC art. 67k ust. 1", "KSC art. 67k ust. 2"]
+    },
+    {
+      "id": "NBP",
+      "name": "Narodowy Bank Polski",
+      "condition": {
+        "qualifying": {
+          "activity": "Z1.PU.1e"
+        }
+      },
+      "texts": [
+        {
+          "text": "Do Narodowego Banku Polskiego nie stosuje się art. 67b, 67f i 67g ustawy."
+        }
+      ],
+      "rules": ["KSC-LEX-NBP"],
+      "legalBasis": ["KSC art. 67j ust. 1"]
+    },
+    {
+      "id": "PUBLIC_IMPORTANT",
+      "name": "Ważny podmiot publiczny",
+      "condition": {
+        "all": [
+          {
+            "status": ["IMPORTANT"]
+          },
+          {
+            "qualifying": {
+              "activity": "Z2.PU.1"
+            }
+          }
+        ]
+      },
+      "texts": [
+        {
+          "text": "Ważny podmiot publiczny wdraża uproszczony system zarządzania bezpieczeństwem informacji według załącznika nr 4 i zgłasza incydenty poważne bez wczesnego ostrzeżenia oraz bez sprawozdań okresowych, z postępu i końcowych."
+        }
+      ],
+      "rules": ["KSC-SZBI-ZAL4"],
+      "legalBasis": ["KSC art. 8 ust. 3", "KSC art. 12c", "KSC zał. 4"]
+    },
+    {
+      "id": "ISMS_ANNEX_4",
+      "name": "Uproszczony system dla zadań publicznych",
+      "condition": {
+        "all": [
+          {
+            "status": ["IMPORTANT"]
+          },
+          {
+            "qualifying": {
+              "activity": "Z2.BA.2"
+            }
+          }
+        ]
+      },
+      "texts": [
+        {
+          "text": "W zakresie, w jakim podmiot realizuje zadania publiczne z wykorzystaniem systemów informacyjnych, wdraża uproszczony system zarządzania bezpieczeństwem informacji według załącznika nr 4, chyba że jest organizacją badawczą. Incydenty poważne zgłasza na zasadach ogólnych i wyznacza co najmniej dwie osoby do kontaktu."
+        }
+      ],
+      "rules": ["KSC-SZBI-ZAL4"],
+      "legalBasis": ["KSC art. 8 ust. 3", "KSC zał. 4"]
+    },
+    {
+      "id": "SINGLE_CONTACT",
+      "name": "Jedna osoba do kontaktu",
+      "condition": {
+        "all": [
+          {
+            "status": ["ESSENTIAL", "IMPORTANT"]
+          },
+          {
+            "any": [
+              {
+                "category": ["MICRO", "SMALL"]
+              },
+              {
+                "all": [
+                  {
+                    "status": ["IMPORTANT"]
+                  },
+                  {
+                    "qualifying": {
+                      "activity": "Z2.PU.1"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "texts": [
+        {
+          "text": "Wystarczy co najmniej jedna osoba do kontaktu z podmiotami krajowego systemu cyberbezpieczeństwa. W innych przypadkach wymagane są co najmniej dwie."
+        }
+      ],
+      "rules": ["KSC-KONTAKT-MIKRO"],
+      "legalBasis": ["KSC art. 9 ust. 2", "KSC art. 9 ust. 3"]
+    },
+    {
+      "id": "GROUP",
+      "name": "Powiązania w grupie kapitałowej",
+      "condition": {
+        "question": "H1",
+        "equals": "YES"
+      },
+      "texts": [
+        {
+          "text": "Wielkość oceniono z uwzględnieniem przedsiębiorstw partnerskich i powiązanych. Zachowaj dokumentację niezależności systemów albo braku wspólnych usług i aktualizuj ją po każdym sprawozdaniu oraz zmianie struktury grupy, bo organ może ocenić ją inaczej."
+        }
+      ],
+      "rules": ["KSC-GRUPA-K", "KSC-GRUPA-W"],
+      "legalBasis": ["KSC art. 5 ust. 6", "KSC art. 5 ust. 7", "QA pkt 1.6"]
+    },
+    {
+      "id": "GROUP_UNCERTAIN",
+      "name": "Wyjątek grupowy wymaga konsultacji",
+      "condition": {
+        "groupException": "UNCERTAIN"
+      },
+      "texts": [
+        {
+          "text": "Wyjątek dla grup kapitałowych zastosowano poza jego dosłownym brzmieniem. Ustawa mówi o statusie, który wynika z przekroczenia kryteriów średniego przedsiębiorstwa (podmiot kluczowy) albo z ich spełnienia (podmiot ważny), a tutaj dane grupy dały status w innej kategorii wielkości. Skonsultuj wynik z organem właściwym lub prawnikiem."
+        }
+      ],
+      "rules": ["KSC-GRUPA-K", "KSC-GRUPA-W"],
+      "legalBasis": ["KSC art. 5 ust. 6", "KSC art. 5 ust. 7"]
+    },
+    {
+      "id": "TWO_PERIODS",
+      "name": "Zasada dwóch lat obrotowych",
+      "condition": {
+        "twoYearRule": ["KEPT", "CHANGED", "UNKNOWN"]
+      },
+      "texts": [
+        {
+          "condition": {
+            "twoYearRule": ["KEPT"]
+          },
+          "text": "Dane z ostatniego sprawozdania wskazują kategorię „{categoryFromData}”, ale status wielkości zmienia się dopiero, gdy sytuacja powtórzy się w dwóch kolejnych latach obrotowych. Do oceny przyjęto kategorię „{establishedCategory}”. Sprawdź wynik ponownie po sporządzeniu następnego sprawozdania."
+        },
+        {
+          "condition": {
+            "twoYearRule": ["CHANGED"]
+          },
+          "text": "Zmiana potwierdziła się drugi rok z rzędu, więc status wielkości zmienił się na „{establishedCategory}”. Warunki spełniono w dniu sporządzenia ostatniego sprawozdania finansowego."
+        },
+        {
+          "condition": {
+            "twoYearRule": ["UNKNOWN"]
+          },
+          "text": "Nie podano statusu z poprzedniego roku, więc wynik policzono z ostatniego sprawozdania. Jeśli kategoria zmieniła się dopiero w ostatnim roku, status może być inny."
+        }
+      ],
+      "rules": ["KSC-WIEL-DATA"],
+      "legalBasis": ["KSC art. 5 ust. 5", "GBER zał. I art. 4", "QA pkt 1.46"]
+    },
+    {
+      "id": "RISK_7L",
+      "name": "Możliwa decyzja organu",
+      "condition": {
+        "all": [
+          {
+            "status": ["NOT_COVERED"]
+          },
+          {
+            "question": "J1",
+            "oneOf": ["A_SOLE_PROVIDER", "B_SERIOUS_THREAT", "C_SYSTEMIC_RISK", "D_SIGNIFICANCE"]
+          }
+        ]
+      },
+      "texts": [
+        {
+          "text": "Podmiot nie podlega ustawie z mocy prawa, ale spełnia przesłankę, przy której organ może uznać go decyzją za podmiot kluczowy (działalność z załącznika nr 1) lub ważny (działalność z załącznika nr 2)."
+        }
+      ],
+      "rules": ["KSC-DEC-7l-RYZYKO"],
+      "legalBasis": ["KSC art. 7l ust. 1", "KSC art. 7l ust. 2"]
+    },
+    {
+      "id": "REPRESENTATIVE",
+      "name": "Przedstawiciel w Unii Europejskiej",
+      "condition": {
+        "all": [
+          {
+            "status": ["ESSENTIAL", "IMPORTANT"]
+          },
+          {
+            "question": "G3",
+            "equals": "NONE_IN_EU"
+          },
+          {
+            "question": "G4",
+            "oneOf": ["PL", "NONE"]
+          }
+        ]
+      },
+      "texts": [
+        {
+          "condition": {
+            "question": "G4",
+            "equals": "PL"
+          },
+          "text": "Podmiot bez jednostki w Unii Europejskiej, który oferuje w Polsce usługi cyfrowe, działa tu przez przedstawiciela z jednostką organizacyjną w Polsce. Zadbaj o aktualne umocowanie przedstawiciela."
+        },
+        {
+          "condition": {
+            "question": "G4",
+            "equals": "NONE"
+          },
+          "text": "Podmiot bez jednostki w Unii Europejskiej, który oferuje w Polsce usługi cyfrowe, musi wyznaczyć przedstawiciela z jednostką organizacyjną w Polsce, chyba że wyznaczy go w innym państwie Unii Europejskiej. Za brak przedstawiciela grozi kara pieniężna."
+        }
+      ],
+      "rules": ["KSC-TER-4"],
+      "legalBasis": ["KSC art. 5a ust. 7", "KSC art. 5a ust. 9", "KSC art. 73b ust. 1 pkt 5"]
+    },
+    {
+      "id": "MULTIPLE_STATES",
+      "name": "Działalność w kilku państwach",
+      "condition": {
+        "question": "E2",
+        "oneOf": ["BRANCH", "CROSS_BORDER"]
+      },
+      "texts": [
+        {
+          "text": "Podmiot działający w kilku państwach Unii Europejskiej może podlegać równolegle ich przepisom."
+        }
+      ],
+      "rules": ["KSC-TER-1"],
+      "legalBasis": ["NIS2 motyw 113"]
+    },
+    {
+      "id": "ISO27001",
+      "name": "Certyfikat ISO/IEC 27001",
+      "condition": {
+        "all": [
+          {
+            "status": ["ESSENTIAL", "IMPORTANT"]
+          },
+          {
+            "question": "I6",
+            "equals": "YES"
+          }
+        ]
+      },
+      "texts": [
+        {
+          "text": "Certyfikat ISO/IEC 27001 ułatwia wdrożenie, ale nie zastępuje obowiązków ustawowych: wpisu do wykazu, zgłaszania incydentów, szkolenia kierownika i dokumentacji wymaganej ustawą."
+        }
+      ],
+      "rules": [],
+      "legalBasis": []
+    },
+    {
+      "id": "SUPPLY_CHAIN",
+      "name": "Wymagania klientów",
+      "condition": {
+        "all": [
+          {
+            "status": ["NOT_COVERED"]
+          },
+          {
+            "not": {
+              "reason": ["EXCLUSION", "TERRITORY"]
+            }
+          }
+        ]
+      },
+      "texts": [
+        {
+          "text": "Klienci będący podmiotami kluczowymi lub ważnymi mogą wymagać od podmiotu zabezpieczeń w umowach, bo muszą zadbać o bezpieczeństwo łańcucha dostaw."
+        }
+      ],
+      "rules": ["KSC-IT-DOSTAWCA"],
+      "legalBasis": ["KSC art. 8 ust. 1 pkt 2 lit. e"]
+    },
+    {
+      "id": "TSP_24H",
+      "name": "Usługi zaufania",
+      "condition": {
+        "qualifying": {
+          "activity": "Z1.IC.7"
+        }
+      },
+      "texts": [
+        {
+          "text": "Dostawca usług zaufania zgłasza incydent poważny w ciągu 24 godzin od wykrycia."
+        }
+      ],
+      "rules": [],
+      "legalBasis": ["KSC art. 11 ust. 1a"]
+    },
+    {
+      "id": "ACT_2024_2690",
+      "name": "Wymagania techniczne z rozporządzenia 2024/2690",
+      "condition": {
+        "qualifying": {
+          "group": "ACT_2690"
+        }
+      },
+      "texts": [
+        {
+          "text": "Wymagania techniczne i metodyczne dotyczące zarządzania ryzykiem oraz progi incydentów poważnych określa rozporządzenie wykonawcze Komisji (UE) 2024/2690."
+        }
+      ],
+      "rules": [],
+      "legalBasis": ["KSC art. 8b ust. 1", "KSC art. 8b ust. 2"]
+    },
+    {
+      "id": "FIN3_2027",
+      "name": "Zmiana załącznika od 2027 r.",
+      "condition": {
+        "all": [
+          {
+            "activity": "Z1.FIN.3"
+          },
+          {
+            "before": "FIN3_CHANGE"
+          }
+        ]
+      },
+      "texts": [
+        {
+          "text": "Od {FIN3_CHANGE} pozycję „oddział banku zagranicznego” zastępuje w załączniku nr 1 „oddział z państwa trzeciego”. Sprawdź wtedy wynik ponownie."
+        }
+      ],
+      "rules": [],
+      "legalBasis": ["KSC zał. 1 „Bankowość i infrastruktura rynków finansowych”"]
+    },
+    {
+      "id": "NBP_RATE",
+      "name": "Przeliczenie walut",
+      "condition": {
+        "question": "H2",
+        "equals": "PLN"
+      },
+      "texts": [
+        {
+          "text": "Kwoty przeliczono na euro po podanym średnim kursie NBP z dnia bilansowego ({rateDate}: {rate} zł za euro). Ustawa nie wskazuje kursu, więc przyjęto zasadę z Prawa przedsiębiorców."
+        }
+      ],
+      "rules": ["KSC-WIEL-KURS"],
+      "legalBasis": ["PP art. 7 ust. 8"]
+    },
+    {
+      "id": "INCONSISTENCY",
+      "name": "Niespójne odpowiedzi",
+      "condition": {
+        "warning": ["V-07", "V-12"]
+      },
+      "texts": [
+        {
+          "text": "Część odpowiedzi wygląda na niespójną. Przeczytaj uwagi i sprawdź te odpowiedzi, zanim wykorzystasz wynik."
+        }
+      ],
+      "rules": [],
+      "legalBasis": []
+    }
+  ],
+  "deadlines": {
+    "variants": [
+      {
+        "id": "FROM_START",
+        "name": "Wspólne terminy ustawowe",
+        "text": "Podmiot spełniał warunki najpóźniej {AMENDMENT_EFFECTIVE_DATE}, czyli w dniu wejścia w życie nowelizacji, dlatego obowiązują go wspólne terminy.",
+        "legalBasis": ["NOWELA art. 33 ust. 1–2"]
+      },
+      {
+        "id": "LATER",
+        "name": "Terminy liczone od dnia spełnienia warunków",
+        "text": "Podmiot spełnił warunki {conditionsMetDate}. Terminy liczy się od tego dnia, a nie od wpisu do wykazu.",
+        "legalBasis": ["KSC art. 7c ust. 1", "KSC art. 16", "KSC art. 16 pkt 1", "KSC art. 16 pkt 2", "QA pkt 2.17"]
+      },
+      {
+        "id": "OES",
+        "name": "Terminy dotychczasowego operatora usługi kluczowej",
+        "text": "Obowiązki w nowym brzmieniu obowiązują od {OBLIGATIONS_DUE}, a audyt prowadzi się w dotychczasowym cyklu, bez odroczenia.",
+        "legalBasis": ["NOWELA art. 25", "NOWELA art. 33 ust. 4 i 6"]
+      },
+      {
+        "id": "DECISION",
+        "name": "Terminy liczone od doręczenia decyzji",
+        "text": "Terminy liczy się od dnia doręczenia decyzji ({decisionDate}).",
+        "legalBasis": ["KSC art. 7l ust. 7", "KSC art. 7m ust. 6"]
+      },
+      {
+        "id": "DEFENCE_DECISION",
+        "name": "Terminy po decyzji Ministra Obrony Narodowej",
+        "text": "Sektor, a w razie potrzeby podsektor podmiotu określa decyzja Ministra Obrony Narodowej. Terminy ustal z organem, licząc od dnia spełnienia warunków: {OBLIGATIONS_MONTHS} miesięcy na obowiązki i {AUDIT_MONTHS} miesiące na pierwszy audyt podmiotu kluczowego.",
+        "legalBasis": ["KSC art. 5 ust. 11", "KSC art. 16", "KSC art. 16 pkt 1", "KSC art. 16 pkt 2"]
+      },
+      {
+        "id": "UNKNOWN",
+        "name": "Terminy zależą od daty spełnienia warunków",
+        "text": "Nie wiadomo, od kiedy podmiot spełnia warunki. Jeśli najpóźniej od {AMENDMENT_EFFECTIVE_DATE}: obowiązki do {OBLIGATIONS_DUE}, a pierwszy audyt podmiotu kluczowego do {ESSENTIAL_AUDIT_DUE}. Jeśli od późniejszego dnia: {APPLICATION_MONTHS} miesięcy na wniosek o wpis, {OBLIGATIONS_MONTHS} miesięcy na obowiązki i {AUDIT_MONTHS} miesiące na pierwszy audyt podmiotu kluczowego.",
+        "legalBasis": [
+          "KSC art. 7c ust. 1",
+          "KSC art. 16",
+          "KSC art. 16 pkt 1",
+          "KSC art. 16 pkt 2",
+          "NOWELA art. 33 ust. 1–2"
+        ]
+      }
+    ],
+    "registration": [
+      {
+        "id": "REGISTERED",
+        "text": "Podmiot jest w wykazie. Zmiany danych zgłaszaj w ciągu {DATA_CHANGE_DAYS} dni.",
+        "legalBasis": ["KSC art. 7c ust. 3"]
+      },
+      {
+        "id": "APPLICATION_SUBMITTED",
+        "text": "Wniosek został złożony. Wpisu dokonuje się z chwilą złożenia kompletnego wniosku w systemie, więc sprawdź jego stan. Zmiany danych zgłaszaj w ciągu {DATA_CHANGE_DAYS} dni.",
+        "legalBasis": ["KSC art. 7d ust. 1", "KSC art. 7c ust. 3"]
+      },
+      {
+        "id": "EX_OFFICIO",
+        "text": "Wpis następuje z urzędu i podmiot nie składa wniosku o wpis. Uzupełnij brakujące dane w ciągu {DATA_COMPLETION_MONTHS} miesięcy od doręczenia wezwania.",
+        "legalBasis": ["KSC art. 7b ust. 1", "KSC art. 7b ust. 2", "KSC art. 7j ust. 3"]
+      },
+      {
+        "id": "BY_DECISION",
+        "text": "Organ wpisuje podmiot do wykazu niezwłocznie po wydaniu decyzji. Uzupełnij brakujące dane do {registrationDue}, czyli w ciągu {DATA_COMPLETION_MONTHS} miesięcy od doręczenia decyzji.",
+        "legalBasis": ["KSC art. 7l ust. 3 pkt 2", "KSC art. 7l ust. 6", "KSC art. 7m ust. 3", "KSC art. 7m ust. 5"]
+      },
+      {
+        "id": "BY_DECISION_OVERDUE",
+        "text": "Organ wpisuje podmiot do wykazu niezwłocznie po wydaniu decyzji. Termin na uzupełnienie brakujących danych upłynął {registrationDue}. Jeśli dane nie są pełne, uzupełnij je niezwłocznie, bo za ich brak grozi kara.",
+        "legalBasis": ["KSC art. 7l ust. 3 pkt 2", "KSC art. 7l ust. 6", "KSC art. 7m ust. 3", "KSC art. 7m ust. 5"]
+      },
+      {
+        "id": "SELF_REGISTRATION_ON_TIME",
+        "text": "Złóż wniosek o wpis do {registrationDue} na stronie wykaz-ksc.gov.pl.",
+        "legalBasis": ["KSC art. 7c ust. 1", "MC"]
+      },
+      {
+        "id": "SELF_REGISTRATION_OVERDUE",
+        "text": "Termin samorejestracji upłynął {registrationDue}. Złóż wniosek niezwłocznie na stronie wykaz-ksc.gov.pl. Organ może wpisać podmiot z urzędu i nałożyć karę za brak wniosku.",
+        "legalBasis": ["KSC art. 7c ust. 1", "KSC art. 7j ust. 1", "KSC art. 73 ust. 1a pkt 1", "MC"]
+      },
+      {
+        "id": "APPLICATION",
+        "text": "Złóż wniosek o wpis do {registrationDue} na stronie wykaz-ksc.gov.pl, czyli w ciągu {APPLICATION_MONTHS} miesięcy od spełnienia warunków.",
+        "legalBasis": ["KSC art. 7c ust. 1"]
+      },
+      {
+        "id": "APPLICATION_OVERDUE",
+        "text": "Termin na złożenie wniosku upłynął {registrationDue}. Złóż wniosek niezwłocznie na stronie wykaz-ksc.gov.pl. Organ może wpisać podmiot z urzędu i nałożyć karę za brak wniosku.",
+        "legalBasis": ["KSC art. 7c ust. 1", "KSC art. 7j ust. 1", "KSC art. 73 ust. 1a pkt 1"]
+      },
+      {
+        "id": "PER_DEFENCE_DECISION",
+        "text": "Sposób wpisu do wykazu ustal z Ministrem Obrony Narodowej, który wydał decyzję.",
+        "legalBasis": ["KSC art. 5 ust. 11"]
+      },
+      {
+        "id": "UNKNOWN",
+        "text": "Ustal, od kiedy podmiot spełnia warunki. Jeśli najpóźniej od {AMENDMENT_EFFECTIVE_DATE}, termin wniosku upłynął {SELF_REGISTRATION_DUE}. Jeśli od późniejszego dnia, wniosek składa się w ciągu {APPLICATION_MONTHS} miesięcy na stronie wykaz-ksc.gov.pl.",
+        "legalBasis": ["KSC art. 7c ust. 1", "MC"]
+      }
+    ],
+    "penalties": {
+      "name": "Kary pieniężne",
+      "text": "Kary pieniężne grożą co do zasady od {PENALTIES_FROM}. Odroczenie nie obejmuje kary do {SPECIAL_PLN} zł za naruszenie, które powoduje poważne cyberzagrożenie albo zagrożenie poważną szkodą. Organ może też wcześniej kontrolować i wydawać nakazy.",
+      "legalBasis": ["NOWELA art. 35", "KSC art. 73 ust. 5", "QA pkt 12.1", "QA pkt 12.6"]
+    },
+    "dates": [
+      {
+        "id": "registrationDue",
+        "name": "Wpis do wykazu"
+      },
+      {
+        "id": "obligationsDue",
+        "name": "Wdrożenie obowiązków"
+      },
+      {
+        "id": "auditDue",
+        "name": "Pierwszy audyt podmiotu kluczowego"
+      },
+      {
+        "id": "penaltiesFrom",
+        "name": "Kary pieniężne"
+      }
+    ]
+  },
+  "validation": {
+    "messages": {
+      "V-01": "To pole jest wymagane.",
+      "V-02": "Niedozwolona odpowiedź.",
+      "V-03": "Podaj liczbę {range}. Dozwolone miejsca po przecinku: {decimals}.",
+      "V-04": "Data spoza dozwolonego zakresu.",
+      "V-05": "Za dużo odpowiedzi „nie wiem”. Można ich użyć najwyżej {DONT_KNOW} w pytaniach, od których zależy status. Ustal przynajmniej część z nich.",
+      "V-06": "Ta odpowiedź wyklucza pozostałe.",
+      "V-07": "Wskazana jednostka nie jest przedsiębiorcą, więc poprawiono odpowiedź w pytaniu C1 na „Nie”.",
+      "V-08": "Podaj datę doręczenia decyzji.",
+      "V-09": "Podaj średni kurs euro według NBP z dnia bilansowego.",
+      "V-11": "Podaj datę spełnienia warunków.",
+      "V-14": "Podaj kategorię z poprzedniego roku obrotowego.",
+      "V-15": "Tekst jest za długi. Limit to {max} znaków.",
+      "V-16": "Potwierdź, żeby przejść dalej."
+    },
+    "consistency": [
+      {
+        "code": "V-04",
+        "question": "H3",
+        "condition": {
+          "question": "H3",
+          "olderThan": "OLD_STATEMENT_MONTHS"
+        },
+        "message": "Czy to na pewno ostatnie sprawozdanie finansowe? Dzień bilansowy wypada ponad {OLD_STATEMENT_MONTHS} miesięcy przed datą oceny."
+      },
+      {
+        "code": "V-10",
+        "question": "H8a",
+        "condition": {
+          "question": "H8a",
+          "greaterThan": "H4"
+        },
+        "message": "Zatrudnienie własne jest większe niż zatrudnienie grupy. Sprawdź wartości."
+      },
+      {
+        "code": "V-10",
+        "question": "H8b",
+        "condition": {
+          "question": "H8b",
+          "greaterThan": "H5"
+        },
+        "message": "Własny obrót jest większy niż obrót grupy. Sprawdź wartości."
+      },
+      {
+        "code": "V-10",
+        "question": "H8c",
+        "condition": {
+          "question": "H8c",
+          "greaterThan": "H6"
+        },
+        "message": "Własna suma bilansowa jest większa niż suma bilansowa grupy. Sprawdź wartości."
+      },
+      {
+        "code": "V-12",
+        "question": "F1",
+        "condition": {
+          "all": [
+            {
+              "any": [
+                {
+                  "question": "B3",
+                  "equals": "YES"
+                },
+                {
+                  "question": "B4",
+                  "equals": "YES"
+                }
+              ]
+            },
+            {
+              "question": "F1",
+              "equals": "NONE"
+            }
+          ]
+        },
+        "message": "Odpowiedzi wyglądają na niespójne: dotychczasowy operator usługi kluczowej lub podmiot krytyczny zwykle prowadzi działalność z załączników do ustawy."
+      },
+      {
+        "code": "V-12",
+        "question": "E2",
+        "condition": {
+          "all": [
+            {
+              "question": "E2",
+              "equals": "NONE"
+            },
+            {
+              "any": [
+                {
+                  "question": "B1",
+                  "oneOf": ["DECISION_7L_ESSENTIAL", "DECISION_7L_IMPORTANT", "DECISION_7M"]
+                },
+                {
+                  "question": "B3",
+                  "equals": "YES"
+                },
+                {
+                  "question": "B4",
+                  "equals": "YES"
+                }
+              ]
+            }
+          ]
+        },
+        "message": "Odpowiedzi wyglądają na niespójne: podmiot ma decyzję lub status szczególny, a według ankiety nie działa w Polsce. Przyjęto, że ustawa go nie obejmuje."
+      }
+    ]
+  },
+  "notes": {
+    "INDEPENDENT_OF_DONT_KNOW": "Status jest taki sam przy każdej odpowiedzi na pytania, w których wybrano „nie wiem”: {questions}. Terminy i adnotacje mogą jednak od nich zależeć, dlatego ustal te odpowiedzi."
+  },
+  "nextSteps": [
+    {
+      "condition": {
+        "status": ["ESSENTIAL", "IMPORTANT"]
+      },
+      "text": "Udokumentuj wynik samooceny: opis działalności, sektory i rodzaje, kategorię wielkości i zastosowane wyjątki. Wniosek o wpis zawiera oświadczenie kierownika składane pod rygorem odpowiedzialności karnej.",
+      "legalBasis": ["KSC art. 7c ust. 5"]
+    },
+    {
+      "condition": {
+        "all": [
+          {
+            "status": ["ESSENTIAL", "IMPORTANT"]
+          },
+          {
+            "registration": ["EX_OFFICIO", "BY_DECISION", "BY_DECISION_OVERDUE"]
+          }
+        ]
+      },
+      "text": "Sprawdź wpis dokonany z urzędu i uzupełnij brakujące dane.",
+      "legalBasis": []
+    },
+    {
+      "condition": {
+        "all": [
+          {
+            "status": ["ESSENTIAL", "IMPORTANT"]
+          },
+          {
+            "registration": [
+              "SELF_REGISTRATION_ON_TIME",
+              "SELF_REGISTRATION_OVERDUE",
+              "APPLICATION",
+              "APPLICATION_OVERDUE",
+              "UNKNOWN"
+            ]
+          }
+        ]
+      },
+      "text": "Złóż wniosek o wpis do wykazu na stronie wykaz-ksc.gov.pl. Każdą działalność wykaż osobno.",
+      "legalBasis": ["KSC art. 7d ust. 2"]
+    },
+    {
+      "condition": {
+        "status": ["ESSENTIAL", "IMPORTANT"]
+      },
+      "text": "Wyznacz osoby do kontaktu z podmiotami krajowego systemu cyberbezpieczeństwa.",
+      "legalBasis": []
+    },
+    {
+      "condition": {
+        "all": [
+          {
+            "status": ["ESSENTIAL", "IMPORTANT"]
+          },
+          {
+            "all": [
+              {
+                "qualifying": {
+                  "group": "FIN_DORA"
+                }
+              },
+              {
+                "not": {
+                  "qualifying": {
+                    "outsideGroup": "FIN_DORA"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "text": "Przeprowadź analizę luk względem rozporządzenia DORA.",
+      "legalBasis": []
+    },
+    {
+      "condition": {
+        "all": [
+          {
+            "status": ["IMPORTANT"]
+          },
+          {
+            "any": [
+              {
+                "qualifying": {
+                  "activity": "Z2.PU.1"
+                }
+              },
+              {
+                "qualifying": {
+                  "activity": "Z2.BA.2"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "text": "Przeprowadź analizę luk i zaplanuj wdrożenie uproszczonego systemu zarządzania bezpieczeństwem informacji według załącznika nr 4.",
+      "legalBasis": []
+    },
+    {
+      "condition": {
+        "all": [
+          {
+            "status": ["ESSENTIAL", "IMPORTANT"]
+          },
+          {
+            "not": {
+              "all": [
+                {
+                  "qualifying": {
+                    "group": "FIN_DORA"
+                  }
+                },
+                {
+                  "not": {
+                    "qualifying": {
+                      "outsideGroup": "FIN_DORA"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "not": {
+              "all": [
+                {
+                  "status": ["IMPORTANT"]
+                },
+                {
+                  "any": [
+                    {
+                      "qualifying": {
+                        "activity": "Z2.PU.1"
+                      }
+                    },
+                    {
+                      "qualifying": {
+                        "activity": "Z2.BA.2"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "text": "Przeprowadź analizę luk i zaplanuj wdrożenie systemu zarządzania bezpieczeństwem informacji.",
+      "legalBasis": []
+    },
+    {
+      "condition": {
+        "status": ["ESSENTIAL", "IMPORTANT"]
+      },
+      "text": "Przygotuj procedurę obsługi i zgłaszania incydentów poważnych.",
+      "legalBasis": []
+    },
+    {
+      "condition": {
+        "status": ["ESSENTIAL", "IMPORTANT"]
+      },
+      "text": "Zaplanuj coroczne szkolenie kierownictwa.",
+      "legalBasis": ["KSC art. 8e ust. 1"]
+    },
+    {
+      "condition": {
+        "all": [
+          {
+            "status": ["ESSENTIAL"]
+          },
+          {
+            "not": {
+              "all": [
+                {
+                  "qualifying": {
+                    "group": "FIN_DORA"
+                  }
+                },
+                {
+                  "not": {
+                    "qualifying": {
+                      "outsideGroup": "FIN_DORA"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "text": "Zaplanuj pierwszy audyt bezpieczeństwa systemu informacyjnego.",
+      "legalBasis": []
+    },
+    {
+      "condition": {
+        "status": ["ESSENTIAL", "IMPORTANT", "NOT_COVERED", "OTHER_MEMBER_STATE"]
+      },
+      "text": "Zapisz ten wynik jako dokumentację samooceny i powtórz ocenę po każdym sprawozdaniu finansowym, zmianie struktury grupy albo rozpoczęciu nowej działalności.",
+      "legalBasis": []
+    },
+    {
+      "condition": {
+        "status": ["OTHER_MEMBER_STATE"]
+      },
+      "text": "Sprawdź przepisy państwa, w którym znajduje się główne miejsce prowadzenia działalności.",
+      "legalBasis": []
+    },
+    {
+      "condition": {
+        "all": [
+          {
+            "status": ["NOT_COVERED"]
+          },
+          {
+            "not": {
+              "reason": ["EXCLUSION", "TERRITORY"]
+            }
+          }
+        ]
+      },
+      "text": "Brak obowiązków ustawowych nie oznacza braku ryzyka. Rozważ dobrowolne, adekwatne środki bezpieczeństwa, na przykład według normy ISO/IEC 27001.",
+      "legalBasis": []
+    },
+    {
+      "condition": {
+        "status": ["UNDETERMINED"]
+      },
+      "text": "Jeśli wątpliwości budzi pytanie o przedsiębiorcę, decyzję organu lub grupę kapitałową, skonsultuj odpowiedź z prawnikiem albo organem właściwym do spraw cyberbezpieczeństwa.",
+      "legalBasis": []
+    }
+  ],
+  "disclaimer": "Wynik jest samooceną opartą na odpowiedziach z ankiety i na stanie prawnym na {LAW_AS_OF} (wersja reguł {RULES_VERSION}). Nie jest poradą prawną ani decyzją organu. O statusie rozstrzygają ustawa o krajowym systemie cyberbezpieczeństwa i jej załączniki. W razie wątpliwości skonsultuj wynik z prawnikiem lub organem właściwym do spraw cyberbezpieczeństwa."
+}

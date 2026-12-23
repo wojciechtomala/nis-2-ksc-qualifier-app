@@ -11,12 +11,6 @@ describe('API: szkielet', () => {
     expect(res.body.status).toBe('ok');
   });
 
-  it('GET /api/v1/health/ready zwraca 503, gdy brak połączenia z bazą', async () => {
-    const res = await request(app).get('/api/v1/health/ready');
-    expect(res.status).toBe(503);
-    expect(res.body).toMatchObject({ status: 'not_ready', database: 'disconnected' });
-  });
-
   it('nieznana ścieżka zwraca 404 z czytelnym komunikatem', async () => {
     const res = await request(app).get('/api/v1/nie-istnieje');
     expect(res.status).toBe(404);

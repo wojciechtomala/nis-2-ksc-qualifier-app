@@ -208,7 +208,7 @@ describe('prywatność', () => {
     ).toEqual(['S1', 'S2']);
   });
 
-  it('do bazy nie trafiają nazwa, liczby ani kategorie z poprzednich lat', () => {
+  it('do zapisywanego pliku nie trafiają nazwa, liczby ani kategorie z poprzednich lat', () => {
     const saved = answersToSave({ ...answers, H8a: 1, H8b: 1, H8c: 1 });
     expect(Object.keys(saved).filter((key) => key.startsWith('H'))).toEqual(['H1', 'H2', 'H3']);
     expect(saved).not.toHaveProperty('S1');

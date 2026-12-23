@@ -2,7 +2,7 @@
 
 Pakiet `nis2-ksc-rules-engine` jest jedynym miejscem w projekcie, w którym zapisane są reguły odpowiedzi na pytanie „Czy moja firma podlega pod NIS 2 / KSC?”. Backend i frontend korzystają z tego samego kodu i tych samych danych, więc nie mogą dać różnych wyników.
 
-Pakiet przyjmuje odpowiedzi z ankiety i datę oceny. Zwraca status podmiotu, powody, podstawę prawną z cytatami, terminy, obowiązki, adnotacje i właściwe organy. Nie łączy się z siecią ani z bazą, nie czyta zegara i nie ma zależności uruchomieniowych. Te same odpowiedzi i ta sama data dają zawsze ten sam wynik.
+Pakiet przyjmuje odpowiedzi z ankiety i datę oceny. Zwraca status podmiotu, powody, podstawę prawną z cytatami, terminy, obowiązki, adnotacje i właściwe organy. Nie łączy się z siecią, nie czyta zegara i nie ma zależności uruchomieniowych. Te same odpowiedzi i ta sama data dają zawsze ten sam wynik.
 
 Stan prawny i wersja reguł są w `src/data/constants.json` (`LAW_AS_OF`, `RULES_VERSION`). Uzasadnienie reguł, przyjęte interpretacje i lista kwestii otwartych są w `docs/project-summary.md`.
 
@@ -44,7 +44,7 @@ Odpowiedź „nie wiem” na pytanie o status uruchamia ocenę dla każdej możl
 | `surveyState(answers, assessmentDate)` | pytania widoczne teraz, błędy, ostrzeżenia, poprawki i informacja, czy ankieta jest kompletna |
 | `assess(answers, assessmentDate)` | `errors`, `warnings`, `result` (kody) i `report` (gotowe teksty z podstawą prawną) |
 | `answersToSend(answers)` | odpowiedzi bez nazwy podmiotu i opisu działalności, które zostają w przeglądarce |
-| `answersToSave(answers)` | odpowiedzi bez danych liczbowych i innych, których nie wolno zapisywać w bazie |
+| `answersToSave(answers)` | odpowiedzi do zapisania w pliku, bez nazwy podmiotu i danych o wielkości |
 | `checkDefinitions()` | lista niespójności w danych; pusta lista oznacza, że reguły są spójne |
 | `describeProvision(reference)` | nazwa i treść wskazanego przepisu |
 | `definitions`, `examples`, `RULES_VERSION`, `LAW_AS_OF` | dane do wyświetlenia |

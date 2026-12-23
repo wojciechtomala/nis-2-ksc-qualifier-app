@@ -25,5 +25,5 @@ COPY --chown=node:node package.json ./
 USER node
 EXPOSE 3000
 HEALTHCHECK --interval=15s --timeout=3s --start-period=20s --retries=5 \
-  CMD wget -qO- http://127.0.0.1:3000/api/v1/health/ready || exit 1
+  CMD wget -qO- http://127.0.0.1:3000/api/v1/health || exit 1
 CMD ["node", "dist/server.js"]

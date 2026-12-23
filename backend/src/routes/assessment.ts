@@ -1,18 +1,16 @@
 import { Router } from 'express';
 import { z } from 'zod';
-import { answersToSend, assess, isValidDate, RULES_VERSION, type ValidationIssue } from 'nis2-ksc-rules-engine';
+import { answersToSend, assess, RULES_VERSION, type ValidationIssue } from 'nis2-ksc-rules-engine';
 import { HttpError } from '../middleware/errors.js';
+import { isoDate } from './schemas.js';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 const assessmentRequest = z.strictObject({
   rulesVersion: z.string(),
-  assessmentDate: z
-    .string()
-    .refine(isValidDate, { message: 'Podaj datę w formacie RRRR-MM-DD', abort: true })
-    .refine((date) => date <= new Date(Date.now() + DAY_MS).toISOString().slice(0, 10), {
-      message: 'Data oceny nie może być z przyszłości',
-    }),
+  assessmentDate: isoDate.refine((date) => date <= new Date(Date.now() + DAY_MS).toISOString().slice(0, 10), {
+    message: 'Data oceny nie może być z przyszłości',
+  }),
   answers: z.record(z.string(), z.unknown()),
 });
 

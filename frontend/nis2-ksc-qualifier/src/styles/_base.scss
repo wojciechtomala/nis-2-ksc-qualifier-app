@@ -1,0 +1,44 @@
+@use 'breakpoints';
+
+:root {
+  --sheet-margin: 72px;
+  --sheet-gap: 32px;
+
+  @include breakpoints.phone {
+    --sheet-margin: 0px;
+    --sheet-gap: 20px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--mat-sys-surface-container-high);
+  color: var(--mat-sys-on-surface);
+  font:
+    400 16px / 24px 'IBM Plex Sans',
+    system-ui,
+    sans-serif;
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+}
+
+:focus-visible {
+  outline-color: var(--mat-sys-primary);
+}

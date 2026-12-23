@@ -1,0 +1,11 @@
+@mixin phone {
+  @media (width < 640px) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media (width >= 960px) {
+    @content;
+  }
+}

@@ -6,7 +6,6 @@ export default defineConfig({
     include: ['test/**/*.test.ts'],
     env: {
       NODE_ENV: 'test',
-      MONGODB_URI: 'mongodb://localhost:27017/nis2_test',
       LOG_LEVEL: 'silent',
     },
   },

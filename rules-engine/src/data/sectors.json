@@ -1,0 +1,276 @@
+{
+  "sectors": [
+    {
+      "id": "EN",
+      "annex": 1,
+      "name": "Energia",
+      "label": "Energia: wydobycie kopalin, energia elektryczna, ciepło, ropa i paliwa, gaz, energetyka jądrowa, wodór",
+      "inSurvey": true
+    },
+    {
+      "id": "TR",
+      "annex": 1,
+      "name": "Transport",
+      "label": "Transport: lotniczy, kolejowy, wodny, drogowy",
+      "inSurvey": true,
+      "hint": "Własna flota pojazdów nie oznacza działalności w sektorze transportu. Załącznik obejmuje w transporcie drogowym tylko zarządcę dróg krajowych i usługi ITS."
+    },
+    {
+      "id": "FIN",
+      "annex": 1,
+      "name": "Bankowość i infrastruktura rynków finansowych",
+      "label": "Bankowość i infrastruktura rynków finansowych",
+      "inSurvey": true
+    },
+    {
+      "id": "ZD",
+      "annex": 1,
+      "name": "Ochrona zdrowia",
+      "label": "Ochrona zdrowia: świadczenia zdrowotne, leki, krytyczne wyroby medyczne, hurtownie, apteki",
+      "inSurvey": true
+    },
+    {
+      "id": "WO",
+      "annex": 1,
+      "name": "Zaopatrzenie w wodę pitną i jej dystrybucja",
+      "label": "Zaopatrzenie w wodę pitną",
+      "inSurvey": true,
+      "directActivity": "Z1.WO.1"
+    },
+    {
+      "id": "SC",
+      "annex": 1,
+      "name": "Zbiorowe odprowadzanie ścieków",
+      "label": "Odprowadzanie i oczyszczanie ścieków",
+      "inSurvey": true,
+      "directActivity": "Z1.SC.1"
+    },
+    {
+      "id": "IC",
+      "annex": 1,
+      "name": "Infrastruktura cyfrowa",
+      "label": "Infrastruktura cyfrowa i komunikacja elektroniczna: IXP, DNS, TLD, chmura, centra danych, CDN, usługi zaufania, rejestracja domen, telekomunikacja",
+      "inSurvey": true
+    },
+    {
+      "id": "ICT",
+      "annex": 1,
+      "name": "Zarządzanie usługami ICT",
+      "label": "Zarządzanie usługami ICT: usługi zarządzane i usługi zarządzane w zakresie cyberbezpieczeństwa",
+      "inSurvey": true
+    },
+    {
+      "id": "KO",
+      "annex": 1,
+      "name": "Przestrzeń kosmiczna",
+      "label": "Przestrzeń kosmiczna",
+      "inSurvey": true
+    },
+    {
+      "id": "PU",
+      "annex": 1,
+      "name": "Podmioty publiczne",
+      "label": "Podmioty publiczne z załącznika nr 1",
+      "inSurvey": false
+    },
+    {
+      "id": "PO",
+      "annex": 2,
+      "name": "Usługi pocztowe",
+      "label": "Usługi pocztowe i kurierskie",
+      "inSurvey": true,
+      "directActivity": "Z2.PO.1"
+    },
+    {
+      "id": "JA",
+      "annex": 2,
+      "name": "Inwestycje energetyki jądrowej",
+      "label": "Inwestycje w obiekty energetyki jądrowej",
+      "inSurvey": true,
+      "directActivity": "Z2.JA.1"
+    },
+    {
+      "id": "OD",
+      "annex": 2,
+      "name": "Gospodarowanie odpadami",
+      "label": "Gospodarowanie odpadami",
+      "inSurvey": true,
+      "hint": "Samo wytwarzanie odpadów we własnej działalności nie jest gospodarowaniem odpadami."
+    },
+    {
+      "id": "CH",
+      "annex": 2,
+      "name": "Produkcja, wytwarzanie i dystrybucja chemikaliów",
+      "label": "Chemikalia: produkcja i dystrybucja substancji i mieszanin, wytwarzanie wyrobów (np. kosmetyków)",
+      "inSurvey": true
+    },
+    {
+      "id": "ZY",
+      "annex": 2,
+      "name": "Produkcja, przetwarzanie i dystrybucja żywności",
+      "label": "Żywność: hurtowa dystrybucja oraz przemysłowa produkcja i przetwarzanie (bez handlu detalicznego i gastronomii)",
+      "inSurvey": true,
+      "directActivity": "Z2.ZY.1"
+    },
+    {
+      "id": "PR",
+      "annex": 2,
+      "name": "Produkcja",
+      "label": "Produkcja: wyroby medyczne i do diagnostyki in vitro, komputery i elektronika, urządzenia elektryczne, maszyny, pojazdy, inny sprzęt transportowy",
+      "inSurvey": true
+    },
+    {
+      "id": "CY",
+      "annex": 2,
+      "name": "Dostawcy usług cyfrowych",
+      "label": "Dostawcy usług cyfrowych: platformy handlowe, wyszukiwarki, platformy społecznościowe",
+      "inSurvey": true,
+      "hint": "Chmura, centra danych, CDN i usługi zarządzane należą do sektorów z załącznika nr 1."
+    },
+    {
+      "id": "BA",
+      "annex": 2,
+      "name": "Badania naukowe",
+      "label": "Badania naukowe",
+      "inSurvey": true
+    },
+    {
+      "id": "PU2",
+      "annex": 2,
+      "name": "Podmioty publiczne",
+      "label": "Podmioty publiczne z załącznika nr 2",
+      "inSurvey": false
+    }
+  ],
+  "authorities": [
+    {
+      "id": "ENERGY",
+      "name": "minister właściwy do spraw energii",
+      "legalBasis": ["KSC art. 41 pkt 1"]
+    },
+    {
+      "id": "NUCLEAR_ENERGY",
+      "name": "minister właściwy do spraw energii",
+      "legalBasis": ["KSC art. 41 pkt 1a"]
+    },
+    {
+      "id": "TRANSPORT",
+      "name": "minister właściwy do spraw transportu",
+      "legalBasis": ["KSC art. 41 pkt 2"]
+    },
+    {
+      "id": "WATER_TRANSPORT",
+      "name": "minister właściwy do spraw gospodarki morskiej i minister właściwy do spraw żeglugi śródlądowej",
+      "legalBasis": ["KSC art. 41 pkt 3"]
+    },
+    {
+      "id": "KNF",
+      "name": "Komisja Nadzoru Finansowego",
+      "legalBasis": ["KSC art. 41 pkt 4"]
+    },
+    {
+      "id": "HEALTH",
+      "name": "minister właściwy do spraw zdrowia",
+      "legalBasis": ["KSC art. 41 pkt 5"]
+    },
+    {
+      "id": "MEDICAL_DEVICES",
+      "name": "minister właściwy do spraw zdrowia",
+      "legalBasis": ["KSC art. 41 pkt 9g"]
+    },
+    {
+      "id": "WATER",
+      "name": "minister właściwy do spraw gospodarki wodnej",
+      "legalBasis": ["KSC art. 41 pkt 7"]
+    },
+    {
+      "id": "SEWAGE",
+      "name": "minister właściwy do spraw gospodarki wodnej",
+      "legalBasis": ["KSC art. 41 pkt 9a"]
+    },
+    {
+      "id": "DIGITAL_AFFAIRS_IC",
+      "name": "minister właściwy do spraw informatyzacji",
+      "legalBasis": ["KSC art. 41 pkt 8"]
+    },
+    {
+      "id": "DIGITAL_AFFAIRS_ICT",
+      "name": "minister właściwy do spraw informatyzacji",
+      "legalBasis": ["KSC art. 41 pkt 9b"]
+    },
+    {
+      "id": "DIGITAL_AFFAIRS_CY",
+      "name": "minister właściwy do spraw informatyzacji",
+      "legalBasis": ["KSC art. 41 pkt 9j"]
+    },
+    {
+      "id": "UKE_ELECTRONIC_COMMS",
+      "name": "Prezes Urzędu Komunikacji Elektronicznej",
+      "legalBasis": ["KSC art. 41 pkt 8a"]
+    },
+    {
+      "id": "UKE_POSTAL",
+      "name": "Prezes Urzędu Komunikacji Elektronicznej",
+      "legalBasis": ["KSC art. 41 pkt 9h"]
+    },
+    {
+      "id": "SPACE",
+      "name": "minister właściwy do spraw gospodarki",
+      "legalBasis": ["KSC art. 41 pkt 9c"]
+    },
+    {
+      "id": "CHEMICALS",
+      "name": "minister właściwy do spraw gospodarki",
+      "legalBasis": ["KSC art. 41 pkt 9d"]
+    },
+    {
+      "id": "MANUFACTURING",
+      "name": "minister właściwy do spraw gospodarki",
+      "legalBasis": ["KSC art. 41 pkt 9f"]
+    },
+    {
+      "id": "AGRICULTURE",
+      "name": "minister właściwy do spraw rolnictwa",
+      "legalBasis": ["KSC art. 41 pkt 9e"]
+    },
+    {
+      "id": "CLIMATE",
+      "name": "minister właściwy do spraw klimatu",
+      "legalBasis": ["KSC art. 41 pkt 9i"]
+    },
+    {
+      "id": "SCIENCE",
+      "name": "minister właściwy do spraw szkolnictwa wyższego i nauki",
+      "legalBasis": ["KSC art. 41 pkt 9k"]
+    },
+    {
+      "id": "PUBLIC",
+      "name": "minister właściwy do spraw informatyzacji",
+      "legalBasis": ["KSC art. 41a ust. 1"],
+      "yields": {
+        "condition": {
+          "question": "C2",
+          "noneOf": ["VOIVODESHIP", "COUNTY", "MUNICIPALITY"]
+        },
+        "legalBasis": ["KSC art. 41a ust. 4"]
+      }
+    },
+    {
+      "id": "FINANCE",
+      "name": "minister właściwy do spraw finansów publicznych",
+      "legalBasis": ["KSC art. 41a ust. 3"],
+      "yields": {
+        "condition": {
+          "question": "C2",
+          "noneOf": ["VOIVODESHIP", "COUNTY", "MUNICIPALITY"]
+        },
+        "legalBasis": ["KSC art. 41a ust. 4"]
+      }
+    },
+    {
+      "id": "DEFENCE",
+      "name": "Minister Obrony Narodowej",
+      "legalBasis": ["KSC art. 41a ust. 2"]
+    }
+  ]
+}

@@ -1,0 +1,216 @@
+[
+  {
+    "id": "ANNEX_1",
+    "description": "Przedsiębiorca z działalnością z załącznika nr 1",
+    "sizeDependent": true,
+    "byCategory": {
+      "MICRO": {
+        "status": "NOT_COVERED",
+        "rule": "KSC-WIEL",
+        "reason": "SIZE"
+      },
+      "SMALL": {
+        "status": "NOT_COVERED",
+        "rule": "KSC-WIEL",
+        "reason": "SIZE"
+      },
+      "MEDIUM": {
+        "status": "IMPORTANT",
+        "rule": "KSC-W-1"
+      },
+      "LARGE": {
+        "status": "ESSENTIAL",
+        "rule": "KSC-K-1"
+      }
+    }
+  },
+  {
+    "id": "ANNEX_2",
+    "description": "Przedsiębiorca z działalnością z załącznika nr 2",
+    "sizeDependent": true,
+    "byCategory": {
+      "MICRO": {
+        "status": "NOT_COVERED",
+        "rule": "KSC-WIEL",
+        "reason": "SIZE"
+      },
+      "SMALL": {
+        "status": "NOT_COVERED",
+        "rule": "KSC-WIEL",
+        "reason": "SIZE"
+      },
+      "MEDIUM": {
+        "status": "IMPORTANT",
+        "rule": "KSC-W-2"
+      },
+      "LARGE": {
+        "status": "IMPORTANT",
+        "rule": "KSC-W-2"
+      }
+    }
+  },
+  {
+    "id": "ELECTRONIC_COMMS",
+    "description": "Przedsiębiorca komunikacji elektronicznej",
+    "sizeDependent": true,
+    "byCategory": {
+      "MICRO": {
+        "status": "IMPORTANT",
+        "rule": "KSC-W-4"
+      },
+      "SMALL": {
+        "status": "IMPORTANT",
+        "rule": "KSC-W-4"
+      },
+      "MEDIUM": {
+        "status": "ESSENTIAL",
+        "rule": "KSC-K-2"
+      },
+      "LARGE": {
+        "status": "ESSENTIAL",
+        "rule": "KSC-K-2"
+      }
+    }
+  },
+  {
+    "id": "MSSP",
+    "description": "Dostawca usług zarządzanych w zakresie cyberbezpieczeństwa",
+    "sizeDependent": true,
+    "byCategory": {
+      "MICRO": {
+        "status": "NOT_COVERED",
+        "rule": "KSC-WIEL",
+        "reason": "SIZE"
+      },
+      "SMALL": {
+        "status": "ESSENTIAL",
+        "rule": "KSC-K-3"
+      },
+      "MEDIUM": {
+        "status": "ESSENTIAL",
+        "rule": "KSC-K-3"
+      },
+      "LARGE": {
+        "status": "ESSENTIAL",
+        "rule": "KSC-K-3"
+      }
+    }
+  },
+  {
+    "id": "TSP",
+    "description": "Niekwalifikowany dostawca usług zaufania",
+    "sizeDependent": true,
+    "byCategory": {
+      "MICRO": {
+        "status": "IMPORTANT",
+        "rule": "KSC-W-3"
+      },
+      "SMALL": {
+        "status": "IMPORTANT",
+        "rule": "KSC-W-3"
+      },
+      "MEDIUM": {
+        "status": "IMPORTANT",
+        "rule": "KSC-W-3"
+      },
+      "LARGE": {
+        "status": "ESSENTIAL",
+        "rule": "KSC-K-1"
+      }
+    }
+  },
+  {
+    "id": "TSP_QUALIFIED",
+    "description": "Kwalifikowany dostawca usług zaufania",
+    "sizeDependent": false,
+    "fixed": {
+      "status": "ESSENTIAL",
+      "rule": "KSC-K-4b"
+    }
+  },
+  {
+    "id": "ESSENTIAL_ANY_SIZE",
+    "description": "Podmiot kluczowy bez względu na wielkość",
+    "sizeDependent": false,
+    "fixed": {
+      "status": "ESSENTIAL"
+    }
+  },
+  {
+    "id": "IMPORTANT_ANY_SIZE",
+    "description": "Podmiot ważny bez względu na wielkość",
+    "sizeDependent": false,
+    "fixed": {
+      "status": "IMPORTANT"
+    }
+  },
+  {
+    "id": "NON_ENTREPRENEUR_ANNEX_1",
+    "description": "Podmiot niebędący przedsiębiorcą, wskazany w załączniku nr 1",
+    "sizeDependent": false,
+    "fixed": {
+      "status": "ESSENTIAL",
+      "rule": "KSC-K-4g"
+    }
+  },
+  {
+    "id": "NON_ENTREPRENEUR_ANNEX_2",
+    "description": "Podmiot niebędący przedsiębiorcą, wskazany w załączniku nr 2",
+    "sizeDependent": false,
+    "fixed": {
+      "status": "IMPORTANT",
+      "rule": "KSC-W-7"
+    }
+  },
+  {
+    "id": "HEALTHCARE",
+    "description": "Podmiot leczniczy niebędący przedsiębiorcą",
+    "sizeDependent": false,
+    "byAnswer": {
+      "question": "H11",
+      "results": {
+        "BELOW_50": {
+          "status": "NOT_COVERED",
+          "rule": "KSC-LECZ",
+          "reason": "SIZE"
+        },
+        "FROM_50_TO_249": {
+          "status": "IMPORTANT",
+          "rule": "KSC-LECZ"
+        },
+        "AT_LEAST_250": {
+          "status": "ESSENTIAL",
+          "rule": "KSC-LECZ"
+        }
+      }
+    }
+  },
+  {
+    "id": "PUBLIC_ANNEX_1",
+    "description": "Podmiot publiczny z załącznika nr 1",
+    "sizeDependent": false,
+    "fixed": {
+      "status": "ESSENTIAL",
+      "rule": "KSC-K-4d"
+    }
+  },
+  {
+    "id": "PUBLIC_ANNEX_2",
+    "description": "Samorządowy podmiot publiczny z załącznika nr 2 realizujący zadania publiczne z wykorzystaniem systemów informacyjnych",
+    "sizeDependent": false,
+    "fixed": {
+      "status": "IMPORTANT",
+      "rule": "KSC-W-8"
+    }
+  },
+  {
+    "id": "ENTREPRENEUR_ONLY",
+    "description": "Rodzaj działalności, który według załącznika może prowadzić tylko przedsiębiorca",
+    "sizeDependent": false,
+    "fixed": {
+      "status": "NOT_COVERED",
+      "rule": "KSC-PRZEDSIEBIORCA",
+      "reason": "ENTREPRENEUR_ONLY"
+    }
+  }
+]

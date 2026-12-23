@@ -1,0 +1,565 @@
+[
+  {
+    "id": "REGISTER",
+    "title": "Wpis do wykazu i aktualizacja danych",
+    "audience": "MANAGEMENT",
+    "deadline": "registration",
+    "nis2": "NIS2 art. 3 ust. 4",
+    "variants": [
+      {
+        "text": "Dopilnuj wpisu do wykazu podmiotów kluczowych i podmiotów ważnych, a zmiany danych zgłaszaj w ciągu {DATA_CHANGE_DAYS} dni. Wniosek podpisuje kierownik podmiotu albo osoba przez niego upoważniona. Gdy podmiot przestanie spełniać warunki, składa wniosek o wykreślenie z uzasadnieniem.",
+        "legalBasis": ["KSC art. 7c ust. 3", "KSC art. 7c ust. 5", "KSC art. 7c ust. 6", "KSC art. 7f ust. 3"]
+      }
+    ]
+  },
+  {
+    "id": "MANAGER",
+    "title": "Odpowiedzialność kierownika podmiotu",
+    "audience": "MANAGEMENT",
+    "deadline": "obligations",
+    "nis2": "NIS2 art. 20",
+    "variants": [
+      {
+        "text": "Kierownik podmiotu odpowiada za wykonywanie obowiązków z zakresu cyberbezpieczeństwa, także wtedy, gdy powierzy je innej osobie. Jeśli kierownikiem jest organ wieloosobowy i nie wskazano osoby odpowiedzialnej, odpowiadają wszyscy jego członkowie. Kierownik podejmuje decyzje o systemie zarządzania bezpieczeństwem informacji, planuje środki finansowe, przydziela zadania i nadzoruje ich wykonanie.",
+        "legalBasis": ["KSC art. 8c ust. 1", "KSC art. 8c ust. 2", "KSC art. 8c ust. 3", "KSC art. 8d"]
+      }
+    ]
+  },
+  {
+    "id": "TRAINING",
+    "title": "Coroczne szkolenie kierownika",
+    "audience": "MANAGEMENT",
+    "deadline": "obligations",
+    "nis2": "NIS2 art. 20",
+    "variants": [
+      {
+        "text": "Kierownik podmiotu i osoba, której powierzono jego obowiązki, przechodzą szkolenie raz w roku kalendarzowym. Udział w szkoleniu trzeba udokumentować.",
+        "legalBasis": ["KSC art. 8e ust. 1", "KSC art. 8e ust. 3"]
+      }
+    ]
+  },
+  {
+    "id": "SUPERVISION",
+    "title": "Nadzór organu",
+    "audience": "MANAGEMENT",
+    "nis2": "NIS2 art. 32 i 33",
+    "variants": [
+      {
+        "condition": {
+          "status": ["ESSENTIAL"]
+        },
+        "text": "Organ właściwy do spraw cyberbezpieczeństwa sprawuje nadzór prewencyjny i następczy, więc może kontrolować podmiot także bez podejrzenia naruszenia.",
+        "legalBasis": ["KSC art. 53 ust. 3 pkt 1"]
+      },
+      {
+        "text": "Organ właściwy do spraw cyberbezpieczeństwa sprawuje nadzór następczy, w szczególności gdy podejrzewa naruszenie przepisów.",
+        "legalBasis": ["KSC art. 53 ust. 3 pkt 2"]
+      }
+    ]
+  },
+  {
+    "id": "ENTITY_PENALTY",
+    "title": "Kara pieniężna dla podmiotu",
+    "audience": "MANAGEMENT",
+    "deadline": "penalties",
+    "nis2": "NIS2 art. 34 ust. 4 i 5",
+    "variants": [
+      {
+        "condition": {
+          "status": ["ESSENTIAL"]
+        },
+        "text": "Kara wynosi do {ESSENTIAL_AMOUNT} euro albo do {ESSENTIAL_PERCENT}% przychodów z działalności gospodarczej w poprzednim roku obrotowym (stosuje się kwotę wyższą), nie mniej niż {ESSENTIAL_MINIMUM} zł. Gdy podmiot działa krócej niż 12 miesięcy albo nie osiągnął przychodu, podstawą wymiaru jest {ESSENTIAL_BASE} euro. Za naruszenie, które powoduje poważne cyberzagrożenie albo zagrożenie poważną szkodą, kara wynosi do {SPECIAL_PLN} zł.",
+        "legalBasis": ["KSC art. 73 ust. 3", "KSC art. 73 ust. 3a", "KSC art. 73 ust. 5"]
+      },
+      {
+        "text": "Kara wynosi do {IMPORTANT_AMOUNT} euro albo do {IMPORTANT_PERCENT}% przychodów z działalności gospodarczej w poprzednim roku obrotowym, nie mniej niż {IMPORTANT_MINIMUM} zł. Gdy podmiot działa krócej niż 12 miesięcy albo nie osiągnął przychodu, podstawą wymiaru jest {IMPORTANT_BASE} euro. Za naruszenie, które powoduje poważne cyberzagrożenie albo zagrożenie poważną szkodą, kara wynosi do {SPECIAL_PLN} zł.",
+        "legalBasis": ["KSC art. 73 ust. 4", "KSC art. 73 ust. 5"]
+      }
+    ]
+  },
+  {
+    "id": "MANAGER_PENALTY",
+    "title": "Kara pieniężna dla kierownika",
+    "audience": "MANAGEMENT",
+    "deadline": "penalties",
+    "variants": [
+      {
+        "condition": {
+          "question": "A1",
+          "equals": "DEFENCE_UNIT"
+        },
+        "text": "Kierownik podmiotu może zapłacić karę do {MANAGER_PERCENT}% wynagrodzenia, a kierownik podmiotu publicznego do {PUBLIC_MANAGER_PERCENT}%.",
+        "legalBasis": ["KSC art. 73a ust. 1", "KSC art. 73a ust. 4", "KSC art. 73a ust. 5"]
+      },
+      {
+        "condition": {
+          "all": [
+            {
+              "qualifying": {
+                "group": "PUBLIC"
+              }
+            },
+            {
+              "not": {
+                "qualifying": {
+                  "outsideGroup": "PUBLIC"
+                }
+              }
+            }
+          ]
+        },
+        "text": "Kierownik podmiotu publicznego może zapłacić karę do {PUBLIC_MANAGER_PERCENT}% wynagrodzenia. Gdy podmiot stosuje ustawę także z tytułu innego sektora, limit wynosi {MANAGER_PERCENT}%.",
+        "legalBasis": ["KSC art. 73a ust. 1", "KSC art. 73a ust. 5"]
+      },
+      {
+        "text": "Kierownik podmiotu może zapłacić karę do {MANAGER_PERCENT}% wynagrodzenia, niezależnie od kary nałożonej na podmiot.",
+        "legalBasis": ["KSC art. 73a ust. 1", "KSC art. 73a ust. 3", "KSC art. 73a ust. 4"]
+      }
+    ]
+  },
+  {
+    "id": "ISMS",
+    "title": "System zarządzania bezpieczeństwem informacji",
+    "audience": "IT_COMPLIANCE",
+    "deadline": "obligations",
+    "nis2": "NIS2 art. 21 ust. 1",
+    "variants": [
+      {
+        "condition": {
+          "all": [
+            {
+              "qualifying": {
+                "group": "FIN_DORA"
+              }
+            },
+            {
+              "not": {
+                "qualifying": {
+                  "outsideGroup": "FIN_DORA"
+                }
+              }
+            }
+          ]
+        },
+        "text": "Wymagania dotyczące zarządzania ryzykiem ICT określa rozporządzenie DORA. Z ustawy nadal stosuje się systematyczne szacowanie ryzyka i podstawowe zasady cyberhigieny.",
+        "legalBasis": ["KSC art. 8i ust. 1", "KSC art. 8 ust. 1 pkt 1", "KSC art. 8 ust. 1 pkt 2 lit. j"]
+      },
+      {
+        "condition": {
+          "all": [
+            {
+              "qualifying": {
+                "group": "FIN_DORA"
+              }
+            },
+            {
+              "qualifying": {
+                "outsideGroup": "FIN_DORA"
+              }
+            }
+          ]
+        },
+        "text": "Dla działalności bankowej stosuj rozporządzenie DORA, a dla pozostałej działalności z załączników wdróż system zarządzania bezpieczeństwem informacji z ustawy: szacowanie ryzyka, środki techniczne i organizacyjne, ciągłość działania, bezpieczeństwo łańcucha dostaw, monitorowanie i zarządzanie incydentami.",
+        "legalBasis": ["KSC art. 8i ust. 1", "KSC art. 8 ust. 1", "QA pkt 14.13"]
+      },
+      {
+        "condition": {
+          "all": [
+            {
+              "status": ["IMPORTANT"]
+            },
+            {
+              "any": [
+                {
+                  "qualifying": {
+                    "activity": "Z2.PU.1"
+                  }
+                },
+                {
+                  "qualifying": {
+                    "activity": "Z2.BA.2"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "text": "Wdróż uproszczony system zarządzania bezpieczeństwem informacji według załącznika nr 4 w systemach używanych do zadań publicznych i przeglądaj go co najmniej raz w roku.",
+        "legalBasis": ["KSC art. 8 ust. 3", "KSC zał. 4"]
+      },
+      {
+        "text": "Wdróż system zarządzania bezpieczeństwem informacji: szacowanie ryzyka, środki techniczne i organizacyjne, ciągłość działania, bezpieczeństwo łańcucha dostaw, ciągłe monitorowanie i zarządzanie incydentami.",
+        "legalBasis": [
+          "KSC art. 8 ust. 1",
+          "KSC art. 8 ust. 1 pkt 1",
+          "KSC art. 8 ust. 1 pkt 2 lit. e",
+          "KSC art. 8 ust. 1 pkt 2 lit. f",
+          "KSC art. 8 ust. 1 pkt 2 lit. g",
+          "KSC art. 8 ust. 1 pkt 4"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "COMMISSION_ACTS",
+    "title": "Wymagania z rozporządzeń Komisji Europejskiej",
+    "audience": "IT_COMPLIANCE",
+    "deadline": "obligations",
+    "condition": {
+      "any": [
+        {
+          "qualifying": {
+            "group": "ACT_2690"
+          }
+        },
+        {
+          "qualifying": {
+            "group": "ELECTRICITY"
+          }
+        }
+      ]
+    },
+    "variants": [
+      {
+        "condition": {
+          "qualifying": {
+            "group": "ACT_2690"
+          }
+        },
+        "text": "Środki zarządzania ryzykiem i progi incydentów poważnych stosuj według rozporządzenia wykonawczego Komisji (UE) 2024/2690.",
+        "legalBasis": ["KSC art. 8b ust. 1", "KSC art. 8b ust. 2"]
+      },
+      {
+        "text": "Jeśli minister właściwy do spraw energii uzna podmiot za podmiot o dużym lub krytycznym wpływie, stosuj dodatkowo rozporządzenie delegowane Komisji (UE) 2024/1366.",
+        "legalBasis": ["KSC art. 8b ust. 3", "KSC art. 52a ust. 2"]
+      }
+    ]
+  },
+  {
+    "id": "STRUCTURES",
+    "title": "Zespół lub umowa z dostawcą usług bezpieczeństwa",
+    "audience": "IT_COMPLIANCE",
+    "deadline": "obligations",
+    "condition": {
+      "not": {
+        "all": [
+          {
+            "qualifying": {
+              "group": "FIN_DORA"
+            }
+          },
+          {
+            "not": {
+              "qualifying": {
+                "outsideGroup": "FIN_DORA"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "variants": [
+      {
+        "text": "Powołaj wewnętrzne struktury odpowiedzialne za cyberbezpieczeństwo albo zawrzyj umowę z dostawcą usług zarządzanych w zakresie cyberbezpieczeństwa.",
+        "legalBasis": ["KSC art. 14"]
+      }
+    ]
+  },
+  {
+    "id": "DOCUMENTATION",
+    "title": "Dokumentacja bezpieczeństwa",
+    "audience": "IT_COMPLIANCE",
+    "deadline": "obligations",
+    "condition": {
+      "not": {
+        "all": [
+          {
+            "qualifying": {
+              "group": "FIN_DORA"
+            }
+          },
+          {
+            "not": {
+              "qualifying": {
+                "outsideGroup": "FIN_DORA"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "variants": [
+      {
+        "text": "Opracuj, stosuj i aktualizuj dokumentację bezpieczeństwa systemu informacyjnego używanego do świadczenia usługi. Przechowuj ją co najmniej 2 lata od wycofania z użytkowania lub zakończenia świadczenia usługi.",
+        "legalBasis": ["KSC art. 10 ust. 1", "KSC art. 10 ust. 7"]
+      }
+    ]
+  },
+  {
+    "id": "CRIMINAL_RECORD",
+    "title": "Niekaralność osób zajmujących się bezpieczeństwem",
+    "audience": "IT_COMPLIANCE",
+    "deadline": "obligations",
+    "variants": [
+      {
+        "text": "Zanim dopuścisz osobę do zadań związanych z systemem zarządzania bezpieczeństwem informacji lub obsługą incydentów, uzyskaj od niej informację z Krajowego Rejestru Karnego. Wystarczy też ważne poświadczenie bezpieczeństwa do informacji „poufne” lub wyższych.",
+        "legalBasis": ["KSC art. 8f ust. 1", "KSC art. 8f ust. 3"]
+      }
+    ]
+  },
+  {
+    "id": "CONTACT",
+    "title": "Osoby do kontaktu",
+    "audience": "IT_COMPLIANCE",
+    "deadline": "obligations",
+    "variants": [
+      {
+        "condition": {
+          "flag": "SINGLE_CONTACT"
+        },
+        "text": "Wyznacz co najmniej jedną osobę do kontaktu.",
+        "legalBasis": ["KSC art. 9 ust. 2", "KSC art. 9 ust. 3"]
+      },
+      {
+        "text": "Wyznacz co najmniej dwie osoby do kontaktu z podmiotami krajowego systemu cyberbezpieczeństwa.",
+        "legalBasis": ["KSC art. 9 ust. 1 pkt 1"]
+      }
+    ]
+  },
+  {
+    "id": "USERS",
+    "title": "Informacje dla użytkowników usługi",
+    "audience": "IT_COMPLIANCE",
+    "deadline": "obligations",
+    "variants": [
+      {
+        "text": "Udostępnij użytkownikom usługi wiedzę o cyberzagrożeniach i sposobach zabezpieczania się przed nimi, na przykład przez odnośnik do stron CSIRT, oraz umożliw im zgłaszanie cyberzagrożeń, incydentów i podatności.",
+        "legalBasis": ["KSC art. 9 ust. 1 pkt 2", "KSC art. 9 ust. 1 pkt 3", "KSC art. 9 ust. 4"]
+      }
+    ]
+  },
+  {
+    "id": "SYSTEM_S46",
+    "title": "System teleinformatyczny S46",
+    "audience": "IT_COMPLIANCE",
+    "deadline": "obligations",
+    "variants": [
+      {
+        "text": "Po wpisie do wykazu rozpocznij korzystanie z systemu teleinformatycznego S46.",
+        "legalBasis": ["KSC art. 9 ust. 1 pkt 4", "KSC art. 46 ust. 1"]
+      }
+    ]
+  },
+  {
+    "id": "INCIDENTS",
+    "title": "Zgłaszanie incydentów poważnych",
+    "audience": "IT_COMPLIANCE",
+    "deadline": "obligations",
+    "nis2": "NIS2 art. 23 ust. 4",
+    "variants": [
+      {
+        "condition": {
+          "all": [
+            {
+              "qualifying": {
+                "group": "FIN_DORA"
+              }
+            },
+            {
+              "not": {
+                "qualifying": {
+                  "outsideGroup": "FIN_DORA"
+                }
+              }
+            }
+          ]
+        },
+        "text": "Poważne incydenty zgłaszaj według rozporządzenia DORA. Z ustawy nadal stosuje się współdziałanie z CSIRT przy obsłudze incydentów i usuwanie wskazanych podatności.",
+        "legalBasis": ["KSC art. 8i ust. 1", "KSC art. 11 ust. 1 pkt 5", "KSC art. 11 ust. 1 pkt 6"]
+      },
+      {
+        "condition": {
+          "all": [
+            {
+              "qualifying": {
+                "group": "FIN_DORA"
+              }
+            },
+            {
+              "qualifying": {
+                "outsideGroup": "FIN_DORA"
+              }
+            }
+          ]
+        },
+        "text": "W działalności bankowej zgłaszaj poważne incydenty według rozporządzenia DORA. W pozostałej działalności z załączników przekaż wczesne ostrzeżenie w ciągu 24 godzin od wykrycia, zgłoszenie w ciągu 72 godzin, a sprawozdanie końcowe w ciągu miesiąca od zgłoszenia.",
+        "legalBasis": [
+          "KSC art. 8i ust. 1",
+          "KSC art. 11 ust. 1 pkt 4",
+          "KSC art. 11 ust. 1 pkt 4a",
+          "KSC art. 11 ust. 1 pkt 4c",
+          "QA pkt 14.13"
+        ]
+      },
+      {
+        "condition": {
+          "all": [
+            {
+              "status": ["IMPORTANT"]
+            },
+            {
+              "qualifying": {
+                "activity": "Z2.PU.1"
+              }
+            }
+          ]
+        },
+        "text": "Zgłoś incydent poważny do właściwego CSIRT w ciągu 72 godzin od wykrycia. Wczesne ostrzeżenie, sprawozdania okresowe, z postępu i końcowe nie są wymagane.",
+        "legalBasis": ["KSC art. 11 ust. 1 pkt 4a", "KSC art. 12c"]
+      },
+      {
+        "condition": {
+          "qualifying": {
+            "activity": "Z1.IC.7"
+          }
+        },
+        "text": "Jako dostawca usług zaufania zgłoś incydent poważny w ciągu 24 godzin od wykrycia. Sprawozdanie końcowe przekaż w ciągu miesiąca od zgłoszenia.",
+        "legalBasis": ["KSC art. 11 ust. 1a", "KSC art. 11 ust. 1 pkt 4c"]
+      },
+      {
+        "text": "Przekaż wczesne ostrzeżenie o incydencie poważnym w ciągu 24 godzin od wykrycia, zgłoszenie w ciągu 72 godzin, a sprawozdanie końcowe w ciągu miesiąca od zgłoszenia. Na wniosek CSIRT przekaż też sprawozdanie okresowe.",
+        "legalBasis": [
+          "KSC art. 11 ust. 1 pkt 4",
+          "KSC art. 11 ust. 1 pkt 4a",
+          "KSC art. 11 ust. 1 pkt 4b",
+          "KSC art. 11 ust. 1 pkt 4c"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "AUDIT",
+    "title": "Audyt bezpieczeństwa",
+    "audience": "IT_COMPLIANCE",
+    "deadline": "audit",
+    "variants": [
+      {
+        "condition": {
+          "all": [
+            {
+              "status": ["ESSENTIAL"]
+            },
+            {
+              "all": [
+                {
+                  "qualifying": {
+                    "group": "FIN_DORA"
+                  }
+                },
+                {
+                  "not": {
+                    "qualifying": {
+                      "outsideGroup": "FIN_DORA"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "text": "Potwierdź w Komisji Nadzoru Finansowego, czy podmiot przeprowadza audyt z art. 15 ustawy. Przepis o stosowaniu ustawy w sektorze bankowym nie wymienia tego artykułu.",
+        "legalBasis": ["KSC art. 8i ust. 1", "KSC art. 15 ust. 1"]
+      },
+      {
+        "condition": {
+          "flag": "OES"
+        },
+        "text": "Przeprowadzaj audyt na własny koszt co najmniej raz na 3 lata, licząc od podpisania raportu z ostatniego audytu, bez odroczenia. Kopię raportu przekaż organowi w ciągu 3 dni roboczych od otrzymania.",
+        "legalBasis": ["KSC art. 15 ust. 1", "KSC art. 15 ust. 1a", "NOWELA art. 25"]
+      },
+      {
+        "condition": {
+          "status": ["ESSENTIAL"]
+        },
+        "text": "Przeprowadzaj audyt na własny koszt co najmniej raz na 3 lata. Kopię raportu przekaż organowi w ciągu 3 dni roboczych od otrzymania. Organ może też w każdym czasie nakazać audyt zewnętrzny.",
+        "legalBasis": ["KSC art. 15 ust. 1", "KSC art. 15 ust. 1a", "KSC art. 15 ust. 1b"]
+      },
+      {
+        "text": "Regularny audyt nie jest obowiązkowy. Organ może nakazać audyt zewnętrzny po incydencie poważnym lub innym naruszeniu przepisów.",
+        "legalBasis": ["KSC art. 15 ust. 1b"]
+      }
+    ]
+  },
+  {
+    "id": "HIGH_RISK",
+    "title": "Dostawcy wysokiego ryzyka",
+    "audience": "IT_COMPLIANCE",
+    "condition": {
+      "not": {
+        "flag": "NBP"
+      }
+    },
+    "variants": [
+      {
+        "condition": {
+          "qualifying": {
+            "activity": "Z1.IC.9"
+          }
+        },
+        "text": "Jeśli minister uzna dostawcę sprzętu lub oprogramowania za dostawcę wysokiego ryzyka, nie wprowadzaj jego produktów objętych decyzją, a już używane wycofaj w ciągu 7 lat. Przedsiębiorca telekomunikacyjny wycofuje produkty używane w funkcjach krytycznych w ciągu 4 lat. W komunikacji elektronicznej obowiązek dotyczy przedsiębiorców z przychodami telekomunikacyjnymi powyżej 10 mln zł rocznie.",
+        "legalBasis": [
+          "KSC art. 67b ust. 1 pkt 2",
+          "KSC art. 67c ust. 1 pkt 1",
+          "KSC art. 67c ust. 1 pkt 2",
+          "KSC art. 67c ust. 2"
+        ]
+      },
+      {
+        "text": "Jeśli minister uzna dostawcę sprzętu lub oprogramowania za dostawcę wysokiego ryzyka, nie wprowadzaj jego produktów objętych decyzją, a już używane wycofaj w ciągu 7 lat.",
+        "legalBasis": ["KSC art. 67b ust. 1 pkt 1", "KSC art. 67c ust. 1 pkt 1", "KSC art. 67c ust. 1 pkt 2"]
+      }
+    ]
+  },
+  {
+    "id": "DOMAINS",
+    "title": "Dane rejestracyjne nazw domen",
+    "audience": "IT_COMPLIANCE",
+    "deadline": "obligations",
+    "condition": {
+      "qualifying": {
+        "group": "DOMAINS"
+      }
+    },
+    "variants": [
+      {
+        "text": "Prowadź dokładną i kompletną bazę danych rejestracyjnych nazw domen, opublikuj procedury weryfikacji danych i odpowiadaj na żądania uprawnionych organów w ciągu 72 godzin.",
+        "legalBasis": [
+          "KSC art. 16b ust. 1",
+          "KSC art. 16b ust. 5",
+          "KSC art. 16b ust. 6",
+          "KSC art. 16c ust. 3",
+          "KSC art. 73b ust. 1 pkt 1",
+          "KSC art. 73b ust. 1 pkt 2"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "MSSP_WEBSITE",
+    "title": "Informacje na stronie dostawcy usług bezpieczeństwa",
+    "audience": "IT_COMPLIANCE",
+    "deadline": "obligations",
+    "condition": {
+      "qualifying": {
+        "activity": "Z1.ICT.2",
+        "status": "ESSENTIAL"
+      }
+    },
+    "variants": [
+      {
+        "text": "Jeśli podmiot świadczy usługę obsługi incydentów, publikuje na swojej stronie internetowej między innymi zakres działania, politykę obsługi incydentów, dane kontaktowe i sposób zgłaszania incydentów.",
+        "legalBasis": ["KSC art. 8g", "KSC art. 8g pkt 2", "KSC art. 8g pkt 3", "KSC art. 8g pkt 4"]
+      }
+    ]
+  }
+]

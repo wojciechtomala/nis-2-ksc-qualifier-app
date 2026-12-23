@@ -1,0 +1,1036 @@
+[
+  {
+    "id": "KSC-WYL-1",
+    "name": "Podmiot leczniczy utworzony przez Szefa ABW lub Szefa AW jest poza ustawą",
+    "effect": "NOT_COVERED",
+    "legalBasis": ["KSC art. 1 ust. 2 pkt 3"],
+    "source": "KSC-Summary.md"
+  },
+  {
+    "id": "KSC-WYL-2",
+    "name": "Służby specjalne i jednostki Ministra Obrony Narodowej są poza ustawą",
+    "effect": "NOT_COVERED",
+    "legalBasis": ["KSC art. 5 ust. 10"],
+    "nis2": {
+      "rule": "R-WYL-1",
+      "article": "art. 2 ust. 7",
+      "plus": false,
+      "note": "Dyrektywa pozwala wyłączyć podmioty działające w obszarach bezpieczeństwa narodowego i obronności."
+    },
+    "source": "KSC-Summary.md"
+  },
+  {
+    "id": "KSC-DEC-MON",
+    "name": "Jednostka wskazana decyzją Ministra Obrony Narodowej",
+    "effect": "PER_DECISION",
+    "legalBasis": ["KSC art. 5 ust. 11"],
+    "nis2": {
+      "rule": "R-WYL-2",
+      "article": "art. 2 ust. 8",
+      "plus": false
+    },
+    "source": "KSC-Summary.md"
+  },
+  {
+    "id": "KSC-K-4e",
+    "name": "Podmiot uznany decyzją organu za podmiot kluczowy",
+    "effect": "ESSENTIAL",
+    "legalBasis": ["KSC art. 5 ust. 1 pkt 4 lit. e", "KSC art. 7l ust. 2 pkt 1"],
+    "nis2": {
+      "rule": "R-K-5",
+      "article": "art. 3 ust. 1 lit. e",
+      "plus": false
+    },
+    "source": "KSC-Summary.md"
+  },
+  {
+    "id": "KSC-W-6",
+    "name": "Podmiot uznany decyzją organu za podmiot ważny",
+    "effect": "IMPORTANT",
+    "legalBasis": ["KSC art. 5 ust. 2 pkt 6", "KSC art. 7l ust. 2 pkt 2"],
+    "nis2": {
+      "rule": "R-NW-WSKAZ",
+      "article": "art. 2 ust. 2 lit. b–e",
+      "plus": false
+    },
+    "source": "KSC-Summary.md"
+  },
+  {
+    "id": "KSC-K-4f",
+    "name": "Państwowa osoba prawna uznana decyzją za podmiot kluczowy",
+    "effect": "ESSENTIAL",
+    "legalBasis": ["KSC art. 5 ust. 1 pkt 4 lit. f", "KSC art. 7m ust. 1"],
+    "nis2": {
+      "plus": true,
+      "note": "Dyrektywa nie zna takiej decyzji."
+    },
+    "source": "KSC-Summary.md"
+  },
+  {
+    "id": "KSC-DEC-7l",
+    "name": "Terminy po decyzji organu właściwego do spraw cyberbezpieczeństwa",
+    "effect": "ANNOTATION",
+    "legalBasis": [
+      "KSC art. 7l ust. 3 pkt 2",
+      "KSC art. 7l ust. 6",
+      "KSC art. 7l ust. 7 pkt 1",
+      "KSC art. 7l ust. 7 pkt 2"
+    ],
+    "nis2": {
+      "rule": "R-NW-WSKAZ",
+      "article": "art. 2 ust. 2 lit. b–e",
+      "plus": false
+    },
+    "source": "KSC-Summary.md",
+    "condition": {
+      "question": "B1",
+      "oneOf": ["DECISION_7L_ESSENTIAL", "DECISION_7L_IMPORTANT"]
+    }
+  },
+  {
+    "id": "KSC-DEC-7m",
+    "name": "Terminy po decyzji ministra właściwego do spraw informatyzacji",
+    "effect": "ANNOTATION",
+    "legalBasis": ["KSC art. 7m ust. 3", "KSC art. 7m ust. 5", "KSC art. 7m ust. 6 pkt 1", "KSC art. 7m ust. 6 pkt 2"],
+    "source": "KSC-Summary.md",
+    "condition": {
+      "question": "B1",
+      "equals": "DECISION_7M"
+    }
+  },
+  {
+    "id": "KSC-PRZEJ-OUK",
+    "name": "Dotychczasowy operator usługi kluczowej jest podmiotem kluczowym",
+    "effect": "ESSENTIAL",
+    "legalBasis": ["NOWELA art. 22 ust. 1", "NOWELA art. 25", "NOWELA art. 33 ust. 4 i 6"],
+    "nis2": {
+      "rule": "R-K-7",
+      "article": "art. 3 ust. 1 lit. g",
+      "plus": false
+    },
+    "source": "Updates.md (U5)"
+  },
+  {
+    "id": "KSC-K-4c",
+    "name": "Podmiot krytyczny",
+    "effect": "ESSENTIAL",
+    "legalBasis": ["KSC art. 5 ust. 1 pkt 4 lit. c", "KSC art. 2 pkt 11c"],
+    "nis2": {
+      "rule": "R-K-6",
+      "article": "art. 3 ust. 1 lit. f",
+      "plus": false
+    },
+    "source": "KSC-Summary.md"
+  },
+  {
+    "id": "KSC-TER-1",
+    "name": "Podmiot mieszka lub działa w Polsce",
+    "effect": "SCOPE",
+    "legalBasis": ["KSC art. 5a ust. 1"],
+    "nis2": {
+      "rule": "R-TER",
+      "article": "art. 2 ust. 1",
+      "plus": false
+    },
+    "source": "KSC-Summary.md",
+    "condition": {
+      "named": "OPERATES_IN_POLAND"
+    }
+  },
+  {
+    "id": "KSC-TER-2",
+    "name": "Przedsiębiorca komunikacji elektronicznej świadczy usługi w Polsce",
+    "effect": "SCOPE",
+    "legalBasis": ["KSC art. 5a ust. 2"],
+    "nis2": {
+      "rule": "R-JUR-2",
+      "article": "art. 26 ust. 1 lit. a",
+      "plus": false
+    },
+    "source": "KSC-Summary.md",
+    "condition": {
+      "all": [
+        {
+          "activity": "Z1.IC.9"
+        },
+        {
+          "named": "OPERATES_IN_POLAND"
+        }
+      ]
+    }
+  },
+  {
+    "id": "KSC-TER-3",
+    "name": "Dostawca usług cyfrowych podlega przepisom państwa głównego miejsca prowadzenia działalności",
+    "effect": "SCOPE",
+    "legalBasis": ["KSC art. 5a ust. 3", "KSC art. 5a ust. 4", "KSC art. 5a ust. 5", "KSC art. 5a ust. 6"],
+    "nis2": {
+      "rule": "R-JUR-3",
+      "article": "art. 26 ust. 1 lit. b i ust. 2",
+      "plus": false
+    },
+    "source": "KSC-Summary.md"
+  },
+  {
+    "id": "KSC-TER-4",
+    "name": "Dostawca usług cyfrowych spoza Unii Europejskiej wyznacza przedstawiciela",
+    "effect": "SCOPE",
+    "legalBasis": ["KSC art. 5a ust. 7", "KSC art. 5a ust. 9"],
+    "nis2": {
+      "rule": "R-JUR-4",
+      "article": "art. 26 ust. 3",
+      "plus": false
+    },
+    "source": "KSC-Summary.md"
+  },
+  {
+    "id": "KSC-TER-5",
+    "name": "Podmiot publiczny podlega ustawie bez względu na miejsce siedziby",
+    "effect": "SCOPE",
+    "legalBasis": ["KSC art. 5a ust. 10"],
+    "nis2": {
+      "rule": "R-JUR-5",
+      "article": "art. 26 ust. 1 lit. c",
+      "plus": false
+    },
+    "source": "KSC-Summary.md",
+    "condition": {
+      "activityInGroup": "PUBLIC"
+    }
+  },
+  {
+    "id": "KSC-K-4a",
+    "name": "Dostawca usług DNS",
+    "effect": "ESSENTIAL",
+    "legalBasis": ["KSC art. 5 ust. 1 pkt 4 lit. a"],
+    "nis2": {
+      "rule": "R-K-2",
+      "article": "art. 3 ust. 1 lit. b",
+      "plus": false
+    },
+    "source": "KSC-Summary.md"
+  },
+  {
+    "id": "KSC-K-4b",
+    "name": "Kwalifikowany dostawca usług zaufania",
+    "effect": "ESSENTIAL",
+    "legalBasis": ["KSC art. 5 ust. 1 pkt 4 lit. b"],
+    "nis2": {
+      "rule": "R-K-2",
+      "article": "art. 3 ust. 1 lit. b",
+      "plus": false
+    },
+    "source": "KSC-Summary.md"
+  },
+  {
+    "id": "KSC-K-4d",
+    "name": "Podmiot publiczny z załącznika nr 1",
+    "effect": "ESSENTIAL",
+    "legalBasis": ["KSC art. 5 ust. 1 pkt 4 lit. d"],
+    "nis2": {
+      "rule": "R-K-4",
+      "article": "art. 3 ust. 1 lit. d",
+      "plus": false,
+      "note": "Dyrektywa obejmuje węższy krąg podmiotów administracji publicznej."
+    },
+    "source": "KSC-Summary.md"
+  },
+  {
+    "id": "KSC-K-4g",
+    "name": "Podmiot niebędący przedsiębiorcą, wskazany w załączniku nr 1",
+    "effect": "ESSENTIAL",
+    "legalBasis": ["KSC art. 5 ust. 1 pkt 4 lit. g"],
+    "nis2": {
+      "plus": true,
+      "note": "W dyrektywie taki podmiot ocenia się według wielkości."
+    },
+    "source": "KSC-Summary.md; Updates.md (U17)"
+  },
+  {
+    "id": "KSC-K-4h",
+    "name": "Operator obiektu energetyki jądrowej",
+    "effect": "ESSENTIAL",
+    "legalBasis": ["KSC art. 5 ust. 1 pkt 4 lit. h"],
+    "nis2": {
+      "plus": true,
+      "note": "W dyrektywie operatora elektrowni jądrowej ocenia się według wielkości."
+    },
+    "source": "KSC-Summary.md"
+  },
+  {
+    "id": "KSC-K-4h-DATA",
+    "name": "Dzień, w którym operator obiektu energetyki jądrowej staje się podmiotem kluczowym",
+    "effect": "ANNOTATION",
+    "legalBasis": [
+      "KSC art. 5 ust. 9 pkt 1",
+      "KSC art. 5 ust. 9 pkt 2",
+      "KSC art. 5 ust. 9 pkt 3",
+      "KSC art. 5 ust. 9 pkt 4"
+    ],
+    "source": "KSC-Summary.md",
+    "condition": {
+      "qualifying": {
+        "activity": "Z1.EN.37"
+      }
+    }
+  },
+  {
+    "id": "KSC-K-4i",
+    "name": "Rejestr nazw domen najwyższego poziomu (TLD)",
+    "effect": "ESSENTIAL",
+    "legalBasis": ["KSC art. 5 ust. 1 pkt 4 lit. i"],
+    "nis2": {
+      "rule": "R-K-2",
+      "article": "art. 3 ust. 1 lit. b",
+      "plus": false
+    },
+    "source": "KSC-Summary.md"
+  },
+  {
+    "id": "KSC-K-4j",
+    "name": "Podmiot świadczący usługi rejestracji nazw domen",
+    "effect": "ESSENTIAL",
+    "legalBasis": ["KSC art. 5 ust. 1 pkt 4 lit. j"],
+    "nis2": {
+      "rule": "R-NW-REJ",
+      "article": "art. 2 ust. 4",
+      "plus": true,
+      "note": "Dyrektywa obejmuje rejestratorów domen, ale nie nadaje im kategorii."
+    },
+    "source": "KSC-Summary.md; Updates.md (U16)"
+  },
+  {
+    "id": "KSC-W-5",
+    "name": "Inwestor obiektu energetyki jądrowej z decyzją zasadniczą",
+    "effect": "IMPORTANT",
+    "legalBasis": ["KSC art. 5 ust. 2 pkt 5"],
+    "nis2": {
+      "plus": true
+    },
+    "source": "KSC-Summary.md"
+  },
+  {
+    "id": "KSC-W-7",
+    "name": "Podmiot niebędący przedsiębiorcą, wskazany w załączniku nr 2",
+    "effect": "IMPORTANT",
+    "legalBasis": ["KSC art. 5 ust. 2 pkt 7"],
+    "nis2": {
+      "plus": true,
+      "note": "W dyrektywie taki podmiot ocenia się według wielkości."
+    },
+    "source": "KSC-Summary.md"
+  },
+  {
+    "id": "KSC-W-8",
+    "name": "Samorządowy podmiot publiczny realizujący zadania publiczne z wykorzystaniem systemów informacyjnych",
+    "effect": "IMPORTANT",
+    "legalBasis": ["KSC art. 5 ust. 2 pkt 8", "KSC art. 2a"],
+    "nis2": {
+      "rule": "R-OPC-1",
+      "article": "art. 2 ust. 5 lit. a",
+      "plus": false
+    },
+    "source": "KSC-Summary.md"
+  },
+  {
+    "id": "KSC-LECZ",
+    "name": "Podmiot leczniczy niebędący przedsiębiorcą: decyduje liczba zatrudnionych osób",
+    "effect": "CATEGORY",
+    "legalBasis": ["KSC art. 5 ust. 8 pkt 1", "KSC art. 5 ust. 8 pkt 2", "QA pkt 3.20", "QA pkt 3.23"],
+    "nis2": {
+      "plus": true,
+      "note": "Dyrektywa nie zna osobnych progów dla podmiotów leczniczych."
+    },
+    "source": "KSC-Summary.md"
+  },
+  {
+    "id": "KSC-PUBL-GMINA",
+    "name": "Urząd gminy: decyduje próg 50 etatów na 1 stycznia",
+    "effect": "ACTIVITY",
+    "legalBasis": ["KSC zał. 1 „Podmioty publiczne” pkt 4"],
+    "source": "Updates.md (U15)"
+  },
+  {
+    "id": "KSC-PUBL-WOJ",
+    "name": "Jednostki samorządu województwa",
+    "effect": "ACTIVITY",
+    "legalBasis": ["KSC zał. 1 „Podmioty publiczne” pkt 2"],
+    "source": "KSC-Summary.md"
+  },
+  {
+    "id": "KSC-PUBL-POW",
+    "name": "Jednostki samorządu powiatu",
+    "effect": "ACTIVITY",
+    "legalBasis": ["KSC zał. 1 „Podmioty publiczne” pkt 3", "KSC zał. 2 „Podmioty publiczne”"],
+    "source": "KSC-Summary.md"
+  },
+  {
+    "id": "KSC-WIEL",
+    "name": "Kategoria wielkości przedsiębiorcy",
+    "effect": "CATEGORY",
+    "legalBasis": [
+      "KSC art. 5 ust. 1 pkt 1",
+      "KSC art. 5 ust. 2 pkt 1",
+      "KSC art. 5 ust. 2 pkt 2",
+      "GBER zał. I art. 2"
+    ],
+    "nis2": {
+      "rule": "R-WIEL",
+      "article": "art. 2 ust. 1",
+      "plus": false
+    },
+    "source": "Updates.md (U6)",
+    "condition": {
+      "named": "SIZE_CHECK"
+    }
+  },
+  {
+    "id": "KSC-WIEL-PUBL",
+    "name": "Udział podmiotów publicznych w kapitale nie zmienia kategorii wielkości",
+    "effect": "CATEGORY",
+    "legalBasis": ["KSC art. 5 ust. 3"],
+    "nis2": {
+      "rule": "R-WIEL-PUBL",
+      "article": "art. 2 ust. 1 akapit drugi",
+      "plus": false
+    },
+    "source": "Updates.md (U7)",
+    "condition": {
+      "all": [
+        {
+          "named": "SIZE_CHECK"
+        },
+        {
+          "question": "C2",
+          "notEquals": "NO"
+        }
+      ]
+    }
+  },
+  {
+    "id": "KSC-WIEL-DATA",
+    "name": "Stan na dzień sporządzenia sprawozdania i zasada dwóch kolejnych lat obrotowych",
+    "effect": "CATEGORY",
+    "legalBasis": ["KSC art. 5 ust. 5", "GBER zał. I art. 4", "QA pkt 1.46"],
+    "source": "project-summary.md",
+    "condition": {
+      "named": "SIZE_CHECK"
+    }
+  },
+  {
+    "id": "KSC-WIEL-KURS",
+    "name": "Przeliczenie kwot na euro po średnim kursie NBP z dnia bilansowego",
+    "effect": "CATEGORY",
+    "legalBasis": ["PP art. 7 ust. 8"],
+    "nis2": {
+      "plus": false,
+      "note": "Ustawa nie wskazuje kursu. Przyjęto zasadę z Prawa przedsiębiorców."
+    },
+    "source": "Updates.md (U9)",
+    "condition": {
+      "flag": "NBP_RATE"
+    }
+  },
+  {
+    "id": "KSC-K-1",
+    "name": "Duży podmiot z załącznika nr 1",
+    "effect": "ESSENTIAL",
+    "legalBasis": ["KSC art. 5 ust. 1 pkt 1"],
+    "nis2": {
+      "rule": "R-K-1",
+      "article": "art. 3 ust. 1 lit. a",
+      "plus": false
+    },
+    "source": "KSC-Summary.md"
+  },
+  {
+    "id": "KSC-K-2",
+    "name": "Co najmniej średni przedsiębiorca komunikacji elektronicznej",
+    "effect": "ESSENTIAL",
+    "legalBasis": ["KSC art. 5 ust. 1 pkt 2"],
+    "nis2": {
+      "rule": "R-K-3",
+      "article": "art. 3 ust. 1 lit. c",
+      "plus": false
+    },
+    "source": "KSC-Summary.md"
+  },
+  {
+    "id": "KSC-K-3",
+    "name": "Co najmniej mały dostawca usług zarządzanych w zakresie cyberbezpieczeństwa",
+    "effect": "ESSENTIAL",
+    "legalBasis": ["KSC art. 5 ust. 1 pkt 3"],
+    "nis2": {
+      "plus": true,
+      "note": "W dyrektywie obowiązuje reguła ogólna: średni dostawca jest ważny, a duży kluczowy."
+    },
+    "source": "KSC-Summary.md; Updates.md (U12)"
+  },
+  {
+    "id": "KSC-W-1",
+    "name": "Średni podmiot z załącznika nr 1",
+    "effect": "IMPORTANT",
+    "legalBasis": ["KSC art. 5 ust. 2 pkt 1"],
+    "nis2": {
+      "rule": "R-W-1",
+      "article": "art. 3 ust. 2",
+      "plus": false
+    },
+    "source": "KSC-Summary.md"
+  },
+  {
+    "id": "KSC-W-2",
+    "name": "Średni lub duży podmiot z załącznika nr 2",
+    "effect": "IMPORTANT",
+    "legalBasis": ["KSC art. 5 ust. 2 pkt 2"],
+    "nis2": {
+      "rule": "R-W-1",
+      "article": "art. 3 ust. 2",
+      "plus": false
+    },
+    "source": "KSC-Summary.md"
+  },
+  {
+    "id": "KSC-W-3",
+    "name": "Niekwalifikowany dostawca usług zaufania: mikro, mały lub średni",
+    "effect": "IMPORTANT",
+    "legalBasis": ["KSC art. 5 ust. 2 pkt 3"],
+    "nis2": {
+      "rule": "R-NW-TRUST",
+      "article": "art. 2 ust. 2 lit. a ppkt ii",
+      "plus": false
+    },
+    "source": "KSC-Summary.md"
+  },
+  {
+    "id": "KSC-W-4",
+    "name": "Mikro- lub mały przedsiębiorca komunikacji elektronicznej",
+    "effect": "IMPORTANT",
+    "legalBasis": ["KSC art. 5 ust. 2 pkt 4"],
+    "nis2": {
+      "rule": "R-NW-TELCO",
+      "article": "art. 2 ust. 2 lit. a ppkt i",
+      "plus": false
+    },
+    "source": "KSC-Summary.md"
+  },
+  {
+    "id": "KSC-GRUPA-K",
+    "name": "Niezależny system lub brak wspólnych usług w grupie: status kluczowego odpada",
+    "effect": "CATEGORY",
+    "legalBasis": ["KSC art. 5 ust. 6", "QA pkt 1.6"],
+    "nis2": {
+      "rule": "R-WIEL-GRUPA",
+      "article": "motyw 16",
+      "plus": false
+    },
+    "source": "Updates.md (U11)"
+  },
+  {
+    "id": "KSC-GRUPA-W",
+    "name": "Niezależny system lub brak wspólnych usług w grupie: status ważnego odpada",
+    "effect": "CATEGORY",
+    "legalBasis": ["KSC art. 5 ust. 7", "QA pkt 1.6"],
+    "nis2": {
+      "rule": "R-WIEL-GRUPA",
+      "article": "motyw 16",
+      "plus": false
+    },
+    "source": "Updates.md (U11)"
+  },
+  {
+    "id": "KSC-PIER",
+    "name": "Przy kilku podstawach decyduje wyższy status, a każdą działalność wykazuje się osobno",
+    "effect": "PRECEDENCE",
+    "legalBasis": ["KSC art. 5 ust. 4", "KSC art. 7d ust. 2"],
+    "nis2": {
+      "rule": "R-PIER",
+      "article": "art. 3 ust. 2",
+      "plus": false
+    },
+    "source": "KSC-Summary.md"
+  },
+  {
+    "id": "KSC-PRZEDSIEBIORCA",
+    "name": "Rodzaj działalności, który według załącznika może prowadzić tylko przedsiębiorca",
+    "effect": "REJECTION",
+    "legalBasis": ["KSC zał. 1", "KSC zał. 2"],
+    "source": "project-summary.md"
+  },
+  {
+    "id": "KSC-ZAKRES",
+    "name": "O objęciu ustawą decyduje zamknięty katalog z załączników nr 1 i 2",
+    "effect": "NOT_COVERED",
+    "legalBasis": ["KSC art. 5 ust. 1 pkt 1", "KSC art. 5 ust. 2 pkt 2", "KSC zał. 1", "KSC zał. 2"],
+    "nis2": {
+      "rule": "R-TER",
+      "article": "art. 2 ust. 1",
+      "plus": false
+    },
+    "source": "KSC-Summary.md"
+  },
+  {
+    "id": "KSC-WAR-KONC",
+    "name": "Działalność energetyczna lub wydobywcza jest objęta ustawą tylko wtedy, gdy opiera się na koncesji",
+    "effect": "REJECTION",
+    "legalBasis": ["KSC zał. 1 „Energia”", "QA pkt 1.49"],
+    "source": "project-summary.md"
+  },
+  {
+    "id": "KSC-WYL-Z1",
+    "name": "Zarządca wyłącznie infrastruktury kolejowej nieczynnej, prywatnej lub wąskotorowej",
+    "effect": "REJECTION",
+    "legalBasis": ["KSC zał. 1 „Transport”"],
+    "source": "KSC-Summary.md"
+  },
+  {
+    "id": "KSC-WYL-Z1a",
+    "name": "Przewoźnik kolejowy bez licencji lub operator obiektu, który nie jest przewoźnikiem",
+    "effect": "REJECTION",
+    "legalBasis": ["KSC zał. 1 „Transport”"],
+    "source": "KSC-Summary.md"
+  },
+  {
+    "id": "KSC-WAR-PORT",
+    "name": "Działalność wspomagająca transport morski na terenie portu",
+    "effect": "REJECTION",
+    "legalBasis": ["KSC zał. 1 „Transport”"],
+    "source": "project-summary.md"
+  },
+  {
+    "id": "KSC-WAR-DROGA",
+    "name": "Zarządca dróg krajowych",
+    "effect": "REJECTION",
+    "legalBasis": ["KSC zał. 1 „Transport”"],
+    "nis2": {
+      "rule": "R-WYL-6C",
+      "article": "zał. I pkt 2 lit. d",
+      "plus": false
+    },
+    "source": "project-summary.md"
+  },
+  {
+    "id": "KSC-WYL-Z2",
+    "name": "Dostarczanie wody nie jest istotną częścią działalności",
+    "effect": "REJECTION",
+    "legalBasis": ["KSC zał. 1 „Zaopatrzenie w wodę pitną i jej dystrybucja”", "QA pkt 2.8"],
+    "nis2": {
+      "rule": "R-WYL-6D",
+      "article": "zał. I pkt 6",
+      "plus": false
+    },
+    "source": "KSC-Summary.md"
+  },
+  {
+    "id": "KSC-WYL-Z3",
+    "name": "Odprowadzanie lub oczyszczanie ścieków nie jest istotną częścią działalności",
+    "effect": "REJECTION",
+    "legalBasis": ["KSC zał. 1 „Zbiorowe odprowadzanie ścieków”", "QA pkt 2.8"],
+    "nis2": {
+      "rule": "R-WYL-6E",
+      "article": "zał. I pkt 7",
+      "plus": false
+    },
+    "source": "KSC-Summary.md"
+  },
+  {
+    "id": "KSC-WYL-Z3a",
+    "name": "Główne serwery nazw i DNS na własne potrzeby nie są usługą DNS z ustawy",
+    "effect": "REJECTION",
+    "legalBasis": ["KSC art. 2 pkt 4g", "QA pkt 1.19"],
+    "nis2": {
+      "rule": "R-WYL-6A",
+      "article": "zał. I pkt 8",
+      "plus": false
+    },
+    "source": "KSC-Summary.md"
+  },
+  {
+    "id": "KSC-WAR-CLOUD",
+    "name": "Usługa nie spełnia definicji chmury obliczeniowej",
+    "effect": "REJECTION",
+    "legalBasis": ["KSC art. 2 pkt 4e", "NIS2 motyw 33", "QA pkt 1.22", "QA pkt 1.38", "QA pkt 1.43"],
+    "source": "project-summary.md"
+  },
+  {
+    "id": "KSC-WAR-DC",
+    "name": "Serwerownia tylko na własne potrzeby nie jest usługą centrum przetwarzania danych",
+    "effect": "REJECTION",
+    "legalBasis": ["KSC art. 2 pkt 4h", "QA pkt 1.41"],
+    "nis2": {
+      "rule": "R-WYL-7A",
+      "article": "motyw 35",
+      "plus": false
+    },
+    "source": "project-summary.md"
+  },
+  {
+    "id": "KSC-WYL-Z8",
+    "name": "Wyłączenia z definicji: TLD na własny użytek i CDN przedsiębiorcy komunikacji elektronicznej",
+    "effect": "REJECTION",
+    "legalBasis": ["KSC art. 2 pkt 4b", "KSC art. 2 pkt 11n"],
+    "nis2": {
+      "rule": "R-DEF-TLD",
+      "article": "art. 6 pkt 21",
+      "plus": false
+    },
+    "source": "KSC-Summary.md"
+  },
+  {
+    "id": "KSC-WAR-TSP-ZAMK",
+    "name": "Usługi zaufania wyłącznie w systemie zamkniętym",
+    "effect": "REJECTION",
+    "legalBasis": ["EIDAS art. 2 ust. 2", "KSC art. 2 pkt 4k"],
+    "nis2": {
+      "rule": "R-WYL-7C",
+      "article": "motyw 11",
+      "plus": false
+    },
+    "source": "project-summary.md"
+  },
+  {
+    "id": "KSC-WAR-PKE",
+    "name": "Sieć lub usługa komunikacji elektronicznej nie jest publicznie dostępna",
+    "effect": "REJECTION",
+    "legalBasis": ["KSC art. 2 pkt 11i", "PKE art. 2 pkt 39"],
+    "source": "project-summary.md"
+  },
+  {
+    "id": "KSC-WAR-MSP",
+    "name": "Usługa nie spełnia definicji usługi zarządzanej",
+    "effect": "REJECTION",
+    "legalBasis": ["KSC art. 2 pkt 4i", "QA pkt 1.23"],
+    "source": "project-summary.md"
+  },
+  {
+    "id": "KSC-WAR-MSSP",
+    "name": "Usługa nie spełnia definicji usługi zarządzanej w zakresie cyberbezpieczeństwa",
+    "effect": "REJECTION",
+    "legalBasis": ["KSC art. 2 pkt 4j", "QA pkt 1.37", "QA pkt 1.50"],
+    "source": "project-summary.md"
+  },
+  {
+    "id": "KSC-WYL-Z4",
+    "name": "Operator publicznej sieci telekomunikacyjnej nie należy do sektora przestrzeni kosmicznej",
+    "effect": "REJECTION",
+    "legalBasis": ["KSC zał. 1 „Przestrzeń kosmiczna”", "PKE art. 2 pkt 40"],
+    "nis2": {
+      "rule": "R-WYL-6F",
+      "article": "zał. I pkt 11",
+      "plus": false
+    },
+    "source": "KSC-Summary.md"
+  },
+  {
+    "id": "KSC-WYL-Z4a",
+    "name": "Wojewódzka jednostka wyłączona z załącznika nr 1 jest oceniana według załącznika nr 2",
+    "effect": "ACTIVITY",
+    "legalBasis": ["KSC zał. 1 „Podmioty publiczne” pkt 2", "KSC zał. 2 „Podmioty publiczne”"],
+    "source": "KSC-Summary.md"
+  },
+  {
+    "id": "KSC-WYL-Z4b",
+    "name": "Urząd gminy poniżej 50 etatów jest oceniany według załącznika nr 2",
+    "effect": "ACTIVITY",
+    "legalBasis": [
+      "KSC zał. 1 „Podmioty publiczne” pkt 4",
+      "KSC zał. 2 „Podmioty publiczne”",
+      "QA pkt 1.8",
+      "QA pkt 2.6"
+    ],
+    "source": "Updates.md (U15)"
+  },
+  {
+    "id": "KSC-WYL-Z5",
+    "name": "Gospodarowanie odpadami bez obowiązku wpisu do BDO albo jako działalność uboczna",
+    "effect": "REJECTION",
+    "legalBasis": ["KSC zał. 2 „Gospodarowanie odpadami”", "QA pkt 2.8"],
+    "nis2": {
+      "rule": "R-WYL-6G",
+      "article": "zał. II pkt 2",
+      "plus": false
+    },
+    "source": "KSC-Summary.md"
+  },
+  {
+    "id": "KSC-WYL-Z6",
+    "name": "Producent wyrobów medycznych o krytycznym znaczeniu jest oceniany według załącznika nr 1",
+    "effect": "ACTIVITY",
+    "legalBasis": ["KSC zał. 1 „Ochrona zdrowia”", "KSC zał. 2 „Produkcja”"],
+    "nis2": {
+      "rule": "R-WYL-6H",
+      "article": "zał. II pkt 5 lit. a",
+      "plus": false
+    },
+    "source": "KSC-Summary.md"
+  },
+  {
+    "id": "KSC-WYL-Z7",
+    "name": "Handel detaliczny, gastronomia i produkcja rzemieślnicza żywności",
+    "effect": "REJECTION",
+    "legalBasis": ["KSC zał. 2 „Produkcja, przetwarzanie i dystrybucja żywności”", "QA pkt 1.47"],
+    "nis2": {
+      "rule": "R-WYL-6I",
+      "article": "zał. II pkt 4",
+      "plus": false
+    },
+    "source": "KSC-Summary.md"
+  },
+  {
+    "id": "KSC-WYL-Z9",
+    "name": "Badania nie są podstawową działalnością podmiotu",
+    "effect": "REJECTION",
+    "legalBasis": ["KSC art. 2 pkt 10a"],
+    "nis2": {
+      "rule": "R-WYL-7E",
+      "article": "art. 6 pkt 41",
+      "plus": false
+    },
+    "source": "KSC-Summary.md"
+  },
+  {
+    "id": "KSC-WYL-Z10",
+    "name": "Jednostka nie realizuje zadań publicznych z wykorzystaniem systemów informacyjnych",
+    "effect": "REJECTION",
+    "legalBasis": ["KSC art. 5 ust. 2 pkt 8"],
+    "source": "KSC-Summary.md"
+  },
+  {
+    "id": "KSC-WAR-JA",
+    "name": "Brak zezwolenia, koncesji lub decyzji zasadniczej dla obiektu energetyki jądrowej",
+    "effect": "REJECTION",
+    "legalBasis": ["KSC art. 5 ust. 1 pkt 4 lit. h", "KSC art. 5 ust. 2 pkt 5"],
+    "source": "project-summary.md"
+  },
+  {
+    "id": "KSC-WAR-POCZTA",
+    "name": "Podmiot nie jest operatorem pocztowym",
+    "effect": "REJECTION",
+    "legalBasis": ["KSC zał. 2 „Usługi pocztowe”", "NIS2 motyw 12"],
+    "nis2": {
+      "rule": "R-WYL-7B",
+      "article": "motyw 12",
+      "plus": false
+    },
+    "source": "project-summary.md"
+  },
+  {
+    "id": "KSC-IT-DOSTAWCA",
+    "name": "Sama rola dostawcy oprogramowania lub sprzętu nie wystarcza, a usługi dla własnej grupy liczą się jak każde inne",
+    "effect": "ANNOTATION",
+    "legalBasis": ["KSC art. 8 ust. 1 pkt 2 lit. e", "KSC art. 2 pkt 4j", "QA pkt 1.23", "QA pkt 1.38"],
+    "source": "Updates.md (U13)"
+  },
+  {
+    "id": "KSC-LEX-DORA",
+    "name": "Sektor bankowy stosuje rozporządzenie DORA zamiast części przepisów ustawy",
+    "effect": "ANNOTATION",
+    "legalBasis": ["KSC art. 8i ust. 1", "KSC art. 8i ust. 2", "QA pkt 14.13"],
+    "nis2": {
+      "rule": "R-LEX-DORA",
+      "article": "motyw 28",
+      "plus": false
+    },
+    "source": "KSC-Summary.md",
+    "condition": {
+      "flag": "DORA"
+    }
+  },
+  {
+    "id": "KSC-LEX-FIN-INNE",
+    "name": "Podmiot finansowy spoza podmiotów kluczowych i ważnych",
+    "effect": "ANNOTATION",
+    "legalBasis": ["KSC art. 67k ust. 1", "KSC art. 67k ust. 2"],
+    "nis2": {
+      "plus": true
+    },
+    "source": "KSC-Summary.md",
+    "condition": {
+      "flag": "OTHER_FINANCIAL"
+    }
+  },
+  {
+    "id": "KSC-LEX-NBP",
+    "name": "Przepisy, których nie stosuje się do Narodowego Banku Polskiego",
+    "effect": "ANNOTATION",
+    "legalBasis": ["KSC art. 67j ust. 1"],
+    "source": "KSC-Summary.md",
+    "condition": {
+      "flag": "NBP"
+    }
+  },
+  {
+    "id": "KSC-DEC-7l-RYZYKO",
+    "name": "Organ może uznać podmiot za kluczowy lub ważny decyzją",
+    "effect": "ANNOTATION",
+    "legalBasis": [
+      "KSC art. 7l ust. 1 pkt 2 lit. a",
+      "KSC art. 7l ust. 1 pkt 2 lit. b",
+      "KSC art. 7l ust. 1 pkt 2 lit. c",
+      "KSC art. 7l ust. 1 pkt 2 lit. d",
+      "KSC art. 7l ust. 2 pkt 1",
+      "KSC art. 7l ust. 2 pkt 2"
+    ],
+    "nis2": {
+      "rule": "R-NW-WSKAZ",
+      "article": "art. 2 ust. 2 lit. b–e",
+      "plus": false
+    },
+    "source": "KSC-Summary.md",
+    "condition": {
+      "flag": "RISK_7L"
+    }
+  },
+  {
+    "id": "KSC-KONTAKT-MIKRO",
+    "name": "Wystarczy jedna osoba do kontaktu",
+    "effect": "ANNOTATION",
+    "legalBasis": ["KSC art. 9 ust. 2", "KSC art. 9 ust. 3"],
+    "source": "Updates.md (U18)",
+    "condition": {
+      "flag": "SINGLE_CONTACT"
+    }
+  },
+  {
+    "id": "KSC-SZBI-ZAL4",
+    "name": "Uproszczony system zarządzania bezpieczeństwem informacji według załącznika nr 4",
+    "effect": "ANNOTATION",
+    "legalBasis": ["KSC art. 8 ust. 3", "KSC zał. 4"],
+    "source": "project-summary.md",
+    "condition": {
+      "any": [
+        {
+          "flag": "PUBLIC_IMPORTANT"
+        },
+        {
+          "flag": "ISMS_ANNEX_4"
+        }
+      ]
+    }
+  },
+  {
+    "id": "KSC-WYK-URZAD",
+    "name": "Wpis do wykazu z urzędu",
+    "effect": "ANNOTATION",
+    "legalBasis": [
+      "KSC art. 7a ust. 2 pkt 1",
+      "KSC art. 7a ust. 2 pkt 2",
+      "KSC art. 7a ust. 2 pkt 3",
+      "KSC art. 7a ust. 2 pkt 4",
+      "KSC art. 7b ust. 2",
+      "KSC art. 7b ust. 4"
+    ],
+    "nis2": {
+      "rule": "R-SK-WYKAZ",
+      "article": "art. 3 ust. 3",
+      "plus": false
+    },
+    "source": "Updates.md (U3)",
+    "condition": {
+      "flag": "EX_OFFICIO_REGISTRATION"
+    }
+  },
+  {
+    "id": "KSC-WYK-TERMIN",
+    "name": "Wniosek o wpis do wykazu w ciągu 6 miesięcy",
+    "effect": "ANNOTATION",
+    "legalBasis": ["KSC art. 7c ust. 1", "KSC art. 7d ust. 1"],
+    "nis2": {
+      "rule": "R-SK-DANE",
+      "article": "art. 3 ust. 4",
+      "plus": false
+    },
+    "source": "Updates.md (U2)",
+    "condition": {
+      "registration": [
+        "SELF_REGISTRATION_ON_TIME",
+        "SELF_REGISTRATION_OVERDUE",
+        "APPLICATION",
+        "APPLICATION_OVERDUE",
+        "UNKNOWN"
+      ]
+    }
+  },
+  {
+    "id": "KSC-WYK-ZMIANA",
+    "name": "Zmiana danych w wykazie w ciągu 14 dni",
+    "effect": "ANNOTATION",
+    "legalBasis": ["KSC art. 7c ust. 3"],
+    "nis2": {
+      "rule": "R-SK-DANE",
+      "article": "art. 3 ust. 4",
+      "plus": false
+    },
+    "source": "KSC-Summary.md",
+    "condition": {
+      "status": ["ESSENTIAL", "IMPORTANT"]
+    }
+  },
+  {
+    "id": "KSC-WYK-DEKL",
+    "name": "Wpis do wykazu ma charakter deklaratoryjny",
+    "effect": "ANNOTATION",
+    "legalBasis": ["KSC art. 7d ust. 5"],
+    "source": "KSC-Summary.md",
+    "condition": {
+      "status": ["ESSENTIAL", "IMPORTANT"]
+    }
+  },
+  {
+    "id": "KSC-WYK-ORGAN",
+    "name": "Organ może wpisać podmiot, który nie złożył wniosku",
+    "effect": "ANNOTATION",
+    "legalBasis": ["KSC art. 7j ust. 1", "KSC art. 7j ust. 3"],
+    "source": "KSC-Summary.md",
+    "condition": {
+      "registration": ["SELF_REGISTRATION_OVERDUE", "APPLICATION_OVERDUE"]
+    }
+  },
+  {
+    "id": "KSC-WYK-WYKR",
+    "name": "Wniosek o wykreślenie, gdy podmiot przestał spełniać warunki",
+    "effect": "ANNOTATION",
+    "legalBasis": ["KSC art. 7f ust. 3"],
+    "source": "KSC-Summary.md",
+    "condition": {
+      "status": ["ESSENTIAL", "IMPORTANT"]
+    }
+  },
+  {
+    "id": "KSC-PRZEJ-TERMINY",
+    "name": "Terminy wdrożenia obowiązków i pierwszego audytu",
+    "effect": "ANNOTATION",
+    "legalBasis": ["KSC art. 16 pkt 1", "KSC art. 16 pkt 2", "NOWELA art. 33 ust. 1–2", "MC"],
+    "nis2": {
+      "rule": "R-SK-TERMIN",
+      "article": "art. 41 ust. 1",
+      "plus": false
+    },
+    "source": "Updates.md (U1, U2, U4)",
+    "condition": {
+      "status": ["ESSENTIAL", "IMPORTANT"]
+    }
+  },
+  {
+    "id": "KSC-PRZEJ-KARY",
+    "name": "Kary pieniężne i ich odroczenie",
+    "effect": "ANNOTATION",
+    "legalBasis": ["KSC art. 73 ust. 3", "KSC art. 73 ust. 4", "KSC art. 73 ust. 5", "NOWELA art. 35"],
+    "nis2": {
+      "rule": "R-SK-KARA-K",
+      "article": "art. 34 ust. 4",
+      "plus": false
+    },
+    "source": "Updates.md (U4, U19)",
+    "condition": {
+      "status": ["ESSENTIAL", "IMPORTANT"]
+    }
+  },
+  {
+    "id": "INT-NIEWIEM",
+    "name": "Odpowiedzi „nie wiem” prowadzą do różnych wyników",
+    "effect": "UNDETERMINED",
+    "legalBasis": [],
+    "source": "project-summary.md"
+  }
+]

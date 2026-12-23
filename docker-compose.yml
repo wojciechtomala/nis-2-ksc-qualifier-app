@@ -26,6 +26,8 @@ services:
   backend:
     build:
       context: ./backend
+      additional_contexts:
+        rules_engine: ./rules-engine
     restart: unless-stopped
     depends_on:
       mongo:
@@ -52,6 +54,7 @@ services:
       dockerfile: ../../docker/frontend/Dockerfile
       additional_contexts:
         frontend_docker: ./docker/frontend
+        rules_engine: ./rules-engine
     restart: unless-stopped
     depends_on:
       - backend

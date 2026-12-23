@@ -1,0 +1,1048 @@
+[
+  {
+    "id": "F3.CONCESSION",
+    "block": "F",
+    "type": "singleChoice",
+    "text": "Czy podmiot ma koncesję na tę działalność?",
+    "required": true,
+    "affectsStatus": true,
+    "persistent": true,
+    "perActivity": true,
+    "options": [
+      {
+        "code": "YES",
+        "label": "Tak"
+      },
+      {
+        "code": "NO",
+        "label": "Nie",
+        "effect": {
+          "rejection": {
+            "rule": "KSC-WAR-KONC",
+            "reason": "VERIFICATION_QUESTION"
+          }
+        }
+      },
+      {
+        "code": "DONT_KNOW",
+        "label": "Nie wiem",
+        "effect": {
+          "variants": ["YES", "NO"]
+        }
+      }
+    ],
+    "help": {
+      "text": "Załącznik nr 1 obejmuje tę działalność tylko wtedy, gdy jest prowadzona na podstawie koncesji z Prawa energetycznego albo z Prawa geologicznego i górniczego.",
+      "legalBasis": ["KSC zał. 1 „Energia”"],
+      "rules": ["KSC-WAR-KONC"]
+    }
+  },
+  {
+    "id": "F3.CONCESSION_REQUIRED",
+    "block": "F",
+    "type": "singleChoice",
+    "text": "Czy ta działalność wymaga koncesji na podstawie art. 32 ust. 1 Prawa energetycznego albo art. 22 ust. 1 Prawa geologicznego i górniczego?",
+    "required": true,
+    "affectsStatus": true,
+    "persistent": true,
+    "perActivity": true,
+    "options": [
+      {
+        "code": "YES",
+        "label": "Tak"
+      },
+      {
+        "code": "NO",
+        "label": "Nie",
+        "effect": {
+          "rejection": {
+            "rule": "KSC-WAR-KONC",
+            "reason": "VERIFICATION_QUESTION"
+          }
+        }
+      },
+      {
+        "code": "DONT_KNOW",
+        "label": "Nie wiem",
+        "effect": {
+          "variants": ["YES", "NO"]
+        }
+      }
+    ],
+    "help": {
+      "text": "Załącznik nr 1 odsyła do działalności koncesjonowanej. Obrót, magazynowanie lub przeładunek paliw ciekłych na skalę, która nie wymaga koncesji, nie jest objęty ustawą.",
+      "legalBasis": ["KSC zał. 1 „Energia”", "QA pkt 1.49"],
+      "rules": ["KSC-WAR-KONC"]
+    }
+  },
+  {
+    "id": "F3.RAIL_INFRASTRUCTURE",
+    "block": "F",
+    "type": "singleChoice",
+    "text": "Czy podmiot zarządza wyłącznie infrastrukturą nieczynną, infrastrukturą prywatną lub infrastrukturą kolei wąskotorowej?",
+    "required": true,
+    "affectsStatus": true,
+    "persistent": true,
+    "options": [
+      {
+        "code": "YES",
+        "label": "Tak",
+        "effect": {
+          "rejection": {
+            "rule": "KSC-WYL-Z1",
+            "reason": "VERIFICATION_QUESTION"
+          }
+        }
+      },
+      {
+        "code": "NO",
+        "label": "Nie"
+      },
+      {
+        "code": "DONT_KNOW",
+        "label": "Nie wiem",
+        "effect": {
+          "variants": ["NO", "YES"]
+        }
+      }
+    ],
+    "help": {
+      "text": "Załącznik nr 1 wyłącza zarządców, którzy zarządzają wyłącznie taką infrastrukturą. Jeśli podmiot zarządza także inną linią kolejową, odpowiedz „Nie”.",
+      "legalBasis": ["KSC zał. 1 „Transport”"],
+      "rules": ["KSC-WYL-Z1"]
+    }
+  },
+  {
+    "id": "F3.RAIL_CARRIER",
+    "block": "F",
+    "type": "singleChoice",
+    "text": "Czy podmiot jest przewoźnikiem kolejowym, którego działalność podlega licencjonowaniu, albo operatorem obiektu infrastruktury usługowej, który jest jednocześnie przewoźnikiem kolejowym?",
+    "required": true,
+    "affectsStatus": true,
+    "persistent": true,
+    "options": [
+      {
+        "code": "YES",
+        "label": "Tak"
+      },
+      {
+        "code": "NO",
+        "label": "Nie",
+        "effect": {
+          "rejection": {
+            "rule": "KSC-WYL-Z1a",
+            "reason": "VERIFICATION_QUESTION"
+          }
+        }
+      },
+      {
+        "code": "DONT_KNOW",
+        "label": "Nie wiem",
+        "effect": {
+          "variants": ["YES", "NO"]
+        }
+      }
+    ],
+    "help": {
+      "text": "Wystarczy jedna z tych dwóch sytuacji.",
+      "legalBasis": ["KSC zał. 1 „Transport”"],
+      "rules": ["KSC-WYL-Z1a"]
+    }
+  },
+  {
+    "id": "F3.PORT",
+    "block": "F",
+    "type": "singleChoice",
+    "text": "Czy podmiot prowadzi na terenie portu działalność wspomagającą transport morski (klasa 52.22 NACE Rev. 2 i PKD)?",
+    "required": true,
+    "affectsStatus": true,
+    "persistent": true,
+    "options": [
+      {
+        "code": "YES",
+        "label": "Tak"
+      },
+      {
+        "code": "NO",
+        "label": "Nie",
+        "effect": {
+          "rejection": {
+            "rule": "KSC-WAR-PORT",
+            "reason": "VERIFICATION_QUESTION"
+          }
+        }
+      },
+      {
+        "code": "DONT_KNOW",
+        "label": "Nie wiem",
+        "effect": {
+          "variants": ["YES", "NO"]
+        }
+      }
+    ],
+    "help": {
+      "text": "Klasa 52.22 to działalność usługowa wspomagająca transport wodny, na przykład obsługa nabrzeży i terminali, holowanie i cumowanie.",
+      "legalBasis": ["KSC zał. 1 „Transport”"],
+      "rules": ["KSC-WAR-PORT"]
+    }
+  },
+  {
+    "id": "F3.ROAD",
+    "block": "F",
+    "type": "singleChoice",
+    "text": "Czy podmiot jest zarządcą dróg krajowych wskazanym w art. 19 ust. 2 pkt 1 ustawy o drogach publicznych?",
+    "required": true,
+    "affectsStatus": true,
+    "persistent": true,
+    "options": [
+      {
+        "code": "YES",
+        "label": "Tak"
+      },
+      {
+        "code": "NO",
+        "label": "Nie",
+        "effect": {
+          "rejection": {
+            "rule": "KSC-WAR-DROGA",
+            "reason": "VERIFICATION_QUESTION"
+          }
+        }
+      },
+      {
+        "code": "DONT_KNOW",
+        "label": "Nie wiem",
+        "effect": {
+          "variants": ["YES", "NO"]
+        }
+      }
+    ],
+    "help": {
+      "text": "Zarządcą dróg krajowych jest Generalny Dyrektor Dróg Krajowych i Autostrad. Zarządy dróg wojewódzkich, powiatowych i gminnych odpowiadają „Nie”.",
+      "legalBasis": ["KSC zał. 1 „Transport”"],
+      "rules": ["KSC-WAR-DROGA"]
+    }
+  },
+  {
+    "id": "F3.WATER",
+    "block": "F",
+    "type": "singleChoice",
+    "text": "Czy dostarczanie wody przeznaczonej do spożycia przez ludzi jest istotną częścią ogólnej działalności podmiotu?",
+    "required": true,
+    "affectsStatus": true,
+    "persistent": true,
+    "options": [
+      {
+        "code": "YES",
+        "label": "Tak"
+      },
+      {
+        "code": "NO",
+        "label": "Nie",
+        "effect": {
+          "rejection": {
+            "rule": "KSC-WYL-Z2",
+            "reason": "VERIFICATION_QUESTION"
+          }
+        }
+      },
+      {
+        "code": "DONT_KNOW",
+        "label": "Nie wiem",
+        "effect": {
+          "variants": ["YES", "NO"]
+        }
+      }
+    ],
+    "help": {
+      "text": "Gmina lub jej jednostka, która dostarcza wodę mieszkańcom, odpowiada „Tak”, bo jest to jej zadanie własne. Podmiot, dla którego dostarczanie wody jest nieistotnym dodatkiem do innej działalności, odpowiada „Nie”.",
+      "legalBasis": ["KSC zał. 1 „Zaopatrzenie w wodę pitną i jej dystrybucja”", "QA pkt 2.8", "QA pkt 3.24"],
+      "rules": ["KSC-WYL-Z2"]
+    }
+  },
+  {
+    "id": "F3.SEWAGE",
+    "block": "F",
+    "type": "singleChoice",
+    "text": "Czy odprowadzanie lub oczyszczanie ścieków jest istotną częścią ogólnej działalności podmiotu?",
+    "required": true,
+    "affectsStatus": true,
+    "persistent": true,
+    "options": [
+      {
+        "code": "YES",
+        "label": "Tak"
+      },
+      {
+        "code": "NO",
+        "label": "Nie",
+        "effect": {
+          "rejection": {
+            "rule": "KSC-WYL-Z3",
+            "reason": "VERIFICATION_QUESTION"
+          }
+        }
+      },
+      {
+        "code": "DONT_KNOW",
+        "label": "Nie wiem",
+        "effect": {
+          "variants": ["YES", "NO"]
+        }
+      }
+    ],
+    "help": {
+      "text": "Gmina lub jej jednostka, która odprowadza ścieki mieszkańców, odpowiada „Tak”. Zakład, który oczyszcza tylko własne ścieki przy okazji innej działalności, odpowiada „Nie”.",
+      "legalBasis": ["KSC zał. 1 „Zbiorowe odprowadzanie ścieków”", "QA pkt 2.8", "QA pkt 3.24"],
+      "rules": ["KSC-WYL-Z3"]
+    }
+  },
+  {
+    "id": "F3.DNS",
+    "block": "F",
+    "type": "multipleChoice",
+    "text": "Jaką usługę DNS świadczy podmiot?",
+    "required": true,
+    "affectsStatus": true,
+    "persistent": true,
+    "options": [
+      {
+        "code": "PUBLIC_RECURSIVE",
+        "label": "Publicznie dostępny rekurencyjny DNS dla ogółu użytkowników końcowych Internetu"
+      },
+      {
+        "code": "PUBLIC_AUTHORITATIVE",
+        "label": "Autorytatywny DNS do użytku ogółu użytkowników końcowych Internetu, np. utrzymywanie stref DNS domen klientów"
+      },
+      {
+        "code": "ROOT",
+        "label": "Operator głównego serwera nazw",
+        "effect": {
+          "rejection": {
+            "rule": "KSC-WYL-Z3a",
+            "reason": "VERIFICATION_QUESTION"
+          }
+        }
+      },
+      {
+        "code": "OWN_USE",
+        "label": "DNS wyłącznie na własne potrzeby albo jako część usługi dostępu do Internetu dla własnych abonentów",
+        "effect": {
+          "rejection": {
+            "rule": "KSC-WYL-Z3a",
+            "reason": "VERIFICATION_QUESTION"
+          }
+        }
+      }
+    ],
+    "help": {
+      "text": "Dostawca usług DNS jest kluczowy bez względu na wielkość. Dostawca Internetu, który utrzymuje serwer DNS tylko dla swoich abonentów, nie świadczy odrębnej usługi DNS.",
+      "legalBasis": ["KSC art. 2 pkt 4g", "QA pkt 1.19"],
+      "rules": ["KSC-K-4a", "KSC-WYL-Z3a"]
+    }
+  },
+  {
+    "id": "F3.TLD",
+    "block": "F",
+    "type": "singleChoice",
+    "text": "Czy podmiot prowadzi rejestr nazw domen najwyższego poziomu (TLD) na rzecz innych, a nie wyłącznie na własny użytek?",
+    "required": true,
+    "affectsStatus": true,
+    "persistent": true,
+    "options": [
+      {
+        "code": "YES",
+        "label": "Tak"
+      },
+      {
+        "code": "NO",
+        "label": "Nie",
+        "effect": {
+          "rejection": {
+            "rule": "KSC-WYL-Z8",
+            "reason": "VERIFICATION_QUESTION"
+          }
+        }
+      },
+      {
+        "code": "DONT_KNOW",
+        "label": "Nie wiem",
+        "effect": {
+          "variants": ["YES", "NO"]
+        }
+      }
+    ],
+    "help": {
+      "text": "Rejestr, który wykorzystuje nazwy TLD wyłącznie do własnego użytku, nie jest objęty definicją.",
+      "legalBasis": ["KSC art. 2 pkt 11n"],
+      "rules": ["KSC-K-4i", "KSC-WYL-Z8"]
+    }
+  },
+  {
+    "id": "F3.CLOUD",
+    "block": "F",
+    "type": "multipleChoice",
+    "text": "Jakie usługi chmurowe podmiot świadczy innym, udostępniając na żądanie skalowalne i elastyczne zasoby obliczeniowe współdzielone przez wielu użytkowników?",
+    "required": true,
+    "affectsStatus": true,
+    "persistent": true,
+    "options": [
+      {
+        "code": "IAAS",
+        "label": "IaaS: infrastruktura jako usługa"
+      },
+      {
+        "code": "PAAS",
+        "label": "PaaS: platforma jako usługa"
+      },
+      {
+        "code": "SAAS",
+        "label": "SaaS: aplikacja dla wielu klientów działająca na takich zasobach"
+      },
+      {
+        "code": "NAAS",
+        "label": "NaaS: sieć jako usługa"
+      },
+      {
+        "code": "NONE",
+        "label": "Żadne",
+        "description": "Podmiot tylko korzysta z chmury, utrzymuje chmurę prywatną na własne potrzeby, sprzedaje licencje na oprogramowanie instalowane u klienta, utrzymuje aplikację na dedykowanym serwerze jednego klienta albo tylko odsprzedaje usługi innego dostawcy.",
+        "exclusive": true,
+        "effect": {
+          "rejection": {
+            "rule": "KSC-WAR-CLOUD",
+            "reason": "VERIFICATION_QUESTION"
+          }
+        }
+      }
+    ],
+    "help": {
+      "text": "Chmurą jest usługa, która daje dostęp do skalowalnego i elastycznego zbioru zasobów obliczeniowych do wspólnego wykorzystywania przez wielu użytkowników.",
+      "legalBasis": ["KSC art. 2 pkt 4e", "NIS2 motyw 33", "QA pkt 1.22", "QA pkt 1.38", "QA pkt 1.43"],
+      "rules": ["KSC-WAR-CLOUD"]
+    }
+  },
+  {
+    "id": "F3.DC",
+    "block": "F",
+    "type": "singleChoice",
+    "text": "Czy podmiot w ramach działalności gospodarczej świadczy innym usługę centrum przetwarzania danych (kolokacja, hosting infrastruktury, udostępnianie powierzchni serwerowej)?",
+    "required": true,
+    "affectsStatus": true,
+    "persistent": true,
+    "options": [
+      {
+        "code": "YES",
+        "label": "Tak"
+      },
+      {
+        "code": "NO",
+        "label": "Nie",
+        "effect": {
+          "rejection": {
+            "rule": "KSC-WAR-DC",
+            "reason": "VERIFICATION_QUESTION"
+          }
+        }
+      },
+      {
+        "code": "DONT_KNOW",
+        "label": "Nie wiem",
+        "effect": {
+          "variants": ["YES", "NO"]
+        }
+      }
+    ],
+    "help": {
+      "text": "Serwerownia wyłącznie na własne potrzeby nie jest taką usługą. Dostawca chmury działający na własnej infrastrukturze odpowiada na to pytanie osobno.",
+      "legalBasis": ["KSC art. 2 pkt 4h", "NIS2 motyw 35", "QA pkt 1.39", "QA pkt 1.41"],
+      "rules": ["KSC-WAR-DC"]
+    }
+  },
+  {
+    "id": "F3.CDN",
+    "block": "F",
+    "type": "singleChoice",
+    "text": "Czy podmiot świadczy sieć dostarczania treści jako przedsiębiorca komunikacji elektronicznej?",
+    "required": true,
+    "affectsStatus": true,
+    "persistent": true,
+    "options": [
+      {
+        "code": "YES",
+        "label": "Tak",
+        "effect": {
+          "rejection": {
+            "rule": "KSC-WYL-Z8",
+            "reason": "VERIFICATION_QUESTION"
+          },
+          "activities": ["Z1.IC.9"]
+        }
+      },
+      {
+        "code": "NO",
+        "label": "Nie"
+      },
+      {
+        "code": "DONT_KNOW",
+        "label": "Nie wiem",
+        "effect": {
+          "variants": ["NO", "YES"]
+        }
+      }
+    ],
+    "help": {
+      "text": "Definicja dostawcy sieci dostarczania treści wyłącza przedsiębiorców komunikacji elektronicznej. Taki podmiot ocenia się jako przedsiębiorcę komunikacji elektronicznej.",
+      "legalBasis": ["KSC art. 2 pkt 4b"],
+      "rules": ["KSC-WYL-Z8"]
+    }
+  },
+  {
+    "id": "F3.TSP_CLOSED",
+    "block": "F",
+    "type": "singleChoice",
+    "text": "Czy usługi zaufania są świadczone wyłącznie w systemie zamkniętym, wynikającym z prawa krajowego albo z umów między określonym gronem uczestników?",
+    "required": true,
+    "affectsStatus": true,
+    "persistent": true,
+    "options": [
+      {
+        "code": "YES",
+        "label": "Tak",
+        "effect": {
+          "rejection": {
+            "rule": "KSC-WAR-TSP-ZAMK",
+            "reason": "VERIFICATION_QUESTION"
+          }
+        }
+      },
+      {
+        "code": "NO",
+        "label": "Nie"
+      },
+      {
+        "code": "DONT_KNOW",
+        "label": "Nie wiem",
+        "effect": {
+          "variants": ["NO", "YES"]
+        }
+      }
+    ],
+    "help": {
+      "text": "Rozporządzenia eIDAS nie stosuje się do usług zaufania używanych wyłącznie w systemach zamkniętych, na przykład do wewnętrznego centrum certyfikacji firmy.",
+      "legalBasis": ["EIDAS art. 2 ust. 2", "KSC art. 2 pkt 4k"],
+      "rules": ["KSC-WAR-TSP-ZAMK"]
+    }
+  },
+  {
+    "id": "F3.TSP_QUALIFIED",
+    "block": "F",
+    "type": "singleChoice",
+    "text": "Czy podmiot ma status kwalifikowanego dostawcy usług zaufania?",
+    "required": true,
+    "affectsStatus": true,
+    "persistent": true,
+    "options": [
+      {
+        "code": "YES",
+        "label": "Tak",
+        "effect": {
+          "regime": "TSP_QUALIFIED"
+        }
+      },
+      {
+        "code": "NO",
+        "label": "Nie"
+      },
+      {
+        "code": "DONT_KNOW",
+        "label": "Nie wiem",
+        "effect": {
+          "variants": ["NO", "YES"]
+        }
+      }
+    ],
+    "help": {
+      "text": "Kwalifikowani dostawcy są wpisani na krajową listę zaufanych dostawców. Kwalifikowany dostawca jest kluczowy bez względu na wielkość, a niekwalifikowany jest ważny, chyba że jest duży.",
+      "legalBasis": ["KSC art. 5 ust. 1 pkt 4 lit. b", "KSC art. 5 ust. 2 pkt 3", "EIDAS art. 3 pkt 20"],
+      "rules": ["KSC-K-4b", "KSC-W-3"]
+    }
+  },
+  {
+    "id": "F3.ELECTRONIC_COMMS",
+    "block": "F",
+    "type": "singleChoice",
+    "text": "Czy podmiot świadczy publicznie dostępne usługi komunikacji elektronicznej (np. dostęp do Internetu, telefonia, komunikator, transmisja danych) lub dostarcza publiczną sieć telekomunikacyjną?",
+    "required": true,
+    "affectsStatus": true,
+    "persistent": true,
+    "options": [
+      {
+        "code": "YES",
+        "label": "Tak"
+      },
+      {
+        "code": "NO",
+        "label": "Nie",
+        "effect": {
+          "rejection": {
+            "rule": "KSC-WAR-PKE",
+            "reason": "VERIFICATION_QUESTION"
+          }
+        }
+      },
+      {
+        "code": "DONT_KNOW",
+        "label": "Nie wiem",
+        "effect": {
+          "variants": ["YES", "NO"]
+        }
+      }
+    ],
+    "help": {
+      "text": "Sieć używana wyłącznie wewnątrz firmy nie jest publiczna.",
+      "legalBasis": ["KSC art. 2 pkt 11i", "PKE art. 2 pkt 39"],
+      "rules": ["KSC-WAR-PKE"]
+    }
+  },
+  {
+    "id": "F3.TELECOM",
+    "block": "F",
+    "type": "singleChoice",
+    "text": "Czy podmiot jest przedsiębiorcą telekomunikacyjnym, czyli dostarcza publiczną sieć telekomunikacyjną albo świadczy publicznie dostępne usługi telekomunikacyjne (np. dostęp do Internetu, telefonia)?",
+    "required": true,
+    "affectsStatus": false,
+    "persistent": true,
+    "options": [
+      {
+        "code": "YES",
+        "label": "Tak",
+        "effect": {
+          "group": "EX_OFFICIO"
+        }
+      },
+      {
+        "code": "NO",
+        "label": "Nie, świadczy tylko usługi komunikacji niewykorzystujące numerów (np. komunikator, poczta elektroniczna)"
+      }
+    ],
+    "help": {
+      "text": "Odpowiedź nie zmienia statusu. Decyduje o sposobie wpisu do wykazu: przedsiębiorców telekomunikacyjnych minister wpisuje z urzędu, a pozostali przedsiębiorcy komunikacji elektronicznej składają wniosek.",
+      "legalBasis": ["KSC art. 7a ust. 2 pkt 1", "KSC art. 2 pkt 11j", "PKE art. 2 pkt 40"],
+      "rules": ["KSC-WYK-URZAD"]
+    }
+  },
+  {
+    "id": "F3.MSP",
+    "block": "F",
+    "type": "singleChoice",
+    "text": "Czy podmiot instaluje, eksploatuje lub konserwuje produkty, usługi lub systemy ICT klientów, wspierając je albo aktywnie nimi administrując, na miejscu lub zdalnie (w tym helpdesk, utrzymanie systemów klienta i kopie zapasowe)?",
+    "required": true,
+    "affectsStatus": true,
+    "persistent": true,
+    "options": [
+      {
+        "code": "YES",
+        "label": "Tak"
+      },
+      {
+        "code": "NO",
+        "label": "Nie",
+        "effect": {
+          "rejection": {
+            "rule": "KSC-WAR-MSP",
+            "reason": "VERIFICATION_QUESTION"
+          }
+        }
+      },
+      {
+        "code": "DONT_KNOW",
+        "label": "Nie wiem",
+        "effect": {
+          "variants": ["YES", "NO"]
+        }
+      }
+    ],
+    "help": {
+      "text": "Samo wytwarzanie lub sprzedaż oprogramowania nie jest usługą zarządzaną.",
+      "legalBasis": ["KSC art. 2 pkt 4i", "QA pkt 1.23", "QA pkt 1.34", "QA pkt 1.40"],
+      "rules": ["KSC-WAR-MSP"]
+    }
+  },
+  {
+    "id": "F3.MSSP",
+    "block": "F",
+    "type": "singleChoice",
+    "text": "Czy podmiot świadczy usługi zarządzania ryzykiem w cyberbezpieczeństwie (obsługa incydentów, SOC, testy bezpieczeństwa, audyty systemów informacyjnych, doradztwo)?",
+    "required": true,
+    "affectsStatus": true,
+    "persistent": true,
+    "options": [
+      {
+        "code": "EXTERNAL_CLIENTS",
+        "label": "Tak, dla klientów zewnętrznych"
+      },
+      {
+        "code": "GROUP_ONLY",
+        "label": "Tak, wyłącznie dla spółek z własnej grupy kapitałowej",
+        "effect": {
+          "rules": ["KSC-IT-DOSTAWCA"]
+        }
+      },
+      {
+        "code": "NONE",
+        "label": "Nie",
+        "description": "Sama pomoc prawna i samo udostępnianie personelu (body leasing) nie są taką usługą.",
+        "effect": {
+          "rejection": {
+            "rule": "KSC-WAR-MSSP",
+            "reason": "VERIFICATION_QUESTION"
+          }
+        }
+      }
+    ],
+    "help": {
+      "text": "Dostawca takich usług jest kluczowy już od wielkości małego przedsiębiorcy. Nie ma znaczenia, czy klienci należą do tej samej grupy.",
+      "legalBasis": ["KSC art. 2 pkt 4j", "KSC art. 5 ust. 1 pkt 3", "QA pkt 1.37", "QA pkt 1.40", "QA pkt 1.50"],
+      "rules": ["KSC-K-3", "KSC-WAR-MSSP", "KSC-IT-DOSTAWCA"]
+    }
+  },
+  {
+    "id": "F3.SPACE",
+    "block": "F",
+    "type": "singleChoice",
+    "text": "Czy podmiot jest operatorem dostarczającym publiczną sieć telekomunikacyjną?",
+    "required": true,
+    "affectsStatus": true,
+    "persistent": true,
+    "options": [
+      {
+        "code": "YES",
+        "label": "Tak",
+        "effect": {
+          "rejection": {
+            "rule": "KSC-WYL-Z4",
+            "reason": "VERIFICATION_QUESTION"
+          },
+          "activities": ["Z1.IC.9"]
+        }
+      },
+      {
+        "code": "NO",
+        "label": "Nie"
+      },
+      {
+        "code": "DONT_KNOW",
+        "label": "Nie wiem",
+        "effect": {
+          "variants": ["NO", "YES"]
+        }
+      }
+    ],
+    "help": {
+      "text": "Załącznik nr 1 wyłącza z sektora przestrzeni kosmicznej operatorów z art. 2 pkt 40 lit. b Prawa komunikacji elektronicznej. Taki podmiot ocenia się jako przedsiębiorcę komunikacji elektronicznej.",
+      "legalBasis": ["KSC zał. 1 „Przestrzeń kosmiczna”", "PKE art. 2 pkt 40"],
+      "rules": ["KSC-WYL-Z4"]
+    }
+  },
+  {
+    "id": "F3.NUCLEAR_OPERATOR",
+    "block": "F",
+    "type": "singleChoice",
+    "text": "Czy podmiot uzyskał zezwolenie na eksploatację obiektu energetyki jądrowej albo koncesję na wytwarzanie energii lub wydobywanie rud uranu i toru?",
+    "required": true,
+    "affectsStatus": true,
+    "persistent": true,
+    "options": [
+      {
+        "code": "YES",
+        "label": "Tak"
+      },
+      {
+        "code": "NO",
+        "label": "Nie",
+        "effect": {
+          "rejection": {
+            "rule": "KSC-WAR-JA",
+            "reason": "VERIFICATION_QUESTION"
+          },
+          "activities": ["Z2.JA.1"]
+        }
+      },
+      {
+        "code": "DONT_KNOW",
+        "label": "Nie wiem",
+        "effect": {
+          "variants": ["YES", "NO"]
+        }
+      }
+    ],
+    "help": {
+      "text": "Status powstaje z dniem uzyskania pierwszego z tych aktów. Wcześniej podmiot może być inwestorem z załącznika nr 2.",
+      "legalBasis": ["KSC art. 5 ust. 1 pkt 4 lit. h", "KSC art. 5 ust. 9"],
+      "rules": ["KSC-K-4h", "KSC-K-4h-DATA", "KSC-WAR-JA"]
+    }
+  },
+  {
+    "id": "F3.NUCLEAR_INVESTOR",
+    "block": "F",
+    "type": "singleChoice",
+    "text": "Czy inwestor uzyskał decyzję zasadniczą (art. 3a ust. 1 ustawy o przygotowaniu i realizacji inwestycji w zakresie obiektów energetyki jądrowej)?",
+    "required": true,
+    "affectsStatus": true,
+    "persistent": true,
+    "options": [
+      {
+        "code": "YES",
+        "label": "Tak"
+      },
+      {
+        "code": "NO",
+        "label": "Nie",
+        "effect": {
+          "rejection": {
+            "rule": "KSC-WAR-JA",
+            "reason": "VERIFICATION_QUESTION"
+          }
+        }
+      },
+      {
+        "code": "DONT_KNOW",
+        "label": "Nie wiem",
+        "effect": {
+          "variants": ["YES", "NO"]
+        }
+      }
+    ],
+    "help": {
+      "text": "Inwestor staje się podmiotem ważnym dopiero po uzyskaniu decyzji zasadniczej.",
+      "legalBasis": ["KSC art. 5 ust. 2 pkt 5"],
+      "rules": ["KSC-W-5", "KSC-WAR-JA"]
+    }
+  },
+  {
+    "id": "F3.CRITICAL_DEVICE",
+    "block": "F",
+    "type": "singleChoice",
+    "text": "Czy podmiot produkuje wyroby medyczne uznane za mające krytyczne znaczenie podczas stanu zagrożenia zdrowia publicznego (unijny wykaz wyrobów krytycznych)?",
+    "required": true,
+    "affectsStatus": true,
+    "persistent": true,
+    "perActivity": true,
+    "options": [
+      {
+        "code": "YES",
+        "label": "Tak",
+        "effect": {
+          "rejection": {
+            "rule": "KSC-WYL-Z6",
+            "reason": "VERIFICATION_QUESTION"
+          },
+          "activities": ["Z1.ZD.13"]
+        }
+      },
+      {
+        "code": "NO",
+        "label": "Nie"
+      },
+      {
+        "code": "DONT_KNOW",
+        "label": "Nie wiem",
+        "effect": {
+          "variants": ["NO", "YES"]
+        }
+      }
+    ],
+    "help": {
+      "text": "Producent wyrobów z tego wykazu jest wskazany w załączniku nr 1 w sektorze ochrony zdrowia. Wykaz jest tworzony na podstawie art. 22 rozporządzenia (UE) 2022/123.",
+      "legalBasis": ["KSC zał. 1 „Ochrona zdrowia”", "KSC zał. 2 „Produkcja”"],
+      "rules": ["KSC-WYL-Z6"]
+    }
+  },
+  {
+    "id": "F3.FOOD",
+    "block": "F",
+    "type": "singleChoice",
+    "text": "Czy podmiot zajmuje się dystrybucją hurtową żywności albo jej przemysłową produkcją lub przetwarzaniem?",
+    "required": true,
+    "affectsStatus": true,
+    "persistent": true,
+    "options": [
+      {
+        "code": "YES",
+        "label": "Tak"
+      },
+      {
+        "code": "NO",
+        "label": "Nie",
+        "effect": {
+          "rejection": {
+            "rule": "KSC-WYL-Z7",
+            "reason": "VERIFICATION_QUESTION"
+          }
+        }
+      },
+      {
+        "code": "DONT_KNOW",
+        "label": "Nie wiem",
+        "effect": {
+          "variants": ["YES", "NO"]
+        }
+      }
+    ],
+    "help": {
+      "text": "Handel detaliczny, gastronomia i produkcja rzemieślnicza nie są objęte ustawą.",
+      "legalBasis": ["KSC zał. 2 „Produkcja, przetwarzanie i dystrybucja żywności”", "QA pkt 1.47"],
+      "rules": ["KSC-WYL-Z7"]
+    }
+  },
+  {
+    "id": "F3.WASTE_BDO",
+    "block": "F",
+    "type": "singleChoice",
+    "text": "Czy podmiot ma wpis w rejestrze BDO dla tej działalności albo ma obowiązek go uzyskać?",
+    "required": true,
+    "affectsStatus": true,
+    "persistent": true,
+    "perActivity": true,
+    "options": [
+      {
+        "code": "YES",
+        "label": "Tak"
+      },
+      {
+        "code": "NO",
+        "label": "Nie",
+        "effect": {
+          "rejection": {
+            "rule": "KSC-WYL-Z5",
+            "reason": "VERIFICATION_QUESTION"
+          }
+        }
+      },
+      {
+        "code": "DONT_KNOW",
+        "label": "Nie wiem",
+        "effect": {
+          "variants": ["YES", "NO"]
+        }
+      }
+    ],
+    "help": {
+      "text": "Chodzi o rejestr z art. 49 ust. 1 ustawy o odpadach. Samo wytwarzanie odpadów we własnej działalności nie jest gospodarowaniem odpadami.",
+      "legalBasis": ["KSC zał. 2 „Gospodarowanie odpadami”"],
+      "rules": ["KSC-WYL-Z5"]
+    }
+  },
+  {
+    "id": "F3.WASTE_MAIN_ACTIVITY",
+    "block": "F",
+    "type": "singleChoice",
+    "text": "Czy gospodarowanie odpadami jest podstawową (przeważającą) działalnością gospodarczą podmiotu?",
+    "required": true,
+    "affectsStatus": true,
+    "persistent": true,
+    "options": [
+      {
+        "code": "YES",
+        "label": "Tak"
+      },
+      {
+        "code": "NO",
+        "label": "Nie",
+        "effect": {
+          "rejection": {
+            "rule": "KSC-WYL-Z5",
+            "reason": "VERIFICATION_QUESTION"
+          }
+        }
+      },
+      {
+        "code": "DONT_KNOW",
+        "label": "Nie wiem",
+        "effect": {
+          "variants": ["YES", "NO"]
+        }
+      }
+    ],
+    "help": {
+      "text": "Podstawową działalność określa się według Polskiej Klasyfikacji Działalności. Załącznik nr 2 wyłącza firmy, dla których odpady są działalnością uboczną.",
+      "legalBasis": ["KSC zał. 2 „Gospodarowanie odpadami”", "QA pkt 2.8"],
+      "rules": ["KSC-WYL-Z5"]
+    }
+  },
+  {
+    "id": "F3.POSTAL",
+    "block": "F",
+    "type": "singleChoice",
+    "text": "Czy podmiot jest operatorem pocztowym wpisanym do rejestru operatorów pocztowych (dotyczy także firm kurierskich)?",
+    "required": true,
+    "affectsStatus": true,
+    "persistent": true,
+    "options": [
+      {
+        "code": "YES",
+        "label": "Tak"
+      },
+      {
+        "code": "NO",
+        "label": "Nie",
+        "effect": {
+          "rejection": {
+            "rule": "KSC-WAR-POCZTA",
+            "reason": "VERIFICATION_QUESTION"
+          }
+        }
+      },
+      {
+        "code": "DONT_KNOW",
+        "label": "Nie wiem",
+        "effect": {
+          "variants": ["YES", "NO"]
+        }
+      }
+    ],
+    "help": {
+      "text": "Rejestr prowadzi Prezes Urzędu Komunikacji Elektronicznej. Sam transport towarów bez przyjmowania, sortowania lub doręczania przesyłek nie jest usługą pocztową.",
+      "legalBasis": ["KSC zał. 2 „Usługi pocztowe”", "NIS2 motyw 12"],
+      "rules": ["KSC-WAR-POCZTA"]
+    }
+  },
+  {
+    "id": "F3.RESEARCH",
+    "block": "F",
+    "type": "singleChoice",
+    "text": "Czy podstawową działalnością podmiotu są badania aplikacyjne lub prace rozwojowe, prowadzone z wykorzystaniem systemów informacyjnych?",
+    "required": true,
+    "affectsStatus": true,
+    "persistent": true,
+    "options": [
+      {
+        "code": "YES",
+        "label": "Tak"
+      },
+      {
+        "code": "NO",
+        "label": "Nie",
+        "effect": {
+          "rejection": {
+            "rule": "KSC-WYL-Z9",
+            "reason": "VERIFICATION_QUESTION"
+          }
+        }
+      },
+      {
+        "code": "DONT_KNOW",
+        "label": "Nie wiem",
+        "effect": {
+          "variants": ["YES", "NO"]
+        }
+      }
+    ],
+    "help": {
+      "text": "Organizacja badawcza to podmiot, którego podstawową działalnością jest działalność z art. 4 ust. 2 pkt 2 lub ust. 3 Prawa o szkolnictwie wyższym i nauce, prowadzona z wykorzystaniem systemów informacyjnych.",
+      "legalBasis": ["KSC art. 2 pkt 10a"],
+      "rules": ["KSC-WYL-Z9"]
+    }
+  }
+]

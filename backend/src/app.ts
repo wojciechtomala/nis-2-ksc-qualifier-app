@@ -3,6 +3,7 @@ import helmet from 'helmet';
 import cors from 'cors';
 import { rateLimit } from 'express-rate-limit';
 import { pinoHttp } from 'pino-http';
+import { definitions } from 'nis2-ksc-rules-engine';
 import { env, corsOrigins } from './config/env.js';
 import { logger } from './config/logger.js';
 import { apiRouter } from './routes/index.js';
@@ -16,7 +17,7 @@ export function createApp() {
 
   app.use(helmet());
   app.use(cors({ origin: corsOrigins, methods: ['GET', 'POST'] }));
-  app.use(express.json({ limit: '10kb' }));
+  app.use(express.json({ limit: `${definitions.constants.limits.REQUEST_KB}kb` }));
   if (env.NODE_ENV !== 'test') app.use(pinoHttp({ logger }));
 
   app.use(

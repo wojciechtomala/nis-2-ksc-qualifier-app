@@ -1,0 +1,8 @@
+<h2 mat-dialog-title>{{ confirmation.title }}</h2>
+<mat-dialog-content>{{ confirmation.message }}</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button matButton type="button" [mat-dialog-close]="false">Anuluj</button>
+  <button matButton="filled" type="button" [mat-dialog-close]="true">
+    {{ confirmation.confirmLabel }}
+  </button>
+</mat-dialog-actions>

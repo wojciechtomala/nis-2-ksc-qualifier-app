@@ -1,0 +1,11 @@
+<div class="annotations-list-item">
+  <h4 class="annotation-title">{{ item().name }}</h4>
+  @for (text of item().texts; track text) {
+    <p>{{ text }}</p>
+  }
+  @if (item().provisions.length > 0) {
+    <app-disclosure-container label="Podstawa prawna" [icon]="icon">
+      <app-legal-basis-list [references]="item().provisions" />
+    </app-disclosure-container>
+  }
+</div>

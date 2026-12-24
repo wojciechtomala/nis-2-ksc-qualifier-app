@@ -1,0 +1,10 @@
+<app-sheet-section-container heading="Uzasadnienie" [icon]="icon">
+  @for (text of texts(); track text) {
+    <p>{{ text }}</p>
+  }
+  @if (items().length > 0) {
+    <app-justification-list [items]="items()" />
+  } @else {
+    <app-rules-list [rules]="report().rules" />
+  }
+</app-sheet-section-container>

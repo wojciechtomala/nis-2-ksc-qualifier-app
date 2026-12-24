@@ -1,0 +1,9 @@
+@use 'sheet';
+
+.sources-list {
+  @include sheet.marked-list;
+}
+
+.sources-disclaimer {
+  @include sheet.quiet-text;
+}

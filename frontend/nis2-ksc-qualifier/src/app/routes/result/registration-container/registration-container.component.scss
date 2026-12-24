@@ -1,0 +1,5 @@
+@use 'sheet';
+
+.registration-list {
+  @include sheet.marked-list;
+}

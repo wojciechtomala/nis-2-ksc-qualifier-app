@@ -1,0 +1,5 @@
+@use 'sheet';
+
+.rules-list {
+  @include sheet.plain-list(12px);
+}

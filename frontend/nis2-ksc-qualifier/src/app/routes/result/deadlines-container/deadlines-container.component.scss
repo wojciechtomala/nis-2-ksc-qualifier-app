@@ -1,0 +1,22 @@
+@use 'sheet';
+
+.deadlines-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(176px, 1fr));
+  gap: 16px 24px;
+}
+
+.deadline-name {
+  @include sheet.quiet-text;
+}
+
+.deadline-date {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.deadline-passed {
+  display: block;
+  color: var(--mat-sys-error);
+  font-size: 14px;
+}

@@ -1,0 +1,5 @@
+<ul class="obligations-list">
+  @for (item of items(); track item.id) {
+    <li><app-obligations-list-item [item]="item" /></li>
+  }
+</ul>

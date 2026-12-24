@@ -1,0 +1,5 @@
+@use 'sheet';
+
+.annotations-list {
+  @include sheet.divided-list;
+}

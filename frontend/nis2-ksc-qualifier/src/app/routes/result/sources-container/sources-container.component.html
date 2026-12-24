@@ -1,0 +1,17 @@
+<app-sheet-section-container heading="Źródła" [icon]="icon">
+  <ul class="sources-list">
+    @for (source of sources(); track source.id) {
+      <li class="sources-list-item">
+        @if (source.url; as url) {
+          <app-external-link [href]="url">{{ source.name }}</app-external-link>
+        } @else {
+          {{ source.name }}
+        }
+        @if (source.publication) {
+          ({{ source.publication }})
+        }
+      </li>
+    }
+  </ul>
+  <p class="sources-disclaimer">{{ disclaimer() }}</p>
+</app-sheet-section-container>

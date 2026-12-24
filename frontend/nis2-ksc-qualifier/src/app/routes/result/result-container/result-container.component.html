@@ -1,0 +1,44 @@
+<article class="result-container">
+  <app-status-container [companyName]="companyName()" [report]="report()" />
+
+  @if (report().undetermined; as undetermined) {
+    <app-undetermined-container
+      [undetermined]="undetermined"
+      (openQuestion)="openQuestion.emit($event)"
+    />
+  }
+
+  <app-justification-container [report]="report()" />
+
+  @if (report().activitiesForRegistration.length > 0) {
+    <app-registration-container
+      [activities]="report().activitiesForRegistration"
+      [authorities]="report().authorities"
+    />
+  }
+
+  @if (report().size; as size) {
+    <app-size-container [size]="size" />
+  }
+
+  @if (report().deadlines; as deadlines) {
+    <app-deadlines-container [deadlines]="deadlines" />
+  }
+
+  @let obligations = report().obligations;
+  @if (obligations.management.length > 0 || obligations.itCompliance.length > 0) {
+    <app-obligations-container [obligations]="obligations" />
+  }
+
+  @if (report().annotations.length > 0) {
+    <app-annotations-container [annotations]="report().annotations" />
+  }
+
+  @if (report().nextSteps.length > 0) {
+    <app-next-steps-container [nextSteps]="report().nextSteps" />
+  }
+
+  <app-sources-container [disclaimer]="report().disclaimer" [sources]="report().sources" />
+
+  <app-result-actions-container (openSummary)="openSummary.emit()" (restart)="restart.emit()" />
+</article>

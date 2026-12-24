@@ -1,0 +1,21 @@
+<section class="summary-container">
+  <app-sheet-header-container heading="Podsumowanie" [icon]="icon">
+    <p>
+      Sprawdź odpowiedzi, zanim zobaczysz wynik. Nazwa i opis działalności zostają w tej
+      przeglądarce, a serwer nie zapisuje pozostałych odpowiedzi.
+    </p>
+    @for (error of generalErrors(); track error.kind) {
+      <app-notice-container kind="error" role="alert">{{ error.message }}</app-notice-container>
+    }
+  </app-sheet-header-container>
+
+  <app-summary-list [items]="items()" />
+
+  <app-summary-actions-container
+    [assessing]="assessing()"
+    [complete]="complete()"
+    [failure]="failure()"
+    (assess)="assess.emit()"
+    (back)="back.emit()"
+  />
+</section>

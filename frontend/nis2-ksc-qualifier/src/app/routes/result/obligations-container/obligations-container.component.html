@@ -1,0 +1,9 @@
+<app-sheet-section-container heading="Obowiązki" [icon]="icon">
+  <mat-tab-group>
+    @for (group of groups(); track group.label) {
+      <mat-tab [label]="group.label + ' (' + group.items.length + ')'">
+        <app-obligations-list [items]="group.items" />
+      </mat-tab>
+    }
+  </mat-tab-group>
+</app-sheet-section-container>

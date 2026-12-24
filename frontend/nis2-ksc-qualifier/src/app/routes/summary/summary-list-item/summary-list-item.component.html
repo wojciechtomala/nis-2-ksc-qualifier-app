@@ -1,0 +1,35 @@
+<div class="summary-list-item">
+  <span class="summary-mark-container" aria-hidden="true">{{ item().mark }}</span>
+  <div class="summary-heading-container">
+    <h3 class="summary-heading">{{ item().name }}</h3>
+    <button
+      matButton
+      type="button"
+      [attr.aria-label]="'Zmień odpowiedzi: ' + item().name"
+      [routerLink]="item().path"
+    >
+      <fa-icon [icon]="editIcon" /> Zmień
+    </button>
+  </div>
+  <dl class="answers-list">
+    @for (entry of item().answers; track entry.question.key) {
+      <div class="answers-list-item">
+        <dt class="answer-question">
+          <span class="answer-code">{{ entry.question.id | questionCode }}</span>
+          {{ entry.question.text }}
+          @if (entry.question.concerns.length > 0) {
+            ({{ entry.question.concerns.join('; ') }})
+          }
+        </dt>
+        @for (text of entry.answer | answerText: entry.question : entry.unit; track text) {
+          <dd class="answer-text">{{ text }}</dd>
+        }
+        @for (warning of entry.warnings; track warning) {
+          <dd class="answer-warning">
+            <app-notice-container kind="warning">{{ warning }}</app-notice-container>
+          </dd>
+        }
+      </div>
+    }
+  </dl>
+</div>

@@ -1,0 +1,13 @@
+<div class="obligations-list-item">
+  <h4 class="obligation-title">{{ item().title }}</h4>
+  @if (item().deadline; as deadline) {
+    <p class="obligation-deadline">Termin: {{ deadline | polishDate }}</p>
+  }
+  <p>{{ item().text }}</p>
+  @if (item().nis2; as nis2) {
+    <p class="obligation-equivalent">Odpowiednik: {{ nis2 }}</p>
+  }
+  <app-disclosure-container label="Podstawa prawna" [icon]="icon">
+    <app-legal-basis-list [references]="item().provisions" />
+  </app-disclosure-container>
+</div>

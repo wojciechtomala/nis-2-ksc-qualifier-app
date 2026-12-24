@@ -1,0 +1,13 @@
+@use 'sheet';
+
+.justification-list-item {
+  @include sheet.list-item;
+}
+
+.justification-title {
+  @include sheet.item-title;
+}
+
+.justification-description {
+  @include sheet.quiet-text;
+}

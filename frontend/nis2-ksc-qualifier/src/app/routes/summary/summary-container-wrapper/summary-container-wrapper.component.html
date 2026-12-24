@@ -1,0 +1,9 @@
+<app-summary-container
+  [assessing]="store.form().submitting()"
+  [complete]="store.form().valid()"
+  [failure]="failure()"
+  [generalErrors]="store.form().errors()"
+  [items]="items()"
+  (assess)="assess()"
+  (back)="back()"
+/>

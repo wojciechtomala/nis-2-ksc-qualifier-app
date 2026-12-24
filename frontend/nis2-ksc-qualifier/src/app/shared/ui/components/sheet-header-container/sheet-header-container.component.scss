@@ -1,0 +1,26 @@
+@use 'sheet';
+
+.sheet-header-container {
+  @include sheet.row(32px);
+
+  gap: 8px;
+  border-top: 0;
+}
+
+.sheet-mark-container {
+  @include sheet.mark;
+}
+
+.sheet-heading {
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 34px;
+  outline: 0;
+}
+
+.sheet-subheading {
+  display: block;
+  color: var(--mat-sys-primary);
+  font-size: 20px;
+  line-height: 28px;
+}

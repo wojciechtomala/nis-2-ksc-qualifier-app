@@ -1,0 +1,14 @@
+<header class="status-container" [class]="report().status.code">
+  <span class="status-mark-container"><fa-icon [icon]="icon()" /></span>
+  @if (companyName(); as name) {
+    <p>{{ name }}</p>
+  }
+  <h2 class="status-heading" [appFocusOnOpen]="report().status.label">
+    {{ report().status.label }}
+  </h2>
+  <p>{{ report().status.message }}</p>
+  <p class="status-details">
+    Data oceny: {{ report().assessmentDate | polishDate }}, stan prawny na
+    {{ report().lawAsOf | polishDate }}, wersja reguł {{ report().rulesVersion }}
+  </p>
+</header>

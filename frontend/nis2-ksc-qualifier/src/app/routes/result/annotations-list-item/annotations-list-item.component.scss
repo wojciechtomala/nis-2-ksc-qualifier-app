@@ -1,0 +1,9 @@
+@use 'sheet';
+
+.annotations-list-item {
+  @include sheet.list-item;
+}
+
+.annotation-title {
+  @include sheet.item-title;
+}

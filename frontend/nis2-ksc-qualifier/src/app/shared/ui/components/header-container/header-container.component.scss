@@ -1,0 +1,33 @@
+@use 'breakpoints';
+
+.header-container {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+
+  @include breakpoints.phone {
+    align-items: flex-start;
+    gap: 12px;
+    padding: 0 8px;
+  }
+}
+
+.header-icon-container {
+  color: var(--mat-sys-primary);
+}
+
+.header-title {
+  font-size: 28px;
+  font-weight: 650;
+  line-height: 36px;
+
+  @include breakpoints.phone {
+    font-size: 22px;
+    line-height: 28px;
+  }
+}
+
+.header-description {
+  color: var(--mat-sys-on-surface-variant);
+}

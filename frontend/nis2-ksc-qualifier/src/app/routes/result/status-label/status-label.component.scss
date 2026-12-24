@@ -1,0 +1,25 @@
+.status-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 10px;
+  border-radius: 16px;
+  background: var(--mat-sys-surface-container-high);
+  font-size: 14px;
+  font-weight: 600;
+
+  &.ESSENTIAL {
+    background: var(--mat-sys-primary);
+    color: var(--mat-sys-on-primary);
+  }
+
+  &.IMPORTANT {
+    background: var(--mat-sys-primary-container);
+    color: var(--mat-sys-on-primary-container);
+  }
+
+  &.UNDETERMINED {
+    background: var(--mat-sys-tertiary-container);
+    color: var(--mat-sys-on-tertiary-container);
+  }
+}

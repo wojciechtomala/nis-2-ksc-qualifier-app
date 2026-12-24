@@ -1,0 +1,14 @@
+<div class="justification-list-item">
+  <app-status-label [status]="item().status" />
+  <h4 class="justification-title">{{ item().title }}</h4>
+  @if (item().description; as description) {
+    <p class="justification-description">{{ description }}</p>
+  }
+  @if (item().nis2; as nis2) {
+    <p class="justification-description">{{ nis2 | nis2Equivalent }}</p>
+  }
+  @if (item().reason; as reason) {
+    <p>{{ reason }}</p>
+  }
+  <app-rules-list [rules]="item().rules" />
+</div>

@@ -1,0 +1,35 @@
+@use 'breakpoints';
+@use 'sheet';
+
+.questions-list-item {
+  @include sheet.row(28px);
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(var(--sheet-margin) - 1px);
+    width: 1px;
+    background: var(--mat-sys-outline-variant);
+
+    @include breakpoints.phone {
+      display: none;
+    }
+  }
+
+  &.invalid::before {
+    left: calc(var(--sheet-margin) - 2px);
+    width: 3px;
+    background: var(--mat-sys-error);
+
+    @include breakpoints.phone {
+      left: 0;
+      display: block;
+    }
+  }
+}
+
+.question-concerns {
+  @include sheet.quiet-text;
+}

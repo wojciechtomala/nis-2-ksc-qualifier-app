@@ -1,0 +1,8 @@
+<mat-checkbox
+  required
+  [aria-describedby]="question().key + '-messages'"
+  [checked]="checked()"
+  (change)="checked.set($event.checked)"
+>
+  {{ question().text }}
+</mat-checkbox>

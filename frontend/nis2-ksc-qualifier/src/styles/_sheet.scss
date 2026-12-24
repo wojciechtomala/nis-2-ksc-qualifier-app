@@ -1,0 +1,88 @@
+@use 'breakpoints';
+
+@mixin surface {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--mat-sys-surface-container-lowest);
+  box-shadow: 0 1px 3px rgb(0 31 38 / 16%);
+}
+
+@mixin row($top, $bottom: $top) {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  padding: $top var(--sheet-gap) $bottom calc(var(--sheet-margin) + var(--sheet-gap));
+  border-top: 1px solid var(--mat-sys-outline-variant);
+}
+
+@mixin mark {
+  position: absolute;
+  left: 0;
+  width: var(--sheet-margin);
+  padding-top: inherit;
+  color: var(--mat-sys-primary);
+  font-size: 28px;
+  font-weight: 650;
+  line-height: 34px;
+  text-align: center;
+
+  @include breakpoints.phone {
+    position: static;
+    width: auto;
+    padding: 0;
+    text-align: left;
+  }
+}
+
+@mixin section-title {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 28px;
+}
+
+@mixin quiet-text {
+  color: var(--mat-sys-on-surface-variant);
+  font-size: 15px;
+  line-height: 22px;
+}
+
+@mixin plain-list($gap) {
+  display: grid;
+  gap: $gap;
+  padding: 0;
+  list-style: none;
+}
+
+@mixin marked-list {
+  display: grid;
+  gap: 6px;
+  padding-left: 20px;
+}
+
+@mixin divided-list {
+  @include plain-list(0);
+
+  > li + li {
+    border-top: 1px solid var(--mat-sys-outline-variant);
+  }
+}
+
+@mixin list-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 0;
+}
+
+@mixin item-title {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 24px;
+}

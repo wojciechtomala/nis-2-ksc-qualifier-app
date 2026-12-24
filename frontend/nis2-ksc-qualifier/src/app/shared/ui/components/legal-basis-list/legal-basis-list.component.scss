@@ -1,0 +1,12 @@
+.legal-basis-list {
+  display: grid;
+  gap: 12px;
+}
+
+.legal-basis-name {
+  font-weight: 600;
+}
+
+.legal-basis-quote {
+  color: var(--mat-sys-on-surface-variant);
+}

@@ -1,0 +1,18 @@
+@if (current(); as current) {
+  <app-survey-container
+    [corrections]="corrections()"
+    [form]="store.form[current.id]"
+    [generalErrors]="store.form().errors()"
+    [items]="items()"
+    [part]="current"
+    [summaryAvailable]="store.complete()"
+    (back)="back()"
+    (next)="next()"
+    (openSummary)="openSummary()"
+  />
+} @else {
+  <app-notice-container kind="error">
+    Data w tym urządzeniu jest wcześniejsza niż dzień wejścia w życie nowelizacji ustawy. Popraw ją
+    i odśwież stronę.
+  </app-notice-container>
+}

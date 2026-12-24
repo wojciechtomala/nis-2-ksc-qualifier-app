@@ -1,0 +1,5 @@
+@use 'sheet';
+
+.survey-container {
+  @include sheet.surface;
+}

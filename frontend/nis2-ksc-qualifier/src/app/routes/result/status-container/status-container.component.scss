@@ -1,0 +1,42 @@
+@use 'sheet';
+
+.status-container {
+  @include sheet.row(32px);
+
+  gap: 8px;
+  border-top: 0;
+  background: var(--mat-sys-on-surface-variant);
+  color: var(--mat-sys-surface-container-lowest);
+
+  &.ESSENTIAL {
+    background: var(--mat-sys-primary);
+    color: var(--mat-sys-on-primary);
+  }
+
+  &.IMPORTANT {
+    background: var(--mat-sys-primary-container);
+    color: var(--mat-sys-on-primary-container);
+  }
+
+  &.UNDETERMINED {
+    background: var(--mat-sys-tertiary-container);
+    color: var(--mat-sys-on-tertiary-container);
+  }
+}
+
+.status-mark-container {
+  @include sheet.mark;
+
+  color: inherit;
+}
+
+.status-heading {
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 40px;
+  outline: 0;
+}
+
+.status-details {
+  font-size: 14px;
+}

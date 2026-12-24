@@ -1,0 +1,6 @@
+<app-nbp-rate-container
+  [available]="date() !== null"
+  [loading]="rate.isLoading()"
+  [message]="message()"
+  (load)="load()"
+/>

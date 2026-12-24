@@ -1,0 +1,13 @@
+@use 'sheet';
+
+.sheet-section-container {
+  @include sheet.row(28px, 32px);
+}
+
+.sheet-mark-container {
+  @include sheet.mark;
+}
+
+.sheet-section-heading {
+  @include sheet.section-title;
+}

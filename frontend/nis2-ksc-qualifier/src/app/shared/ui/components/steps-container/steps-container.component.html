@@ -1,0 +1,10 @@
+<nav class="steps-container" aria-label="Części formularza">
+  <p class="steps-current-name">{{ currentName() }}</p>
+  <mat-progress-bar aria-label="Postęp wypełniania formularza" [value]="progress()" />
+  <app-steps-list class="steps-list-container" [steps]="steps()" />
+  @if (dontKnow().count > 0) {
+    <p class="steps-dont-know">
+      Odpowiedzi „nie wiem” w pytaniach o status: {{ dontKnow().count }} z {{ dontKnow().limit }}
+    </p>
+  }
+</nav>

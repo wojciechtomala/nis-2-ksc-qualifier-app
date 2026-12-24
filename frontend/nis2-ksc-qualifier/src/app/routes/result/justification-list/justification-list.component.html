@@ -1,0 +1,5 @@
+<ul class="justification-list">
+  @for (item of items(); track item.id) {
+    <li><app-justification-list-item [item]="item" /></li>
+  }
+</ul>

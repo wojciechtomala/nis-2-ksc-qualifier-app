@@ -1,0 +1,40 @@
+@use 'breakpoints';
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  width: 100%;
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: 32px 32px 64px;
+
+  @include breakpoints.phone {
+    gap: 20px;
+    padding: 20px 12px 48px;
+  }
+}
+
+.page-container {
+  display: grid;
+  gap: 24px;
+  width: 100%;
+
+  @include breakpoints.desktop {
+    grid-template-columns: 25% minmax(0, 1fr);
+    align-items: start;
+    gap: 40px;
+  }
+}
+
+.steps-sidebar {
+  @include breakpoints.desktop {
+    position: sticky;
+    top: 24px;
+  }
+}
+
+.route-container {
+  width: 100%;
+  min-width: 0;
+}

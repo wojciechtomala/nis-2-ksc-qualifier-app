@@ -1,0 +1,34 @@
+<div class="questions-list-item" [class.invalid]="error()">
+  <app-question-label-container [question]="question()" />
+
+  @if (question().concerns.length > 0) {
+    <p class="question-concerns">Dotyczy: {{ question().concerns.join('; ') }}</p>
+  }
+
+  @if (question().help; as help) {
+    <app-disclosure-container label="Dlaczego pytamy?" [icon]="helpIcon">
+      <p>{{ help.text }}</p>
+      @if (help.legalBasis.length > 0) {
+        <app-legal-basis-list [references]="help.legalBasis" />
+      }
+    </app-disclosure-container>
+  }
+
+  @if (item().sizeCategory; as category) {
+    <app-notice-container kind="info">
+      Kategoria obliczona z podanych danych: <strong>{{ category }}</strong>
+    </app-notice-container>
+  }
+
+  <app-question-field-container [item]="item()" />
+
+  @if (withEuroRate()) {
+    <app-nbp-rate-container-wrapper />
+  }
+
+  <app-question-messages-list
+    [error]="error()"
+    [id]="question().key + '-messages'"
+    [notes]="notes()"
+  />
+</div>

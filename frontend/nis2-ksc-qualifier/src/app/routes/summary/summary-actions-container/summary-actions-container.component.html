@@ -1,0 +1,14 @@
+<app-sheet-actions-container [error]="failure()">
+  <button matButton type="button" (click)="back.emit()">
+    <fa-icon [icon]="backIcon" /> Wstecz
+  </button>
+  <button
+    matButton="filled"
+    type="button"
+    [disabled]="assessing() || !complete()"
+    (click)="assess.emit()"
+  >
+    <fa-icon [animation]="assessing() ? 'spin' : undefined" [icon]="assessIcon()" />
+    Sprawdź wynik
+  </button>
+</app-sheet-actions-container>

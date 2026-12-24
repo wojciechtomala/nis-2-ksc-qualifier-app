@@ -1,0 +1,28 @@
+<mat-form-field class="text-field">
+  @if (multiline()) {
+    <textarea
+      #control
+      matInput
+      rows="4"
+      [appInvalid]="invalid() && touched()"
+      [aria-describedby]="question().key + '-messages'"
+      [id]="question().key + '-input'"
+      [value]="value()"
+      (blur)="touch.emit()"
+      (input)="value.set(control.value)"
+    ></textarea>
+  } @else {
+    <input
+      #control
+      matInput
+      autocomplete="off"
+      [appInvalid]="invalid() && touched()"
+      [aria-describedby]="question().key + '-messages'"
+      [id]="question().key + '-input'"
+      [value]="value()"
+      (blur)="touch.emit()"
+      (input)="value.set(control.value)"
+    />
+  }
+  <mat-hint align="end">{{ value().length }} / {{ question().maxLength }}</mat-hint>
+</mat-form-field>

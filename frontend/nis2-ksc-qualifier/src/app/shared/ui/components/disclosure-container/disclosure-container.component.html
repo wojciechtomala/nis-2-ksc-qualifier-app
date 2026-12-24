@@ -1,0 +1,16 @@
+<button
+  class="disclosure-button"
+  matButton
+  type="button"
+  [attr.aria-controls]="open() ? contentId : null"
+  [attr.aria-expanded]="open()"
+  (click)="open.set(!open())"
+>
+  <fa-icon [icon]="icon()" />
+  {{ label() }}
+  <fa-icon size="xs" [icon]="open() ? icons.up : icons.down" />
+</button>
+
+@if (open()) {
+  <div class="disclosure-content-container" [id]="contentId"><ng-content /></div>
+}

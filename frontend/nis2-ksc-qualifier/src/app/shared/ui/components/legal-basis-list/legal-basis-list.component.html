@@ -1,0 +1,16 @@
+<dl class="legal-basis-list">
+  @for (provision of provisions(); track provision.reference) {
+    <div class="legal-basis-list-item">
+      <dt class="legal-basis-name">{{ provision.label }}</dt>
+      <dd class="legal-basis-quote">
+        @if (provision.quote) {
+          „{{ provision.quote }}”
+        } @else if (provision.act?.url; as url) {
+          <app-external-link [href]="url">{{ provision.act?.name }}</app-external-link>
+        } @else {
+          {{ provision.act?.name }}
+        }
+      </dd>
+    </div>
+  }
+</dl>

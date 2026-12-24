@@ -1,0 +1,46 @@
+@use 'sheet';
+
+.summary-list-item {
+  @include sheet.row(20px, 24px);
+}
+
+.summary-mark-container {
+  @include sheet.mark;
+}
+
+.summary-heading-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+}
+
+.summary-heading {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.answers-list {
+  display: grid;
+  gap: 16px;
+}
+
+.answers-list-item {
+  display: grid;
+  gap: 4px;
+}
+
+.answer-question {
+  @include sheet.quiet-text;
+}
+
+.answer-code {
+  color: var(--mat-sys-primary);
+  font-weight: 650;
+}
+
+.answer-text {
+  font-weight: 550;
+}

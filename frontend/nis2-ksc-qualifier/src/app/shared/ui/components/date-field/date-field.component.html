@@ -1,0 +1,23 @@
+<mat-form-field class="date-field">
+  <input
+    #control
+    matInput
+    autocomplete="off"
+    required
+    [appInvalid]="invalid() && touched()"
+    [aria-describedby]="question().key + '-messages'"
+    [id]="question().key + '-input'"
+    [matDatepicker]="picker"
+    [max]="latest()"
+    [min]="earliest()"
+    [value]="date()"
+    (blur)="leave()"
+    (dateChange)="pick($event)"
+    (input)="type(control.value)"
+  />
+  <mat-datepicker-toggle matIconSuffix [for]="picker">
+    <fa-icon matDatepickerToggleIcon [icon]="calendarIcon" />
+  </mat-datepicker-toggle>
+  <mat-datepicker #picker />
+  <mat-hint>{{ hint() }}</mat-hint>
+</mat-form-field>

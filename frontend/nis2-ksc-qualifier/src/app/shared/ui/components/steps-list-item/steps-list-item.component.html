@@ -1,0 +1,40 @@
+<button
+  class="steps-list-item"
+  type="button"
+  [class]="step().state"
+  [attr.aria-current]="step().state === 'current' ? 'step' : null"
+  [disabled]="!step().available"
+  [routerLink]="step().path"
+>
+  <span class="step-mark-container">
+    @if (step().icon; as icon) {
+      <fa-icon [icon]="icon" />
+    } @else {
+      {{ step().mark }}
+    }
+  </span>
+  <span class="step-name-container">
+    {{ step().name }}
+    @if (step().state === 'skipped') {
+      <span class="step-note">nie dotyczy</span>
+    }
+  </span>
+</button>
+
+@if (step().state === 'current' && step().parts.length > 1) {
+  <ol class="step-parts-list">
+    @for (part of step().parts; track part.path) {
+      <li>
+        <button
+          class="step-parts-list-item"
+          type="button"
+          [attr.aria-current]="part.current ? 'step' : null"
+          [disabled]="!part.available"
+          [routerLink]="part.path"
+        >
+          {{ part.name }}
+        </button>
+      </li>
+    }
+  </ol>
+}

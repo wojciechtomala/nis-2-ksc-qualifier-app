@@ -1,0 +1,5 @@
+@use 'sheet';
+
+.steps-list {
+  @include sheet.plain-list(2px);
+}

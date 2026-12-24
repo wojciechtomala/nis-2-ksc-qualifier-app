@@ -1,0 +1,6 @@
+<footer class="sheet-actions-container">
+  @if (error(); as message) {
+    <p class="sheet-error" role="alert">{{ message }}</p>
+  }
+  <ng-content />
+</footer>

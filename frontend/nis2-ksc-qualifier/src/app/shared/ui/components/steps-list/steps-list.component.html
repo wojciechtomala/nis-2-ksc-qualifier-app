@@ -1,0 +1,5 @@
+<ol class="steps-list">
+  @for (step of steps(); track step.path) {
+    <li><app-steps-list-item [step]="step" /></li>
+  }
+</ol>

@@ -1,0 +1,15 @@
+.options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.options-row {
+  flex-flow: row wrap;
+  column-gap: 24px;
+}
+
+.option-note {
+  color: var(--mat-sys-on-surface-variant);
+  font-size: 14px;
+}

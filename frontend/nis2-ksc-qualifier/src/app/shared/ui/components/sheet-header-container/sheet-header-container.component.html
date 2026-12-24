@@ -1,0 +1,16 @@
+<header class="sheet-header-container">
+  <span class="sheet-mark-container" aria-hidden="true">
+    @if (icon(); as icon) {
+      <fa-icon [icon]="icon" />
+    } @else {
+      {{ mark() }}
+    }
+  </span>
+  <h2 class="sheet-heading" [appFocusOnOpen]="heading() + subheading()">
+    {{ heading() }}
+    @if (subheading(); as subheading) {
+      <span class="sheet-subheading">{{ subheading }}</span>
+    }
+  </h2>
+  <ng-content />
+</header>

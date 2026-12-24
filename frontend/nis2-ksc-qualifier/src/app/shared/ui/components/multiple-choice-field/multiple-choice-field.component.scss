@@ -1,0 +1,34 @@
+.option-groups-list {
+  display: grid;
+  gap: 24px;
+}
+
+.option-groups-list-item {
+  display: grid;
+  gap: 4px;
+}
+
+.option-group-separate {
+  padding-top: 8px;
+  border-top: 1px solid var(--mat-sys-outline-variant);
+}
+
+.option-group-name {
+  padding-bottom: 4px;
+  color: var(--mat-sys-primary);
+  font-weight: 600;
+}
+
+.option-description-container {
+  display: grid;
+  gap: 4px;
+  padding: 0 0 8px 44px;
+  color: var(--mat-sys-on-surface-variant);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.option-quote {
+  padding-left: 12px;
+  border-left: 2px solid var(--mat-sys-outline-variant);
+}

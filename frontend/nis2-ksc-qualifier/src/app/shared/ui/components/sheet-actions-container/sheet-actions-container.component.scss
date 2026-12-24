@@ -1,0 +1,15 @@
+.sheet-actions-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 24px var(--sheet-gap) 24px calc(var(--sheet-margin) + var(--sheet-gap));
+  border-top: 1px solid var(--mat-sys-outline-variant);
+}
+
+.sheet-error {
+  flex: 1 0 100%;
+  color: var(--mat-sys-error);
+  font-weight: 550;
+}

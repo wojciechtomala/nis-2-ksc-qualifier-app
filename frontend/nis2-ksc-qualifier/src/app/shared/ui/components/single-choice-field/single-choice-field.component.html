@@ -1,0 +1,20 @@
+<mat-radio-group
+  class="options-list"
+  required
+  [class.options-row]="inOneRow()"
+  [disabled]="disabled()"
+  [value]="selected()"
+  [attr.aria-labelledby]="question().key + '-label'"
+  [attr.aria-describedby]="question().key + '-messages'"
+  [attr.aria-invalid]="invalid() && touched()"
+  (change)="value.set($event.value)"
+>
+  @for (option of question().options; track option.code) {
+    <mat-radio-button class="options-list-item" [value]="option.code">
+      {{ option.label }}
+      @if (option.code === question().suggestion) {
+        <span class="option-note">(sugerowana odpowiedź)</span>
+      }
+    </mat-radio-button>
+  }
+</mat-radio-group>

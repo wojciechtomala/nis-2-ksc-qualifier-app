@@ -1,0 +1,61 @@
+@use '@angular/material' as mat;
+@use 'theme-colors' as colors;
+
+$font: "'IBM Plex Sans', system-ui, sans-serif";
+$label-text: (
+  label-text-size: 16px,
+  label-text-line-height: 24px,
+  label-text-tracking: 0,
+);
+
+html {
+  color-scheme: light;
+
+  @include mat.theme(
+    (
+      color: (
+        primary: colors.$primary,
+        tertiary: colors.$tertiary,
+        theme-type: light,
+      ),
+      typography: (
+        plain-family: $font,
+        brand-family: $font,
+        bold-weight: 650,
+        medium-weight: 550,
+        regular-weight: 400,
+      ),
+      density: 0,
+    ),
+    $overrides: (primary: #0b4e5b, primary-container: #cbe3e8, on-primary-container: #0b3c46)
+  );
+  @include mat.strong-focus-indicators(
+    (
+      border-color: var(--mat-sys-primary),
+      border-width: 2px,
+    )
+  );
+  @include mat.datepicker-overrides(
+    (
+      calendar-container-background-color: var(--mat-sys-surface-container-lowest),
+      calendar-container-elevation-shadow: var(--mat-sys-level3),
+    )
+  );
+  @include mat.dialog-overrides(
+    (
+      container-color: var(--mat-sys-surface-container-lowest),
+      container-shape: 8px,
+      subhead-weight: 600,
+      supporting-text-line-height: 24px,
+      supporting-text-size: 16px,
+      supporting-text-tracking: 0,
+    )
+  );
+  @include mat.radio-overrides($label-text);
+  @include mat.radio-overrides(
+    (
+      disabled-label-color: var(--mat-sys-on-surface-variant),
+    )
+  );
+  @include mat.checkbox-overrides($label-text);
+}

@@ -1,0 +1,5 @@
+@use 'sheet';
+
+.obligations-list {
+  @include sheet.divided-list;
+}

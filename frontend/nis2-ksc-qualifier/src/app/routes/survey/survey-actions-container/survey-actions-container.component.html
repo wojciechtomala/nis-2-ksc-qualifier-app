@@ -1,0 +1,11 @@
+<app-sheet-actions-container [error]="error()">
+  @if (!firstPart()) {
+    <button matButton type="button" (click)="back.emit()">
+      <fa-icon [icon]="icons.back" /> Wstecz
+    </button>
+  }
+  <button matButton="filled" type="submit">Dalej <fa-icon [icon]="icons.next" /></button>
+  @if (summaryAvailable()) {
+    <button matButton type="button" (click)="openSummary.emit()">Wróć do podsumowania</button>
+  }
+</app-sheet-actions-container>

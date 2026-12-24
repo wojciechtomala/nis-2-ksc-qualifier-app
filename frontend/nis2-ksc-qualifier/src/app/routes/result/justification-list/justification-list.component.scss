@@ -1,0 +1,5 @@
+@use 'sheet';
+
+.justification-list {
+  @include sheet.divided-list;
+}

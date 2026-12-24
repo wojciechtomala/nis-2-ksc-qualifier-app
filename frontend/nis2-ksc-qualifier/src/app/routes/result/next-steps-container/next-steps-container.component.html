@@ -1,0 +1,7 @@
+<app-sheet-section-container heading="Co dalej" [icon]="icon">
+  <ol class="next-steps-list">
+    @for (step of nextSteps(); track step.text) {
+      <li class="next-steps-list-item">{{ step.text }}</li>
+    }
+  </ol>
+</app-sheet-section-container>

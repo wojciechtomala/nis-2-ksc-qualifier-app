@@ -1,0 +1,16 @@
+<app-sheet-section-container heading="Dane do wniosku o wpis" [icon]="icon">
+  <p>Każdą działalność wykaż osobno:</p>
+  <ul class="registration-list">
+    @for (activity of activities(); track activity) {
+      <li class="registration-list-item">{{ activity }}</li>
+    }
+  </ul>
+  @if (authorities().length > 0) {
+    <p>Organ właściwy do spraw cyberbezpieczeństwa:</p>
+    <ul class="registration-list">
+      @for (authority of authorities(); track authority.name) {
+        <li class="registration-list-item">{{ authority.name }}</li>
+      }
+    </ul>
+  }
+</app-sheet-section-container>

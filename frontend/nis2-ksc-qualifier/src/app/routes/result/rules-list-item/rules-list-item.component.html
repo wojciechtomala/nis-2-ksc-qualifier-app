@@ -1,0 +1,11 @@
+<div class="rules-list-item">
+  <p>
+    {{ rule().name }} <span class="rule-details">({{ rule().id }})</span>
+  </p>
+  @if (rule().nis2; as nis2) {
+    <p class="rule-details">{{ nis2 | nis2Equivalent }}</p>
+  }
+  <app-disclosure-container label="Podstawa prawna" [icon]="icon">
+    <app-legal-basis-list [references]="rule().provisions" />
+  </app-disclosure-container>
+</div>

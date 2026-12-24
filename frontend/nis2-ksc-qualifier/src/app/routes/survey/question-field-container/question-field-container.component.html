@@ -1,0 +1,24 @@
+@switch (question().type) {
+  @case ('singleChoice') {
+    <app-single-choice-field
+      [correctedAnswer]="item().correctedAnswer"
+      [formField]="fields().singleChoice"
+      [question]="question()"
+    />
+  }
+  @case ('multipleChoice') {
+    <app-multiple-choice-field [formField]="fields().multipleChoice" [question]="question()" />
+  }
+  @case ('number') {
+    <app-number-field [formField]="fields().number" [question]="question()" [unit]="item().unit" />
+  }
+  @case ('date') {
+    <app-date-field [formField]="fields().date" [question]="question()" />
+  }
+  @case ('text') {
+    <app-text-field [formField]="fields().text" [question]="question()" />
+  }
+  @case ('confirmation') {
+    <app-confirmation-field [formField]="fields().confirmation" [question]="question()" />
+  }
+}

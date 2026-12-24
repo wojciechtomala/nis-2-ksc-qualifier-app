@@ -1,0 +1,41 @@
+<div
+  class="option-groups-list"
+  role="group"
+  [attr.aria-labelledby]="question().key + '-label'"
+  [attr.aria-describedby]="question().key + '-messages'"
+>
+  @for (group of groups(); track group.name) {
+    <div
+      class="option-groups-list-item"
+      [class.option-group-separate]="!group.name && groups().length > 1"
+      [attr.role]="group.name ? 'group' : null"
+      [attr.aria-label]="group.name"
+    >
+      @if (group.name) {
+        <p class="option-group-name" aria-hidden="true">{{ group.name }}</p>
+      }
+      @for (option of group.options; track option.code) {
+        @let descriptionId = question().key + '-' + option.code;
+        <div class="option-container">
+          <mat-checkbox
+            [checked]="value().includes(option.code)"
+            [aria-describedby]="option.description || option.quote ? descriptionId : ''"
+            (change)="toggle(option, $event.checked)"
+          >
+            {{ option.label }}
+          </mat-checkbox>
+          @if (option.description || option.quote) {
+            <div class="option-description-container" [id]="descriptionId">
+              @if (option.description) {
+                <p>{{ option.description }}</p>
+              }
+              @if (option.quote) {
+                <p class="option-quote">„{{ option.quote }}”</p>
+              }
+            </div>
+          }
+        </div>
+      }
+    </div>
+  }
+</div>

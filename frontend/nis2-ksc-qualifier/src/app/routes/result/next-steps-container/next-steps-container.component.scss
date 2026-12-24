@@ -1,0 +1,5 @@
+@use 'sheet';
+
+.next-steps-list {
+  @include sheet.marked-list;
+}

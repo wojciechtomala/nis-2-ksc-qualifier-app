@@ -1,0 +1,5 @@
+<ul class="rules-list">
+  @for (rule of rules(); track rule.id) {
+    <li><app-rules-list-item [rule]="rule" /></li>
+  }
+</ul>

@@ -1,0 +1,18 @@
+@use 'sheet';
+
+.obligations-list-item {
+  @include sheet.list-item;
+}
+
+.obligation-title {
+  @include sheet.item-title;
+}
+
+.obligation-deadline {
+  color: var(--mat-sys-primary);
+  font-weight: 550;
+}
+
+.obligation-equivalent {
+  @include sheet.quiet-text;
+}

@@ -1,0 +1,28 @@
+@use 'breakpoints';
+
+.steps-container {
+  display: grid;
+  gap: 16px;
+  width: 100%;
+}
+
+.steps-current-name {
+  font-weight: 600;
+
+  @include breakpoints.desktop {
+    display: none;
+  }
+}
+
+.steps-list-container {
+  display: none;
+
+  @include breakpoints.desktop {
+    display: block;
+  }
+}
+
+.steps-dont-know {
+  color: var(--mat-sys-on-surface-variant);
+  font-size: 14px;
+}

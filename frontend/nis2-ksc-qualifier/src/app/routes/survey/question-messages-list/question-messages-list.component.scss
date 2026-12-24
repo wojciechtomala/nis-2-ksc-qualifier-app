@@ -1,0 +1,14 @@
+:host {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+}
+
+:host(.empty) {
+  display: none;
+}
+
+.question-error {
+  color: var(--mat-sys-error);
+  font-weight: 550;
+}

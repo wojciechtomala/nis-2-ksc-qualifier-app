@@ -1,0 +1,16 @@
+<mat-form-field class="number-field">
+  <input
+    #control
+    matInput
+    autocomplete="off"
+    inputmode="decimal"
+    required
+    [appInvalid]="invalid() && touched()"
+    [aria-describedby]="question().key + '-messages'"
+    [id]="question().key + '-input'"
+    [value]="text()"
+    (blur)="leave()"
+    (input)="text.set(control.value)"
+  />
+  <span matTextSuffix>{{ unit() }}</span>
+</mat-form-field>

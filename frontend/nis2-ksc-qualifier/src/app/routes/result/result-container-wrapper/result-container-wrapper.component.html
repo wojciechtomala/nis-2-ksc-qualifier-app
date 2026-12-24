@@ -1,0 +1,9 @@
+@if (report(); as report) {
+  <app-result-container
+    [companyName]="companyName()"
+    [report]="report"
+    (openQuestion)="openQuestion($event)"
+    (openSummary)="openSummary()"
+    (restart)="restart()"
+  />
+}

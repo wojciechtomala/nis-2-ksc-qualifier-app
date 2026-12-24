@@ -48,6 +48,7 @@ Odpowiedź „nie wiem” na pytanie o status uruchamia ocenę dla każdej możl
 | `checkDefinitions()` | lista niespójności w danych; pusta lista oznacza, że reguły są spójne |
 | `describeProvision(reference)` | nazwa i treść wskazanego przepisu |
 | `definitions`, `examples`, `RULES_VERSION`, `LAW_AS_OF` | dane do wyświetlenia |
+| `knownKeys` | klucze wszystkich możliwych odpowiedzi, na przykład do zbudowania pustego formularza |
 
 `assess` i `surveyState` przyjmują dowolne dane i nie zgłaszają wyjątków. Niepoprawne odpowiedzi wracają w `errors` z kodem i komunikatem dla użytkownika.
 
@@ -66,44 +67,26 @@ API udostępnia silnik pod dwoma adresami:
 
 ### Frontend
 
+Formularz pyta silnik o widoczne pytania i komunikaty przy każdej odpowiedzi, a gotowy wynik pobiera z API:
+
 ```ts
-import { Component, computed, signal } from '@angular/core';
-import { assess, surveyState, type Answer, type Answers } from 'nis2-ksc-rules-engine';
+import { Service, computed, signal } from '@angular/core';
+import { form } from '@angular/forms/signals';
+import { surveyState } from 'nis2-ksc-rules-engine';
 
-@Component({
-  selector: 'app-survey',
-  template: `
-    @for (question of state().questions; track question.key) {
-      <p>{{ question.text }}</p>
-    }
-    @if (assessment(); as outcome) {
-      <h2>{{ outcome.report?.status?.label }}</h2>
-    }
-  `,
-})
-export class Survey {
-  private readonly assessmentDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Warsaw' }).format(new Date());
-  private readonly answers = signal<Answers>({});
-  protected readonly state = computed(() => surveyState(this.answers(), this.assessmentDate));
-  protected readonly assessment = computed(() =>
-    this.state().complete ? assess(this.state().answers, this.assessmentDate) : null,
-  );
+@Service()
+export class SurveyStore {
+  readonly assessmentDate = todayInPoland();
 
-  protected setAnswer(key: string, value: Answer): void {
-    this.answers.update((current) => ({ ...current, [key]: value }));
-  }
+  private readonly model = signal(emptySurvey());
+  readonly state = computed(() => surveyState(toAnswers(this.model()), this.assessmentDate));
+  readonly form = form(this.model, surveySchema(this.state));
 }
 ```
 
-Silnik z danymi waży około 350 kB (około 70 kB po kompresji gzip). Ekran ankiety najlepiej ładować leniwie, żeby nie przekroczyć budżetu 500 kB na start aplikacji:
+`state().questions` to pytania do wyświetlenia, `state().errors` i `state().warnings` to komunikaty, `state().corrections` to odpowiedzi poprawione przez reguły, a `state().complete` mówi, czy odpowiedzi można wysłać do oceny. `emptySurvey` tworzy puste odpowiedzi dla kluczy z `knownKeys`, a `surveySchema` przenosi stan do pól Signal Forms. Pełny kod jest w `frontend/nis2-ksc-qualifier/src/app/shared/store`.
 
-```ts
-import { Routes } from '@angular/router';
-
-export const routes: Routes = [
-  { path: 'survey', loadComponent: () => import('./survey').then((m) => m.Survey) },
-];
-```
+Silnik z danymi waży około 350 kB (około 70 kB po kompresji gzip).
 
 ## Nazwy w kodzie
 

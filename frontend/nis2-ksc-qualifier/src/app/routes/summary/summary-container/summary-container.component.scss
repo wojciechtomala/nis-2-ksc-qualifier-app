@@ -1,0 +1,5 @@
+@use 'sheet';
+
+.summary-container {
+  @include sheet.surface;
+}

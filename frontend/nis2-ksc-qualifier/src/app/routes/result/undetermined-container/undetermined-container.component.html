@@ -1,0 +1,51 @@
+<app-sheet-section-container heading="Co trzeba ustalić" [icon]="icons.section">
+  <ol class="undetermined-list">
+    @for (question of undetermined().questions; track question.key) {
+      <li class="undetermined-list-item">
+        <p>{{ question.text }}</p>
+        <button
+          class="undetermined-button"
+          matButton="outlined"
+          type="button"
+          (click)="openQuestion.emit(question.key)"
+        >
+          Zmień odpowiedź
+        </button>
+      </li>
+    }
+  </ol>
+
+  <app-disclosure-container
+    label="Wynik w zależności od odpowiedzi"
+    [icon]="icons.variants"
+    [open]="undetermined().variants.length <= shortTable"
+  >
+    <div
+      class="variants-container"
+      tabindex="0"
+      role="region"
+      aria-label="Wynik w zależności od odpowiedzi"
+    >
+      <table class="variants-table">
+        <thead>
+          <tr>
+            @for (question of undetermined().questions; track question.key) {
+              <th scope="col">Pytanie {{ $index + 1 }}</th>
+            }
+            <th scope="col">Wynik</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (variant of undetermined().variants; track $index) {
+            <tr>
+              @for (answer of variant.answers; track answer.key) {
+                <td>{{ answer.answer }}</td>
+              }
+              <td><app-status-label [status]="variant.status" /></td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </app-disclosure-container>
+</app-sheet-section-container>

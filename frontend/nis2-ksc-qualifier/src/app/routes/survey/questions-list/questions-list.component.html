@@ -1,0 +1,5 @@
+<div class="questions-list">
+  @for (item of items(); track item.question.key) {
+    <app-questions-list-item [item]="item" />
+  }
+</div>

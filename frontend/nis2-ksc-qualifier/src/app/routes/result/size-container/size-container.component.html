@@ -1,0 +1,13 @@
+<app-sheet-section-container heading="Wielkość podmiotu" [icon]="icon">
+  <p>
+    Kategoria przyjęta do oceny: <strong>{{ size().category }}</strong>
+  </p>
+  @if (size().own; as own) {
+    <p>
+      Kategoria samego podmiotu, bez danych grupy: <strong>{{ own }}</strong>
+    </p>
+  }
+  @if (size().groupException === 'APPLIED') {
+    <p>Zastosowano wyjątek dla grup kapitałowych.</p>
+  }
+</app-sheet-section-container>

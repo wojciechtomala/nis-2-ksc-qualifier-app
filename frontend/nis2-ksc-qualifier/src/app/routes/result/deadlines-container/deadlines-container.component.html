@@ -1,0 +1,21 @@
+<app-sheet-section-container heading="Terminy" [icon]="icons.section">
+  <dl class="deadlines-list">
+    @for (deadline of deadlines().dates; track deadline.name) {
+      <div class="deadlines-list-item">
+        <dt class="deadline-name">{{ deadline.name }}</dt>
+        <dd class="deadline-date">
+          {{ deadline.text }}
+          @if (deadline.passed) {
+            <span class="deadline-passed">termin minął</span>
+          }
+        </dd>
+      </div>
+    }
+  </dl>
+  <p>{{ deadlines().registration.text }}</p>
+  <p>{{ deadlines().variant.text }}</p>
+  <p>{{ deadlines().penalties.text }}</p>
+  <app-disclosure-container label="Podstawa prawna" [icon]="icons.basis">
+    <app-legal-basis-list [references]="provisions()" />
+  </app-disclosure-container>
+</app-sheet-section-container>

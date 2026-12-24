@@ -1,0 +1,93 @@
+@use 'sheet';
+
+@mixin step-button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  border: 0;
+  border-radius: 20px;
+  background: none;
+  color: var(--mat-sys-on-surface);
+  font: inherit;
+  font-size: 15px;
+  line-height: 20px;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover {
+    background: color-mix(in srgb, var(--mat-sys-primary) 8%, transparent);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--mat-sys-primary);
+  }
+
+  &:disabled {
+    background: none;
+    color: var(--mat-sys-on-surface-variant);
+    cursor: default;
+  }
+}
+
+.steps-list-item {
+  @include step-button;
+
+  min-height: 40px;
+  padding: 4px 12px 4px 4px;
+
+  &.current {
+    font-weight: 650;
+  }
+}
+
+.step-mark-container {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--mat-sys-outline);
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: 650;
+
+  .skipped & {
+    border-color: transparent;
+  }
+
+  .done & {
+    border-color: transparent;
+    background: var(--mat-sys-primary-container);
+    color: var(--mat-sys-on-primary-container);
+  }
+
+  .current & {
+    border-color: transparent;
+    background: var(--mat-sys-primary);
+    color: var(--mat-sys-on-primary);
+  }
+}
+
+.step-note {
+  display: block;
+  font-size: 13px;
+}
+
+.step-parts-list {
+  @include sheet.plain-list(2px);
+
+  padding-left: 40px;
+}
+
+.step-parts-list-item {
+  @include step-button;
+
+  min-height: 32px;
+  padding: 4px 12px;
+
+  &[aria-current] {
+    color: var(--mat-sys-primary);
+    font-weight: 600;
+  }
+}

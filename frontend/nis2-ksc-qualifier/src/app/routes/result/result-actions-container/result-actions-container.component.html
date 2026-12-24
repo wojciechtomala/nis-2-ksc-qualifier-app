@@ -1,0 +1,8 @@
+<app-sheet-actions-container>
+  <button matButton="outlined" type="button" (click)="openSummary.emit()">
+    <fa-icon [icon]="icons.edit" /> Zmień odpowiedzi
+  </button>
+  <button matButton type="button" (click)="restart.emit()">
+    <fa-icon [icon]="icons.restart" /> Wypełnij od nowa
+  </button>
+</app-sheet-actions-container>

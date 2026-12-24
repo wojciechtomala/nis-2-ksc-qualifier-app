@@ -1,0 +1,25 @@
+<form class="survey-container" [formRoot]="form()" (submit)="next.emit()">
+  <app-sheet-header-container
+    [heading]="part().block.name"
+    [mark]="part().block.id"
+    [subheading]="part().title"
+  >
+    <p>{{ part().block.description }}</p>
+    @for (error of generalErrors(); track error.kind) {
+      <app-notice-container kind="error" role="alert">{{ error.message }}</app-notice-container>
+    }
+    @for (correction of corrections(); track correction) {
+      <app-notice-container kind="warning" role="status">{{ correction }}</app-notice-container>
+    }
+  </app-sheet-header-container>
+
+  <app-questions-list [items]="items()" />
+
+  <app-survey-actions-container
+    [firstPart]="firstPart()"
+    [invalidCount]="invalidCount()"
+    [summaryAvailable]="summaryAvailable()"
+    (back)="back.emit()"
+    (openSummary)="openSummary.emit()"
+  />
+</form>

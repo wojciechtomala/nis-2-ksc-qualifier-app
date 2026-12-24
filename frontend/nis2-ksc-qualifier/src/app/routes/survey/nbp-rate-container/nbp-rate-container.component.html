@@ -1,0 +1,12 @@
+<div class="nbp-rate-container">
+  <button
+    matButton="outlined"
+    type="button"
+    [disabled]="!available() || loading()"
+    (click)="load.emit()"
+  >
+    <fa-icon [animation]="loading() ? 'spin' : undefined" [icon]="icon()" />
+    Pobierz kurs z NBP
+  </button>
+  <span class="nbp-rate-message" aria-live="polite">{{ message() }}</span>
+</div>

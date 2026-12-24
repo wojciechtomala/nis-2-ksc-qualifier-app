@@ -1,0 +1,19 @@
+<ng-template #label>
+  <span class="question-code">{{ question().id | questionCode }}</span>
+  {{ question().text }}
+  @if (!question().required) {
+    <span class="question-optional">(opcjonalnie)</span>
+  }
+</ng-template>
+
+@if (question().type === 'confirmation') {
+  <span class="question-code" aria-hidden="true">{{ question().id | questionCode }}</span>
+} @else if (inputId(); as inputId) {
+  <label class="question-label" [attr.for]="inputId" [id]="question().key + '-label'">
+    <ng-container [ngTemplateOutlet]="label" />
+  </label>
+} @else {
+  <p class="question-label" [id]="question().key + '-label'">
+    <ng-container [ngTemplateOutlet]="label" />
+  </p>
+}

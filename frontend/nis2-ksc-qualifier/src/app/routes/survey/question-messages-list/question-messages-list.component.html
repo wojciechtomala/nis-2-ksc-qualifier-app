@@ -1,0 +1,6 @@
+@if (error(); as message) {
+  <p class="question-error"><fa-icon [icon]="icon" /> {{ message }}</p>
+}
+@for (note of notes(); track note) {
+  <app-notice-container kind="warning">{{ note }}</app-notice-container>
+}

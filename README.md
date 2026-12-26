@@ -11,6 +11,7 @@ Wynik jest samooceną, a nie poradą prawną. Odpowiedzi nie są zapisywane.
 | [`rules-engine`](rules-engine/README.md)                               | pytania, reguły oceny i przepisy, wspólne dla API i formularza (TypeScript) |
 | `backend`                                                              | API: ocena odpowiedzi i kurs euro z NBP (Node.js, Express)                  |
 | [`frontend/nis2-ksc-qualifier`](frontend/nis2-ksc-qualifier/README.md) | formularz ankiety i wynik (Angular, Angular Material)                       |
+| [`e2e`](e2e/README.md)                                                 | testy E2E całej aplikacji w przeglądarkach (Playwright)                     |
 | `docker`, `docker-compose.yml`                                         | uruchomienie całości w kontenerach                                          |
 
 ## Wymagania

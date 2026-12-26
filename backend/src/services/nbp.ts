@@ -1,13 +1,7 @@
 import { z } from 'zod';
 import { logger } from '../config/logger.js';
 import { HttpError } from '../middleware/errors.js';
-
-export interface EuroRate {
-  date: string;
-  rate: number;
-  tableDate: string;
-  tableNumber: string;
-}
+import type { EuroRateModel } from '../models/euro-rate.model.js';
 
 const RATES_URL = 'https://api.nbp.pl/api/exchangerates/rates/a/eur';
 const TIMEOUT_MS = 5000;
@@ -20,13 +14,13 @@ const ratesResponse = z.object({
   rates: z.array(z.object({ no: z.string(), effectiveDate: z.string(), mid: z.number().positive() })),
 });
 
-const pastRates = new Map<string, EuroRate>();
+const pastRates = new Map<string, EuroRateModel>();
 
 export function todayInPoland(): string {
   return new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Warsaw' });
 }
 
-async function fetchRate(date: string): Promise<EuroRate> {
+async function fetchRate(date: string): Promise<EuroRateModel> {
   const lookback = new Date(Date.parse(date) - LOOKBACK_DAYS * DAY_MS).toISOString().slice(0, 10);
   const from = lookback < FIRST_TABLE_DATE ? FIRST_TABLE_DATE : lookback;
   const response = await fetch(`${RATES_URL}/${from}/${date}/?format=json`, {
@@ -38,7 +32,7 @@ async function fetchRate(date: string): Promise<EuroRate> {
   return { date, rate: latest.mid, tableDate: latest.effectiveDate, tableNumber: latest.no };
 }
 
-export async function euroRate(date: string): Promise<EuroRate> {
+export async function euroRate(date: string): Promise<EuroRateModel> {
   const known = pastRates.get(date);
   if (known) return known;
   try {

@@ -9,6 +9,7 @@ import { NbpRateApiMock } from '@shared/mocks/nbp-rate-api.mock';
 import { ResultPage } from '@shared/pages/result.page';
 import { SummaryPage } from '@shared/pages/summary.page';
 import { SurveyPage } from '@shared/pages/survey.page';
+import { SwaggerPage } from '@shared/pages/swagger.page';
 
 interface AppFixtures {
   assessmentApi: AssessmentApiMock;
@@ -21,6 +22,7 @@ interface AppFixtures {
   steps: StepsComponent;
   summaryPage: SummaryPage;
   surveyPage: SurveyPage;
+  swaggerPage: SwaggerPage;
   today: string;
 }
 
@@ -55,6 +57,7 @@ export const test = base.extend<AppFixtures>({
   surveyPage: async ({ page }, use) => use(new SurveyPage(page)),
   summaryPage: async ({ page }, use) => use(new SummaryPage(page)),
   resultPage: async ({ page }, use) => use(new ResultPage(page)),
+  swaggerPage: async ({ page }, use) => use(new SwaggerPage(page)),
 
   assessmentApi: async ({ page }, use) => use(new AssessmentApiMock(page)),
   nbpRateApi: async ({ page }, use) => use(new NbpRateApiMock(page)),

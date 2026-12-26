@@ -6,13 +6,13 @@ Wynik jest samooceną, a nie poradą prawną. Odpowiedzi nie są zapisywane.
 
 ## Z czego się składa
 
-| Katalog                                                                | Zawartość                                                                   |
-| ---------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| [`rules-engine`](rules-engine/README.md)                               | pytania, reguły oceny i przepisy, wspólne dla API i formularza (TypeScript) |
-| `backend`                                                              | API: ocena odpowiedzi i kurs euro z NBP (Node.js, Express)                  |
-| [`frontend/nis2-ksc-qualifier`](frontend/nis2-ksc-qualifier/README.md) | formularz ankiety i wynik (Angular, Angular Material)                       |
-| [`e2e`](e2e/README.md)                                                 | testy E2E całej aplikacji w przeglądarkach (Playwright)                     |
-| `docker`, `docker-compose.yml`                                         | uruchomienie całości w kontenerach                                          |
+| Katalog                                                                | Zawartość                                                                            |
+| ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| [`rules-engine`](rules-engine/README.md)                               | pytania, reguły oceny i przepisy, wspólne dla API i formularza (TypeScript)          |
+| [`backend`](backend/README.md)                                         | API: ocena odpowiedzi i kurs euro z NBP, dokumentacja w Swaggerze (Node.js, Express) |
+| [`frontend/nis2-ksc-qualifier`](frontend/nis2-ksc-qualifier/README.md) | formularz ankiety i wynik (Angular, Angular Material)                                |
+| [`e2e`](e2e/README.md)                                                 | testy E2E całej aplikacji w przeglądarkach (Playwright)                              |
+| `docker`, `docker-compose.yml`                                         | uruchomienie całości w kontenerach                                                   |
 
 ## Wymagania
 
@@ -41,6 +41,8 @@ cd frontend/nis2-ksc-qualifier
 npm install
 npm start
 ```
+
+Dokumentacja API (Swagger) jest w obu przypadkach pod adresem http://localhost:3000/api/docs.
 
 ## Autor
 

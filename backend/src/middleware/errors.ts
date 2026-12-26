@@ -1,5 +1,4 @@
 import type { ErrorRequestHandler, RequestHandler } from 'express';
-import { ZodError } from 'zod';
 import { logger } from '../config/logger.js';
 import { env } from '../config/env.js';
 
@@ -19,14 +18,6 @@ export const notFound: RequestHandler = (req, _res, next) => {
 };
 
 export const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
-  if (err instanceof ZodError) {
-    res.status(400).json({
-      error: 'Niepoprawne dane wejściowe',
-      details: err.issues.map((i) => ({ field: i.path.join('.'), message: i.message })),
-    });
-    return;
-  }
-
   if (err?.type === 'entity.parse.failed') {
     res.status(400).json({ error: 'Treść żądania nie jest poprawnym JSON-em' });
     return;

@@ -1,20 +1,11 @@
-import { Router } from 'express';
-import { z } from 'zod';
-import { formatDate } from 'nis2-ksc-rules-engine';
-import { euroRate, FIRST_TABLE_DATE, todayInPoland } from '../services/nbp.js';
-import { isoDate } from './schemas.js';
-
-const rateQuery = z.object({
-  date: isoDate
-    .refine((date) => date >= FIRST_TABLE_DATE, {
-      message: `NBP udostępnia kursy od ${formatDate(FIRST_TABLE_DATE)}`,
-    })
-    .refine((date) => date <= todayInPoland(), { message: 'Data nie może być z przyszłości' }),
-});
+import { Router, type Response } from 'express';
+import { EuroRateQueryModel, type EuroRateModel } from '../models/euro-rate.model.js';
+import { euroRate } from '../services/nbp.js';
+import { validate } from '../validators/model.validator.js';
 
 export const nbpRateRouter = Router();
 
-nbpRateRouter.get('/', async (req, res) => {
-  const { date } = rateQuery.parse(req.query);
+nbpRateRouter.get('/', async (req, res: Response<EuroRateModel>) => {
+  const { date } = validate(EuroRateQueryModel, { date: req.query.date });
   res.json(await euroRate(date));
 });

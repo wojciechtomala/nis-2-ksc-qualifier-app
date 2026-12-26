@@ -102,9 +102,38 @@ describe('POST /api/v1/assessment', () => {
     expect(res.body.details.length).toBeGreaterThan(0);
   });
 
-  it('brak treści zwraca 400', async () => {
-    const res = await request(app).post('/api/v1/assessment');
+  it.each([
+    ['brak treści', undefined],
+    ['pusty obiekt', {}],
+    ['tablica zamiast obiektu', []],
+  ])('%s zwraca 400 z komunikatem do każdego pola', async (_, body) => {
+    const res = await request(app).post('/api/v1/assessment').send(body);
     expect(res.status).toBe(400);
+    expect(res.body).toEqual({
+      error: 'Niepoprawne dane wejściowe',
+      details: [
+        { field: 'rulesVersion', message: 'Podaj wersję reguł' },
+        { field: 'assessmentDate', message: 'Podaj datę w formacie RRRR-MM-DD' },
+        { field: 'answers', message: 'Podaj odpowiedzi z ankiety' },
+      ],
+    });
+  });
+
+  it('wskazuje każde nieznane pole', async () => {
+    const res = await assess({ ...requestBody(example('BAKERY')), user: 'x', constructor: {} });
+    expect(res.status).toBe(400);
+    expect(res.body.details).toEqual([
+      { field: 'user', message: 'Nieznane pole' },
+      { field: 'constructor', message: 'Nieznane pole' },
+    ]);
+  });
+
+  it.each(['__proto__', 'constructor', 'toString'])('odpowiedź o kluczu %s zwraca 400 zamiast awarii', async (key) => {
+    const { answers, ...rest } = requestBody(example('BAKERY'));
+    const hostile = Object.fromEntries([...Object.entries(answers), [key, { polluted: true }]]);
+    const res = await assess({ ...rest, answers: hostile });
+    expect(res.status).toBe(400);
+    expect(res.body.details).toMatchObject([{ field: key, code: 'V-02' }]);
   });
 
   it('zbyt duże żądanie zwraca 413', async () => {

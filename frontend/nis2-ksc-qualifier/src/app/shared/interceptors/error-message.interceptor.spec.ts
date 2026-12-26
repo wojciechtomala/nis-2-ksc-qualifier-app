@@ -33,6 +33,14 @@ describe('błąd zapytania do serwera', () => {
     );
   });
 
+  it('bez listy przyczyn zamienia się na sam komunikat z serwera', async () => {
+    const error = 'Ankieta korzysta z innej wersji reguł. Odśwież stronę i oceń ponownie.';
+    const details = { rulesVersion: '2026.12.22.2' };
+    http.expectOne(URL).flush({ error, details }, { status: 409, statusText: '' });
+
+    await expect(response).rejects.toThrow(error);
+  });
+
   it.each([
     ['brak odpowiedzi', 0, null],
     ['odpowiedź, która nie pochodzi z aplikacji', 502, '<html>Bad Gateway</html>'],

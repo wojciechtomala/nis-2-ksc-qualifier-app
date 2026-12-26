@@ -1,0 +1,25 @@
+{
+  "name": "nis2-ksc-qualifier-e2e",
+  "version": "1.0.0",
+  "description": "Testy E2E kwalifikatora podmiotów kluczowych i ważnych (NIS2 / KSC)",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "browsers": "playwright install",
+    "test": "playwright test",
+    "test:docker": "playwright test --config=playwright.docker.config.ts",
+    "test:ui": "playwright test --ui",
+    "report": "playwright show-report",
+    "typecheck": "tsc --noEmit",
+    "audit": "npm audit --audit-level=high"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^24.19.5",
+    "typescript": "~6.0"
+  }
+}

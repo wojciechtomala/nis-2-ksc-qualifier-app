@@ -12,6 +12,10 @@ npm run browsers
 npm test
 ```
 
+Najpierw terminal pokazuje budowanie i start API (`[api]`) oraz formularza (`[form]`), a potem testy. Jeśli testy się nie zaczną, przyczyna jest w tych liniach.
+
+Formularz jest budowany tak jak do wdrożenia, ale bez ostatniego etapu łączenia plików (`NG_BUILD_OPTIMIZE_CHUNKS` w `playwright.config.ts`). Ten etap używa biblioteki `rolldown`, która na niektórych komputerach z Windows się nie wczytuje, a wtedy serwer formularza kończy pracę. Wersję zbudowaną w całości sprawdza `npm run test:docker`.
+
 | Polecenie                            | Działanie                                                                         |
 | ------------------------------------ | --------------------------------------------------------------------------------- |
 | `npm test`                           | wszystkie testy w Chromium, Firefoksie, WebKicie i na dwóch telefonach            |
@@ -33,7 +37,7 @@ Po nieudanym teście w `test-results` zostają zrzut ekranu i zapis przebiegu.
 ```
 tests/          scenariusze, jeden katalog na obszar aplikacji
 shared/
-  pages/        strony aplikacji: ankieta, podsumowanie, wynik
+  pages/        strony: ankieta, podsumowanie, wynik, dokumentacja API
   components/   części stron: pytanie, lista kroków, sekcja wyniku, kalendarz, okno potwierdzenia
   flows/        droga przez kilka stron, np. od pierwszego pytania do wyniku
   fixtures/     `test` z gotowymi obiektami stron, stałą datą i kontrolą błędów w konsoli
@@ -61,6 +65,7 @@ shared/
 | `privacy`         | 5     | nazwa i opis nie są wysyłane, brak zapisu w przeglądarce, brak zapytań do innych serwerów, ostrzeżenie przed utratą odpowiedzi                       |
 | `accessibility`   | 10    | WCAG 2.2 AA (axe), obsługa klawiaturą, fokus po zmianie ekranu                                                                                       |
 | `mobile`          | 4     | ocena na telefonie, ekran o szerokości 320 px                                                                                                        |
+| `swagger`         | 1     | ocena przykładowej firmy wysłana ze strony dokumentacji API                                                                                          |
 | `docker`          | 4     | nagłówki bezpieczeństwa nginx i połączenie z API (tylko `npm run test:docker`)                                                                       |
 
 ## Wyniki
@@ -69,11 +74,11 @@ Stan z 26.12.2026, Playwright 1.66.1:
 
 | Środowisko                                                    | Zaliczone testy |
 | ------------------------------------------------------------- | --------------- |
-| Chromium                                                      | 121 z 121       |
-| Firefox                                                       | 121 z 121       |
-| WebKit (silnik Safari)                                        | 121 z 121       |
+| Chromium                                                      | 122 z 122       |
+| Firefox                                                       | 122 z 122       |
+| WebKit (silnik Safari)                                        | 122 z 122       |
 | telefony: Pixel 7 (Chromium) i iPhone 15 (WebKit)             | 8 z 8           |
-| obrazy Dockera: Chromium, Pixel 7 i testy z katalogu `docker` | 129 z 129       |
+| obrazy Dockera: Chromium, Pixel 7 i testy z katalogu `docker` | 130 z 130       |
 
 - Testy wykryły jeden błąd: przy innej wersji reguł na serwerze formularz pokazywał komunikat techniczny zamiast prośby o odświeżenie strony. Błąd jest poprawiony.
 - Testy uruchomiono też na kopiach aplikacji z 22 celowo wprowadzonymi błędami, np. z wysyłaniem nazwy firmy na serwer albo z innym terminem w regułach. Wykryły wszystkie.
